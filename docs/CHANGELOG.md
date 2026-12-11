@@ -2,6 +2,23 @@
 
 Every release of the Islamic Dilemma theme, newest first. The version at the top matches `style.css` and the Stable tag in `docs/readme.txt`, which keeps a short form of the latest entries.
 
+## 1.5.0 (2026-12-11)
+
+The live site runs Rank Math, and the theme stood down for it, so its title format, descriptions, share images and structured data never reached a page. The theme now hands them to Rank Math.
+
+### Added
+- `inc/seo/rank-math.php`. With Rank Math active, the title tag comes from `islamicdilemma_title_parts()`, the meta, Open Graph and Twitter descriptions from the excerpt, and the share image from `islamicdilemma_page_image()` wherever Rank Math has none. The "Written by" label shows the author's name, and the front page carries no labels. Rank Math prints no JSON-LD, and the theme prints its own graph, with the author as a Person and no Organization. A title or description typed into Rank Math's box on a page or term wins. Filter `islamicdilemma_rank_math_bridge` turns all of this off.
+- `islamicdilemma_seo_shaping()` in `inc/seo/seo.php`, which lets the title parts run while the theme builds a title for Rank Math.
+- `tests/rank-math-bridge-test.php`, run in CI. It stands in for WordPress and for Rank Math's title order and checks the title, the end of the nested title pass, the descriptions, the image, the labels and the schema.
+
+### Changed
+- The Home page has an excerpt, so the front page has a description of its own.
+- "Understanding the Islamic Dilemma" opens with a one-sentence account of the argument. Its section on origins is headed "Who came up with it, and its formal shape".
+- "The Islamic Dilemma, answered in full" opens with its answer: the position from Q 5:48 that the dilemma leaves out.
+- Search titles: "What is the Islamic Dilemma" for the argument page and "The Islamic Dilemma refuted" for the full reply (`inc/data/seo-titles.json`).
+- The excerpts of the argument page, the full reply and the FAQ fit a search snippet, at 130 characters or fewer.
+- FAQ: "Who makes the argument?" is now "Who came up with the Islamic Dilemma?", and "Does it show Islam is false?" is now "Is the Islamic Dilemma true?". The answer on the Injīl links to an account of the word's meaning.
+
 ## 1.4.20 (2026-11-23)
 
 Bible references now link to thebible.exposed.

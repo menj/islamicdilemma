@@ -3,8 +3,8 @@ Contributors: islamicdilemma
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.4.20
-Version: 1.4.20
+Stable tag: 1.5.0
+Version: 1.5.0
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Template: twentytwentyfive
@@ -122,7 +122,9 @@ It stays hidden until the book's title is filled in, in book.json in the theme f
 
 = I use an SEO plugin. =
 
-With Yoast, Rank Math, AIOSEO, SEOPress or The SEO Framework active, the theme leaves the search tags and structured data to the plugin.
+With Yoast, AIOSEO, SEOPress or The SEO Framework active, the theme leaves the search tags and structured data to the plugin.
+
+Rank Math is the exception. It still prints the tags, but the theme hands it the short title for each page, the description from its excerpt and the share image, and it puts the theme's structured data in place of Rank Math's. A title or description you type into Rank Math's box on a page still wins.
 
 = My host runs Nginx. =
 
@@ -133,6 +135,9 @@ The theme writes its .htaccess rules only on Apache. On Nginx, give your host th
 Browsers ask for /favicon.ico at the top of the domain, such as example.com/favicon.ico, even when the site lives in example.com/blog/. WordPress never sees that request, so put a copy of the theme's favicon.ico in the domain root folder. The icon tags in each page cover the pages either way. If you have set a Site Icon, put that icon there, converted to an ICO file named favicon.ico, instead.
 
 == Upgrade Notice ==
+
+= 1.5.0 =
+Upload the whole theme folder. If Rank Math is active, set the Site Title under Settings, General to "Islamic Dilemma Is No Dilemma", because every title tag ends with it. The four rewritten pages update on the next page load unless you edited them.
 
 = 1.4.20 =
 Upload the whole theme folder. Nothing else to do. The Sīrah article takes its new link on the next page load unless you edited it.
@@ -180,6 +185,12 @@ Nothing to do. Articles and pages gain a key points box, a reading progress bar,
 Documentation only: no new feature or content. As after any update, the error pages are rewritten once.
 
 == Changelog ==
+
+= 1.5.0 =
+* With Rank Math active, the title tags, descriptions, share image and structured data now come from the theme, as they do without it.
+* The Home page has a description of its own.
+* The argument page opens with what the Islamic Dilemma is, and the full reply opens with its answer from Q 5:48.
+* Shorter search titles and descriptions for the argument page, the full reply and the FAQ, and two FAQ questions asked the way readers search for them.
 
 = 1.4.20 =
 * The Sīrah article links its John 15 reference to the verse on thebible.exposed.

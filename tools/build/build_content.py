@@ -43,7 +43,8 @@ def slugify(name):
 
 # Pages whose content comes from their template, not from an article file.
 STATIC_PAGES = [
-    {"type": "page", "slug": "home", "title": "Home", "excerpt": "", "order": 0, "blocks": []},
+    {"type": "page", "slug": "home", "title": "Home",
+     "excerpt": "The Islamic Dilemma says the Qur'an affirms a Bible it contradicts. Read the argument premise by premise, and the Muslim reply.", "order": 0, "blocks": []},
     {"type": "page", "slug": "enrichment", "title": "Enrichment",
      "excerpt": "Commentary, close readings and replies.", "order": 4, "blocks": []},
 ]

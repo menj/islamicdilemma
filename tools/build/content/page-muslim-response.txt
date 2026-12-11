@@ -1,9 +1,11 @@
 type: page
 slug: muslim-response
 title: The Islamic Dilemma, answered in full
-excerpt: The argument needs the Qur'an to hold one of two positions about the Bible. Read in Arabic and in context, it holds neither.
+excerpt: The Islamic Dilemma refuted: the Qur'an confirms the Gospel God gave Jesus and judges the books in circulation (Q 5:48). Read why.
 order: 2
 image: konya-manuscript.webp | Gold-illuminated pages of an old Qur'an manuscript in Konya, Türkiye | An illuminated Qur’an manuscript, Konya. Photo: <a href="https://www.pexels.com/photo/a-close-up-of-an-old-quran-book-27980497/">astar / Pexels</a>
+
+The Islamic Dilemma offers the Qur'an two positions on the Bible and leaves out the one the Qur'an takes. The Qur'an confirms the revelation God gave Moses and Jesus, and as *muhaymin*, a guardian, it judges the scripture in people's hands, keeping what agrees with that revelation and setting aside what does not {Q 5:48}.
 
 The argument known as the Islamic Dilemma is short, which is much of its appeal. The Qur'an, it says, affirms the Torah and the Gospel as revelation.
 

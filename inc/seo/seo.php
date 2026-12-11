@@ -11,7 +11,9 @@
  * - /llms.txt, a plain-text map of the site for AI assistants.
  *
  * Everything here stands down if a dedicated SEO plugin is active, so the
- * page never carries two sets of tags.
+ * page never carries two sets of tags. With Rank Math, inc/seo/rank-math.php
+ * hands the plugin the theme's titles, descriptions and share image, and the
+ * theme's JSON-LD graph replaces the plugin's.
  *
  * @package islamicdilemma
  */
@@ -31,6 +33,22 @@ function islamicdilemma_seo_enabled() {
 }
 
 /**
+ * Whether the theme is building a title for an SEO plugin that prints it
+ * (inc/seo/rank-math.php). While it is, islamicdilemma_title_parts() runs
+ * even though islamicdilemma_seo_enabled() is false.
+ *
+ * @param bool|null $on True or false to set, null to read.
+ * @return bool
+ */
+function islamicdilemma_seo_shaping( $on = null ) {
+	static $shaping = false;
+	if ( null !== $on ) {
+		$shaping = (bool) $on;
+	}
+	return $shaping;
+}
+
+/**
  * Every page title reads "<page title, keyword or description> | <site title>".
  * The page number joins the first part, and the front page uses the tagline as its description.
  *
@@ -38,7 +56,7 @@ function islamicdilemma_seo_enabled() {
  * @return array
  */
 function islamicdilemma_title_parts( $parts ) {
-	if ( ! islamicdilemma_seo_enabled() ) {
+	if ( ! islamicdilemma_seo_enabled() && ! islamicdilemma_seo_shaping() ) {
 		return $parts;
 	}
 	$site = get_bloginfo( 'name', 'display' );
@@ -487,10 +505,18 @@ function islamicdilemma_print_schema() {
  * Print the head tags.
  */
 function islamicdilemma_seo_head() {
-	if ( ! islamicdilemma_seo_enabled() ) {
+	if ( is_404() ) {
 		return;
 	}
-	if ( is_404() ) {
+	if ( ! islamicdilemma_seo_enabled() ) {
+		// Rank Math prints the tags with the theme's values; the theme adds
+		// its own structured data in place of Rank Math's (inc/seo/rank-math.php).
+		if ( function_exists( 'islamicdilemma_rank_math_bridge' ) && islamicdilemma_rank_math_bridge() ) {
+			if ( islamicdilemma_has_author() ) {
+				printf( '<link rel="author" href="%s">' . "\n", esc_url( islamicdilemma_author_url() ) );
+			}
+			islamicdilemma_print_schema();
+		}
 		return;
 	}
 	$description = islamicdilemma_meta_description();

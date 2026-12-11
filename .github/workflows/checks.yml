@@ -30,6 +30,8 @@ jobs:
         run: php tests/article-parts-test.php
       - name: Title tags
         run: php tests/seo-titles-test.php
+      - name: Rank Math bridge
+        run: php tests/rank-math-bridge-test.php
   javascript:
     runs-on: ubuntu-latest
     steps:

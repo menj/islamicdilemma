@@ -1,7 +1,7 @@
 type: page
 slug: faq
 title: Frequently asked questions
-excerpt: Short, sourced answers to the questions readers ask most about the Islamic Dilemma, the Qur'an's verses on the Torah and the Gospel, and what Muslims believe about the Bible.
+excerpt: Short, sourced answers on the Islamic Dilemma and the Qur'an's verses on the Torah and the Gospel. Find your question here.
 order: 14
 
 !lead These are the questions we are asked most often, answered briefly, each with a pointer to the page where the full case is made. Select a question to open its answer.
@@ -12,9 +12,9 @@ order: 14
 
 ::q Why is it called a dilemma? | A dilemma offers two options, each leading to the same conclusion. This one says the Bible is either preserved or corrupted, and that either way the Qur'an fails. The reply is that it leaves out a third option, the one the Qur'an itself states.
 
-::q Who makes the argument? | It circulates mainly through Sam Shamoun and the Answering Islam website, and David Wood's videos and platforms. [Two standards](/two-standards-method-behind-dilemma/) examines the method of their material.
+::q Who came up with the Islamic Dilemma? | In English, Sam Shamoun set it out on the Answering Islam website, and David Wood put it into the form of a syllogism in his videos and on his platforms. [Two standards](/two-standards-method-behind-dilemma/) examines the method of their material.
 
-::q Does it show Islam is false? | No. Even a sound version would only show a problem in how Muslims describe the Bible. And this one is unsound: it depends on four substitutions the Qur'an never makes, set out in [Which Bible?](/which-bible-one-gospel-many-canons/).
+::q Is the Islamic Dilemma true? | No. Even a sound version would only show a problem in how Muslims describe the Bible. And this one is unsound: it depends on four substitutions the Qur'an never makes, set out in [Which Bible?](/which-bible-one-gospel-many-canons/).
 
 ## About the verses {#verses}
 
@@ -32,7 +32,7 @@ order: 14
 
 ::q Do Muslims say the Bible is entirely corrupted? | No. Classical scholars mostly located corruption in meaning, read the Bible through the Qur'an as the criterion, and quoted what agreed with it. See [What classical Muslim scholars actually said about taḥrīf](/what-classical-muslim-scholars-said-about-tahrif/).
 
-::q What does the Qur'an mean by the Injīl? | The revelation God gave to Jesus, always in the singular. It is not the four Gospels, which Irenaeus argued for around 180 CE. See [Where is the Injil?](/injil-where-is-it/)
+::q What does the Qur'an mean by the Injīl? | The revelation God gave to Jesus, always in the singular, and the word itself is the Arabic form of the Greek for [good news, or gospel](https://injil.help/islamic-dilemma/what-is-injil/). It is not the four Gospels, which Irenaeus argued for around 180 CE. See [Where is the Injil?](/injil-where-is-it/)
 
 ::q Which Bible is meant? | The question has no single answer: the churches' canons differ, and the Syriac Christians of Arabia read a 22-book New Testament. See [Which Bible?](/which-bible-one-gospel-many-canons/)
 
