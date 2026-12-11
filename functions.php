@@ -34,6 +34,7 @@ $islamicdilemma_files = array(
 	'/inc/identity/author.php',
 	'/inc/seo/seo.php',
 	'/inc/seo/schema.php',
+	'/inc/seo/rank-math.php',
 	'/inc/identity/book.php',
 	'/inc/identity/brand.php',
 	'/inc/presentation/login.php',

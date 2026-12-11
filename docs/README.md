@@ -41,6 +41,7 @@ php tests/error-pages-test.php
 php tests/htaccess-files-test.php
 php tests/article-parts-test.php
 php tests/seo-titles-test.php
+php tests/rank-math-bridge-test.php
 php tests/live-logs-test.php
 php tools/build/error_pages.php --check
 find assets blocks tools tests -name '*.js' -print0 | xargs -0 -n1 node --check
@@ -84,7 +85,7 @@ To release: bump the version in `style.css` and `docs/readme.txt`, add the entry
 | `inc/presentation/` | Light-only mode, render filters, the reading progress bar (`progress.php`), the login screen, the error pages and their HTML |
 | `inc/data/` | `contextual-links.json`, the phrases and the page each links to; `seo-titles.json`, the short title parts |
 | `inc/security/` | `hardening.php`: REST users, XML-RPC and the `.htaccess` sections |
-| `inc/seo/` | Titles, descriptions, Open Graph, the JSON-LD graph, robots.txt and `/llms.txt` |
+| `inc/seo/` | Titles, descriptions, Open Graph, the JSON-LD graph, robots.txt and `/llms.txt` (`seo.php`, `schema.php`), and the values handed to Rank Math (`rank-math.php`) |
 | `content/` | Pages, posts, terms, settings and the reading list as JSON, with `manifest.json` |
 | `assets/` | `css/`, `js/`, `fonts/`, `img/`, `brand/` and `downloads/` (the quick reference PDF) |
 | `errors/` | Static 403, 500, 502, 503 and 504 pages for a site at the domain root |
@@ -192,6 +193,7 @@ Appearance, Theme content (`themes.php?page=islamicdilemma-content`, capability 
 | `islamicdilemma_remove_other_content` | the option, `1` | First activation moves other posts and pages to the Trash |
 | `islamicdilemma_remove_other_tags` | the option, `1` | Each sync deletes tags not in `content/terms.json` |
 | `islamicdilemma_seo_enabled` | true, false with an SEO plugin active | The theme's title format, meta tags and JSON-LD |
+| `islamicdilemma_rank_math_bridge` | true when Rank Math is active | Hands Rank Math the theme's title, descriptions and share image, and prints the theme's JSON-LD in place of Rank Math's |
 | `islamicdilemma_llms_txt_enabled` | true | Serves `/llms.txt` |
 | `islamicdilemma_contact_recipient` | `admin_email` | Where the contact form mails |
 | `islamicdilemma_author` | `author.json` | The author's details |
@@ -385,7 +387,7 @@ Edit `author.json` in the theme folder to identify the site's author:
 
 Every page gets a title in the form `<page> | Islamic Dilemma Is No Dilemma` (`islamicdilemma_title_parts()`), under 60 characters (`ISLAMICDILEMMA_TITLE_MAX`, 59), Open Graph and Twitter tags, and one JSON-LD graph. A first part that would run over takes its short form from `inc/data/seo-titles.json` (`islamicdilemma_seo_title_lead()`, filter `islamicdilemma_seo_titles`); anything else is cut at a word (`islamicdilemma_title_cut()`). Headings keep the full title.
 
-The meta description comes from the excerpt (`islamicdilemma_meta_description()`). The shipped Home page has none, so the front page takes the tagline and a fixed sentence, and an article without one takes its first 32 words.
+The meta description comes from the excerpt (`islamicdilemma_meta_description()`). The shipped Home page has its own; a front page without one takes the tagline and a fixed sentence, and an article without one takes its first 32 words.
 
 The JSON-LD graph holds:
 
@@ -398,7 +400,19 @@ The JSON-LD graph holds:
 
 The WebPage's speakable selectors are the title, the deck, the key points box, lead paragraphs and gold callouts. The Article's `wordCount` comes from `islamicdilemma_word_count()`. No FAQPage node is ever printed, even where an article carries FAQ-style Details blocks.
 
-Search results are `noindex, follow`, archives carry a canonical link, and `/llms.txt` lists the site for AI assistants. With Yoast, Rank Math, AIOSEO, SEOPress or The SEO Framework active, the theme prints none of this (`islamicdilemma_seo_enabled`). `.claude/SEO.md` holds the rules every change must meet.
+Search results are `noindex, follow`, archives carry a canonical link, and `/llms.txt` lists the site for AI assistants. With Yoast, AIOSEO, SEOPress or The SEO Framework active, the theme prints none of this (`islamicdilemma_seo_enabled`).
+
+With Rank Math active, `inc/seo/rank-math.php` hands the plugin the theme's values through its filters, checked against Rank Math 1.0.284:
+
+| Rank Math hook | Theme value |
+|---|---|
+| `rank_math/frontend/title` | The title from `islamicdilemma_title_parts()`. Rank Math answers `pre_get_document_title` with it, so the theme builds its title in a nested pass with `islamicdilemma_seo_shaping()` on and Rank Math's answer set aside |
+| `rank_math/frontend/description`, `rank_math/opengraph/facebook/og_description`, `rank_math/opengraph/twitter/twitter_description` | `islamicdilemma_meta_description()` |
+| `rank_math/opengraph/{facebook,twitter}/add_additional_images` | `islamicdilemma_page_image()`, when Rank Math found no image |
+| `rank_math/opengraph/slack_enhanced_data` | The author's name in "Written by"; no labels on the front page |
+| `rank_math/json_ld` | Empty, so Rank Math prints no graph; `islamicdilemma_seo_head()` prints the theme's and `rel="author"` |
+
+A value typed into Rank Math's box (`rank_math_title`, `rank_math_description`) wins. Rank Math keeps the canonical link, the robots meta tag and its XML sitemap. `tests/rank-math-bridge-test.php` covers the bridge. `.claude/SEO.md` holds the rules every change must meet.
 
 Old addresses that crawlers still ask for redirect with a 301 (`islamicdilemma_moved_address()` in `inc/content/tools.php`). These are the verse tags without separators (`/tag/q-568/` to `/tag/q-5-68/`) and dated addresses such as `/2026/10/27/is-the-god-of-islam-distant/`.
 

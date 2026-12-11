@@ -1,6 +1,6 @@
 # Islamic Dilemma: single source of truth
 
-Version 1.4.20. This file holds the fixed facts of the theme and the rules every change follows. On a matter of fact it wins over every other file in the repository. `.claude/FARUQI.md` holds the principle these facts serve; if the two ever pull apart, stop and ask the owner.
+Version 1.5.0. This file holds the fixed facts of the theme and the rules every change follows. On a matter of fact it wins over every other file in the repository. `.claude/FARUQI.md` holds the principle these facts serve; if the two ever pull apart, stop and ask the owner.
 
 ## Identity
 
@@ -31,6 +31,8 @@ Copied word for word from `.claude/CLAUDE.md`. The repository history starts on 
 - Recorded by 2026-11-02. The site's author is Mohd Elfie Nieshaem Juferi (author.json). The paper *Reconsidering the "Islamic Dilemma"* (2026) is the site's backbone.
 - Recorded by 2026-11-02. People, publications and organisations named in that paper may be named on the site as the paper names them. Do not name others who present the argument. Credit the compilers of material in the credits only. Articles cite the verse, hadith, tafsir entry, manuscript or work itself. Named scholars of record, such as classical authorities and academic writers of reference works, stay.
 - Recorded by 2026-11-02. Keep the existing site structure: navigation, pages, their order and their existing sections stay. The paper is worked in through new enrichment articles in the existing categories and through added sections and citations within existing pages, never by restructuring them.
+
+- 2026-12-11. Rank Math stays active on the live site. The theme hands it its titles, descriptions, share image and structured data (`inc/seo/rank-math.php`). The site's name is "Islamic Dilemma Is No Dilemma".
 
 The same file sets these rules, also word for word:
 
@@ -162,7 +164,7 @@ These are stored in live databases or `.htaccess` files. A rename would lose dat
 |---|---|
 | Options | `islamicdilemma_content_state`, `islamicdilemma_content_registry`, `islamicdilemma_remove_other_content`, `islamicdilemma_remove_other_tags`, `islamicdilemma_initial_cleanup_done`, `islamicdilemma_attach_waiting`, `islamicdilemma_attach_scanned`, `islamicdilemma_dates_repaired`, `islamicdilemma_dropins_status` |
 | Post meta | `_islamicdilemma_key`, `_islamicdilemma_checksum`, `_islamicdilemma_source`, `_islamicdilemma_asset`, `_islamicdilemma_attach_pending`, `_islamicdilemma_key_points`, `_islamicdilemma_content_hash` |
-| Filters | `islamicdilemma_remove_other_content`, `islamicdilemma_remove_other_tags`, `islamicdilemma_seo_enabled`, `islamicdilemma_llms_txt_enabled`, `islamicdilemma_contact_recipient`, `islamicdilemma_author`, `islamicdilemma_book`, `islamicdilemma_reading_path`, `islamicdilemma_next_steps`, `islamicdilemma_progress_enabled`, `islamicdilemma_contextual_links_map`, `islamicdilemma_contextual_links_enabled`, `islamicdilemma_contextual_links_max`, `islamicdilemma_seo_titles` |
+| Filters | `islamicdilemma_remove_other_content`, `islamicdilemma_remove_other_tags`, `islamicdilemma_seo_enabled`, `islamicdilemma_llms_txt_enabled`, `islamicdilemma_contact_recipient`, `islamicdilemma_author`, `islamicdilemma_book`, `islamicdilemma_reading_path`, `islamicdilemma_next_steps`, `islamicdilemma_progress_enabled`, `islamicdilemma_contextual_links_map`, `islamicdilemma_contextual_links_enabled`, `islamicdilemma_contextual_links_max`, `islamicdilemma_seo_titles`, `islamicdilemma_rank_math_bridge` |
 | Blocks and styles | `islamicdilemma/answer-box`, `islamicdilemma/next-step`, the `faq` style of Details blocks, the `islamicdilemma/faq` pattern |
 | Constants | `ISLAMICDILEMMA_ALLOW_XMLRPC`, `ISLAMICDILEMMA_BLOCK_DIRECT_FILES`, `ISLAMICDILEMMA_DISABLE_SUPERSEDE` |
 | `.htaccess` markers | `Block xmlrpc.php`, `Islamic Dilemma: block direct file access` |

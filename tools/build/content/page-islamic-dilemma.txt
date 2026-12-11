@@ -1,12 +1,12 @@
 type: page
 slug: islamic-dilemma
 title: Understanding the Islamic Dilemma
-excerpt: The argument as its advocates present it: its premises, the verses it cites, the questions it asks, and where it is meant to lead.
+excerpt: The Islamic Dilemma: a Christian case that the Qur'an fails whether the Gospel is sound or corrupted. See it set out step by step.
 order: 1
 
-!lead A reply is only worth reading if it answers the argument its opponents actually make. This page states the Islamic Dilemma as its advocates present it, in their order and with their verses, before the [Muslim response](/muslim-response/) examines it. Where we think a step is weak, we say so only in the margin.
+!lead The Islamic Dilemma is an argument Christian apologists put to Muslims: whether the Gospel is sound or corrupted, they say, the Qur'an's own verses about it prove Islam false. This page states it as its advocates present it, in their order and with their verses, before the [Muslim response](/muslim-response/) examines it.
 
-The page itself is meant to be a version of the argument its own advocates would recognise.
+A reply is only worth reading if it answers the argument as its opponents make it. Where we think a step is weak, we say so only in the margin, and the page itself is meant to be a version of the argument its own advocates would recognise.
 
 ## Why this page exists {#why}
 
@@ -35,7 +35,7 @@ Set out in steps, the argument runs like this:
 
 Advocates often add a seventh step, about God. If the Gospel was revealed as guidance and was then lost, they ask, does that not mean God failed to protect His own guidance? Either way, the argument concludes, the problem lies with the Qur'an.
 
-## Who makes it, and its formal shape {#formal}
+## Who came up with it, and its formal shape {#formal}
 
 In English, the argument was set out by Sam Shamoun on the Answering Islam website and put into the form of a syllogism by David Wood, through Acts 17 Apologetics and Answering Muslims. The study [*Reconsidering the "Islamic Dilemma"*](https://www.academia.edu/166160379/Reconsidering_The_Islamic_Dilemma) states its strongest form in five lines:
 

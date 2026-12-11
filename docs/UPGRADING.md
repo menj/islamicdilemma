@@ -27,6 +27,16 @@ wp option update islamicdilemma_remove_other_tags 0
 
 ## Notes by version
 
+### To 1.5.0
+
+Upload the whole theme folder. Then, if Rank Math is active:
+
+1. Under Settings, General, set the Site Title to "Islamic Dilemma Is No Dilemma". Rank Math kept the name it was given, and every title tag ends with the Site Title.
+2. Open a page and view its source. The title should read like "What is the Islamic Dilemma | Islamic Dilemma Is No Dilemma", and there should be one `application/ld+json` script, the theme's.
+3. A page whose Rank Math box holds a typed title or description keeps it. Clear the box to let the theme's value through.
+
+The four rewritten pages (Home, Understanding the Islamic Dilemma, the full reply and the FAQ) update on the next page load. A page edited in WordPress keeps its own text; compare it with the theme's copy under Appearance, Theme content.
+
 ### To 1.4.20
 
 Upload the whole theme folder. Nothing else to do. The Sīrah article is rewritten from the theme on the next page load, unless it was edited by hand.
