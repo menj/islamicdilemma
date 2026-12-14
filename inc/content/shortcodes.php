@@ -251,3 +251,151 @@ function islamicdilemma_sitemap() {
 	return $html;
 }
 add_shortcode( 'islamicdilemma_sitemap', 'islamicdilemma_sitemap' );
+
+
+/**
+ * Resolve a published article by its stable slug, without changing the main query.
+ * @param string $slug Post slug.
+ * @return WP_Post|null
+ */
+function islamicdilemma_editorial_post( $slug ) {
+	$post = get_page_by_path( $slug, OBJECT, 'post' );
+	return $post && 'publish' === $post->post_status && ! $post->post_password ? $post : null;
+}
+
+/** Links to the main questions of the site, in a compact second navigation row. */
+function islamicdilemma_focus() {
+	$topics = array(
+		'Taḥrīf' => 'how-quran-describes-alteration',
+		'Injīl' => 'injil-where-is-it',
+		'Qur’an 5:48' => 'what-does-quran-5-48-confirm',
+		'Biblical canon' => 'which-bible-one-gospel-many-canons',
+		'Crucifixion' => 'quran-4-157-and-history-of-crucifixion',
+		'Jesus and God' => 'did-jesus-claim-to-be-god',
+	);
+	$links = '';
+	foreach ( $topics as $label => $slug ) {
+		$post = islamicdilemma_editorial_post( $slug );
+		if ( $post ) {
+			$links .= '<a href="' . esc_url( get_permalink( $post ) ) . '">' . esc_html( $label ) . '</a>';
+		}
+	}
+	return $links ? '<nav class="id-focus" aria-label="Research topics"><div class="id-focus-inner"><span class="id-editorial-label">In focus</span>' . $links . '</div></nav>' : '';
+}
+add_shortcode( 'islamicdilemma_focus', 'islamicdilemma_focus' );
+
+/**
+ * A card for a published article. The text comes from the post, not a second copy.
+ * @param WP_Post $post Article.
+ * @param bool    $image Show the article's featured image, if present.
+ * @param bool    $excerpt Show the excerpt.
+ * @return string
+ */
+function islamicdilemma_editorial_card( $post, $image = false, $excerpt = false ) {
+	$url = get_permalink( $post );
+	$html = '<article class="id-editorial-card">';
+	if ( $image && has_post_thumbnail( $post ) ) {
+		$html .= '<div class="id-editorial-image">' . get_the_post_thumbnail( $post, 'large', array( 'loading' => 'lazy', 'decoding' => 'async' ) ) . '</div>';
+	}
+	$html .= '<div class="id-editorial-copy"><h3><a href="' . esc_url( $url ) . '">' . esc_html( get_the_title( $post ) ) . '</a></h3>';
+	if ( $excerpt ) {
+		$html .= '<p>' . esc_html( wp_strip_all_tags( get_the_excerpt( $post ) ) ) . '</p>';
+	}
+	$html .= '<span class="id-editorial-date">' . esc_html( get_the_date( '', $post ) ) . '</span></div></article>';
+	return $html;
+}
+
+/** Selected external readings, linked to the author's own publication. */
+function islamicdilemma_external_readings() {
+	$items = array(
+		array( 'The Origin of the “Islamic Dilemma”', '2025-10-24', 'Historical perspective', 'https://cledwards1.substack.com/p/the-origin-of-the-islamic-dilemma', 'A reading on the history of the polemic.', 'islamic-dilemma', 'Understanding the Islamic Dilemma', 'page' ),
+		array( 'The Bible Cooks the Islamic Dilemma', '2025-08-22', 'Scripture and preservation', 'https://cledwards1.substack.com/p/the-bible-cooks-the-islamic-dilemma', 'A reading on textual corruption and divine safeguarding.', 'how-quran-describes-alteration', 'How the Qur’an describes alteration', 'post' ),
+	);
+	$html = '<section class="id-external"><span class="id-editorial-label">From the wider debate</span><h2>Perspectives from other writers</h2><p>Selected external readings. The views expressed belong to their author.</p><div class="id-external-grid">';
+	foreach ( $items as $item ) {
+		$html .= '<article><span class="id-editorial-label">' . esc_html( $item[2] ) . '</span><h3><a href="' . esc_url( $item[3] ) . '">' . esc_html( $item[0] ) . '</a></h3><p class="id-editorial-date">C. L. Edwards · <time datetime="' . esc_attr( $item[1] ) . '">' . esc_html( date_i18n( 'j F Y', strtotime( $item[1] . ' UTC' ) ) ) . '</time></p><p>' . esc_html( $item[4] ) . '</p><a class="id-editorial-link" href="' . esc_url( $item[3] ) . '">Read original ↗</a>';
+		$related = get_page_by_path( $item[5], OBJECT, $item[7] );
+		if ( $related && 'publish' === $related->post_status && ! $related->post_password ) {
+			$html .= '<p class="id-external-related">Related: <a href="' . esc_url( get_permalink( $related ) ) . '">' . esc_html( $item[6] ) . '</a></p>';
+		}
+		$html .= '</article>';
+	}
+	return $html . '</div></section>';
+}
+
+/** Curated reading routes using the existing archive and published articles. */
+function islamicdilemma_editorial_collections() {
+	$items = array(
+		array( 'The Transmission of Scripture', 'Manuscripts, textual variants and canon formation.', 'biblical-texts', 'category' ),
+		array( 'Classical Muslim Scholarship', 'Taḥrīf and the exegetical tradition.', 'what-classical-muslim-scholars-said-about-tahrif', 'post' ),
+		array( 'Jesus in the Qur’an and the Bible', 'Christology and comparative theology.', 'jesus-in-gospels-and-quran', 'page' ),
+		array( 'The Preservation of the Qur’an', 'Qirāʾāt and textual transmission.', 'qiraat-and-preservation-of-quran', 'post' ),
+	);
+	$html = '';
+	foreach ( $items as $item ) {
+		if ( 'category' === $item[3] ) {
+			$term = get_category_by_slug( $item[2] );
+			$url = $term ? get_term_link( $term ) : '';
+		} else {
+			$post = get_page_by_path( $item[2], OBJECT, $item[3] );
+			$url = $post && 'publish' === $post->post_status && ! $post->post_password ? get_permalink( $post ) : '';
+		}
+		if ( $url && ! is_wp_error( $url ) ) {
+			$html .= '<article><h3><a href="' . esc_url( $url ) . '">' . esc_html( $item[0] ) . '</a></h3><p>' . esc_html( $item[1] ) . '</p></article>';
+		}
+	}
+	return $html ? '<section class="id-editorial-section"><h2>Research collections</h2><div class="id-collections">' . $html . '</div></section>' : '';
+}
+
+/** Editorial front of the Enrichment archive; subsequent pages keep the ordinary archive. */
+function islamicdilemma_editorial() {
+	if ( ! is_home() || is_paged() ) {
+		return '';
+	}
+	$lead = islamicdilemma_editorial_post( 'what-does-quran-5-48-confirm' );
+	$rail = get_posts( array( 'category_name' => 'replies-and-rejoinders', 'numberposts' => 3, 'post_status' => 'publish', 'has_password' => false, 'orderby' => 'date', 'order' => 'DESC' ) );
+	$html = '<div class="id-editorial">';
+	if ( $lead || $rail ) {
+		$html .= '<section class="id-editorial-section"><h2>Featured research</h2><div class="id-lead-grid">';
+		if ( $lead ) {
+			$html .= '<div class="id-lead"><span class="id-editorial-label">Qur’anic Studies</span>' . islamicdilemma_editorial_card( $lead, true, true ) . '</div>';
+		}
+		if ( $rail ) {
+			$html .= '<div class="id-editorial-rail"><span class="id-editorial-label">Latest replies and rejoinders</span>';
+			foreach ( $rail as $post ) {
+				$html .= islamicdilemma_editorial_card( $post );
+			}
+			$html .= '</div>';
+		}
+		$html .= '</div></section>';
+	}
+	foreach ( array( 'biblical-texts' => 'Biblical Texts', 'quranic-studies' => 'Qur’anic Studies' ) as $slug => $label ) {
+		$args = array( 'category_name' => $slug, 'numberposts' => 3, 'post_status' => 'publish', 'has_password' => false, 'orderby' => 'date', 'order' => 'DESC' );
+		if ( $lead ) {
+			$args['exclude'] = array( $lead->ID );
+		}
+		$posts = get_posts( $args );
+		if ( ! $posts ) {
+			continue;
+		}
+		$term = get_category_by_slug( $slug );
+		$url = $term ? get_term_link( $term ) : '';
+		$html .= '<section class="id-editorial-section"><div class="id-editorial-heading"><h2>' . esc_html( $label ) . '</h2>';
+		if ( $url && ! is_wp_error( $url ) ) {
+			$html .= '<a class="id-editorial-link" href="' . esc_url( $url ) . '">View all</a>';
+		}
+		$html .= '</div><div class="id-editorial-grid">';
+		foreach ( $posts as $post ) {
+			$html .= islamicdilemma_editorial_card( $post, true );
+		}
+		$html .= '</div></section>';
+	}
+	return $html . islamicdilemma_external_readings() . islamicdilemma_editorial_collections() . '<div class="id-editorial-section"><h2>All articles</h2></div></div>';
+}
+add_shortcode( 'islamicdilemma_editorial', 'islamicdilemma_editorial' );
+
+/** Keep the homepage's five patterns; add reading routes to its last section. */
+function islamicdilemma_editorial_home() {
+	return is_front_page() ? '<div class="id-editorial">' . islamicdilemma_external_readings() . islamicdilemma_editorial_collections() . '</div>' : '';
+}
+add_shortcode( 'islamicdilemma_editorial_home', 'islamicdilemma_editorial_home' );

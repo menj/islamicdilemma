@@ -157,3 +157,11 @@ id_check( 1 === substr_count( $json_ld, '</script>' ) && false === strpos( $json
 $id_person = islamicdilemma_person_node();
 id_check( is_array( $id_person ) && 'https://menj.bio' === $id_person['url'] && in_array( 'https://menj.bio', (array) $id_person['sameAs'], true ), 'The author Person has url and sameAs https://menj.bio' );
 
+
+id_go_to( '' );
+$home_readings = islamicdilemma_editorial_home();
+id_check( false !== strpos( $home_readings, 'The Bible Cooks the Islamic Dilemma' ), 'Homepage links to the attributed external readings' );
+id_check( false !== strpos( islamicdilemma_focus(), 'what-does-quran-5-48-confirm' ), 'Focus navigation resolves published posts' );
+$external = islamicdilemma_external_readings();
+id_check( 2 === substr_count( $external, 'Read original' ) && 2 === substr_count( $external, 'C. L. Edwards' ), 'Both external readings retain their authorship and source links' );
+id_check( false !== strpos( islamicdilemma_editorial_collections(), 'The Preservation of the Qur’an' ), 'Collections resolve existing research' );
