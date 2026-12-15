@@ -163,5 +163,8 @@ $home_readings = islamicdilemma_editorial_home();
 id_check( false !== strpos( $home_readings, 'The Bible Cooks the Islamic Dilemma' ), 'Homepage links to the attributed external readings' );
 id_check( false !== strpos( islamicdilemma_focus(), 'what-does-quran-5-48-confirm' ), 'Focus navigation resolves published posts' );
 $external = islamicdilemma_external_readings();
-id_check( 2 === substr_count( $external, 'Read original' ) && 2 === substr_count( $external, 'C. L. Edwards' ), 'Both external readings retain their authorship and source links' );
+id_check( 4 === substr_count( $external, 'Read original' ) && 2 === substr_count( $external, 'C. L. Edwards' ) && false !== strpos( $external, 'Ijaz Ahmad' ) && false !== strpos( $external, 'Islamic Awareness' ), 'Four external readings retain their authorship and source links' );
+foreach ( array( 'https://cledwards1.substack.com/p/the-origin-of-the-islamic-dilemma', 'https://cledwards1.substack.com/p/the-bible-cooks-the-islamic-dilemma', 'https://callingchristians.com/2026/12/04/solutions-to-the-islamic-dilemma/', 'https://www.islamic-awareness.org/quran/muhbible' ) as $source_url ) {
+	id_check( 2 === substr_count( $external, 'href="' . $source_url . '"' ), 'Title and reading link both lead to the original: ' . $source_url );
+}
 id_check( false !== strpos( islamicdilemma_editorial_collections(), 'The Preservation of the Qur’an' ), 'Collections resolve existing research' );
