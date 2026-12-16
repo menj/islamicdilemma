@@ -4,11 +4,8 @@
  *
  * The site's pages and posts ship with the theme as JSON files in /content.
  *
- * - On first activation, the theme imports all of its content, moves every
- *   other post and page to the Trash (recoverable for 30 days), and sets the
- *   front page, the posts page (Enrichment) and pretty permalinks. Removing
- *   other content is on by default; it can be switched off under
- *   Appearance → Theme content, or with the islamicdilemma_remove_other_content filter.
+ * - The first import keeps existing posts, pages and tags by default. Optional
+ *   cleanup runs only after a successful import. The two settings are separate.
  * - Images in the content are added to the Media Library, so WordPress
  *   serves them at responsive sizes. Cron adds them in short batches after
  *   a sync (islamicdilemma_attach_batch()); the sync itself never sideloads.
@@ -16,7 +13,7 @@
  *   new items are added, unchanged theme items are updated, and theme items
  *   removed from the theme are moved to the Trash.
  * - A theme item that has been edited by hand (its text, or settings such as
- *   status, slug, date, order, parent, template, comments, categories, tags
+ *   author, status, slug, date, order, parent, template, comments, categories, tags
  *   or featured image) is never overwritten, trashed
  *   or otherwise touched, and one the owner deleted is never recreated,
  *   unless the owner explicitly restores it (Appearance → Theme content, or
@@ -43,35 +40,47 @@ const ISLAMICDILEMMA_REMOVE_TAGS_OPTION = 'islamicdilemma_remove_other_tags';
 
 /**
  * Whether each sync deletes tags that are not part of the theme.
- * On unless the owner switches it off.
+ * Off unless the owner opts in.
  *
  * @return bool
  */
 function islamicdilemma_removes_other_tags() {
-	return (bool) apply_filters( 'islamicdilemma_remove_other_tags', '0' !== (string) get_option( ISLAMICDILEMMA_REMOVE_TAGS_OPTION, '1' ) );
+	return (bool) apply_filters( 'islamicdilemma_remove_other_tags', '1' === (string) get_option( ISLAMICDILEMMA_REMOVE_TAGS_OPTION, '0' ) );
 }
 
 /**
- * Delete tags whose slug is not in the theme's terms.json. Posts keep every other tag.
+ * The same list feeds the preview and the optional tag cleanup.
  *
- * @param array $report Sync report, updated in place.
+ * @return WP_Term[]|WP_Error
  */
-function islamicdilemma_remove_other_tags( &$report ) {
+function islamicdilemma_other_tags() {
 	$terms = islamicdilemma_read_json( 'terms.json' );
 	$keep  = array_column( (array) ( $terms['tags'] ?? array() ), 'slug' );
-	$names = array_map( 'mb_strtolower', array_column( (array) ( $terms['tags'] ?? array() ), 'name' ) );
 	if ( ! $keep ) {
-		return;
+		return array();
 	}
-	$tags = get_terms( array( 'taxonomy' => 'post_tag', 'hide_empty' => false ) );
+	$names = array_map( 'mb_strtolower', array_column( $terms['tags'], 'name' ) );
+	$tags  = get_terms( array( 'taxonomy' => 'post_tag', 'hide_empty' => false ) );
 	if ( is_wp_error( $tags ) ) {
+		return $tags;
+	}
+	return array_filter( $tags, static function ( $tag ) use ( $keep, $names ) {
+		return ! in_array( $tag->slug, $keep, true ) && ! in_array( mb_strtolower( $tag->name ), $names, true );
+	} );
+}
+
+/** Delete only the tags shown by the optional cleanup rule. */
+function islamicdilemma_remove_other_tags( &$report ) {
+	$tags = islamicdilemma_other_tags();
+	if ( is_wp_error( $tags ) ) {
+		$report['errors'][] = $tags->get_error_message();
 		return;
 	}
 	foreach ( $tags as $tag ) {
-		if ( in_array( $tag->slug, $keep, true ) || in_array( mb_strtolower( $tag->name ), $names, true ) ) {
-			continue; // A theme tag, matched by slug or by name.
-		}
-		if ( wp_delete_term( $tag->term_id, 'post_tag' ) ) {
+		$result = wp_delete_term( $tag->term_id, 'post_tag' );
+		if ( is_wp_error( $result ) || ! $result ) {
+			$report['errors'][] = $tag->name . ': could not delete tag.';
+		} else {
 			$report['removed_tags'][] = $tag->name;
 		}
 	}
@@ -79,22 +88,21 @@ function islamicdilemma_remove_other_tags( &$report ) {
 
 /**
  * Whether first activation moves non-theme posts and pages to the Trash.
- * On unless the owner switches it off.
+ * Off unless the owner opts in.
  *
  * @return bool
  */
 function islamicdilemma_removes_other_content() {
-	return (bool) apply_filters( 'islamicdilemma_remove_other_content', '0' !== (string) get_option( ISLAMICDILEMMA_REMOVE_OPTION, '1' ) );
+	return (bool) apply_filters( 'islamicdilemma_remove_other_content', '1' === (string) get_option( ISLAMICDILEMMA_REMOVE_OPTION, '0' ) );
 }
 
 /**
- * Content digest, including the manifest. File dates and lengths can remain
- * unchanged during deployment, so they cannot reliably detect an update.
- *
- * @return string
+ * The manifest lists each file checksum. Ordinary requests read only this file.
+ * A scheduled full check also covers partial uploads with an unchanged manifest.
  */
 function islamicdilemma_content_stamp() {
-	return islamicdilemma_content_fingerprint();
+	$path = islamicdilemma_content_dir() . '/manifest.json';
+	return is_readable( $path ) ? (string) hash_file( 'sha256', $path ) : '';
 }
 
 /**
@@ -252,10 +260,11 @@ function islamicdilemma_fill_placeholders( $html ) {
  * Checksum of what a person can edit: the text, and the settings an editor
  * can change in the sidebar or Quick Edit.
  *
- * @param WP_Post $post Post.
+ * @param WP_Post $post    Post.
+ * @param int     $version Use 2 to validate a legacy record without the author field.
  * @return string
  */
-function islamicdilemma_post_checksum( $post ) {
+function islamicdilemma_post_checksum( $post, $version = 3 ) {
 	$terms = array();
 	foreach ( array( 'category', 'post_tag' ) as $taxonomy ) {
 		$ids = wp_get_object_terms( $post->ID, $taxonomy, array( 'fields' => 'ids' ) );
@@ -280,7 +289,11 @@ function islamicdilemma_post_checksum( $post ) {
 		is_sticky( $post->ID ),
 		$terms,
 	);
-	return 'v2:' . md5( wp_json_encode( $fields ) );
+	if ( 2 === $version ) {
+		return 'v2:' . md5( wp_json_encode( $fields ) );
+	}
+	$fields[] = (int) $post->post_author;
+	return 'v3:' . md5( wp_json_encode( $fields ) );
 }
 
 /**
@@ -358,7 +371,7 @@ function islamicdilemma_item_text_unchanged( $post, $item ) {
 
 /**
  * Whether a post already matches everything a write of the item would set:
- * the text, status, slug, author, order, date, category and tags. Such a post needs
+ * the text, status, slug, order, date, category and tags. Such a post needs
  * no write at all.
  *
  * @param WP_Post $post Post.
@@ -368,7 +381,7 @@ function islamicdilemma_item_text_unchanged( $post, $item ) {
  */
 function islamicdilemma_post_matches_item( $post, $item, $cats ) {
 	if ( $post->post_type !== $item['type'] || $post->post_name !== $item['slug']
-		|| $post->post_status !== ( $item['status'] ?? 'publish' ) || (int) $post->post_author !== (int) islamicdilemma_content_author()
+		|| $post->post_status !== ( $item['status'] ?? 'publish' )
 		|| ! islamicdilemma_post_has_item_text( $post, $item ) ) {
 		return false;
 	}
@@ -439,7 +452,10 @@ function islamicdilemma_is_edited( $post ) {
 	if ( '' === $stored ) {
 		return true; // No recorded checksum: treat the post as the owner's, so the sync never overwrites or trashes it.
 	}
-	$current = 0 === strpos( $stored, 'v2:' ) ? islamicdilemma_post_checksum( $post ) : islamicdilemma_post_checksum_v1( $post );
+	if ( 0 === strpos( $stored, 'v3:' ) ) {
+		return $stored !== islamicdilemma_post_checksum( $post );
+	}
+	$current = 0 === strpos( $stored, 'v2:' ) ? islamicdilemma_post_checksum( $post, 2 ) : islamicdilemma_post_checksum_v1( $post );
 	return $current !== $stored;
 }
 
@@ -480,11 +496,12 @@ function islamicdilemma_restore_new_tags( $items, $registry ) {
 }
 
 /**
- * Create or update the categories the content uses.
+ * Create or update the terms the content uses.
  *
- * @return array Slug => term ID.
+ * @param array $report Import errors.
+ * @return array Category slug => term ID.
  */
-function islamicdilemma_sync_terms() {
+function islamicdilemma_sync_terms( &$report ) {
 	$terms = islamicdilemma_read_json( 'terms.json' );
 	$ids   = array();
 	foreach ( (array) ( $terms['categories'] ?? array() ) as $cat ) {
@@ -494,7 +511,9 @@ function islamicdilemma_sync_terms() {
 			continue;
 		}
 		$made = wp_insert_term( $cat['name'], 'category', array( 'slug' => $cat['slug'], 'description' => $cat['description'] ) );
-		if ( ! is_wp_error( $made ) ) {
+		if ( is_wp_error( $made ) ) {
+			$report['errors'][] = $cat['name'] . ': ' . $made->get_error_message();
+		} else {
 			$ids[ $cat['slug'] ] = (int) $made['term_id'];
 		}
 	}
@@ -508,16 +527,23 @@ function islamicdilemma_sync_terms() {
 		if ( $existing ) {
 			$term_id = (int) $existing->term_id;
 			if ( $existing->slug === $tag['slug'] && $existing->name !== $tag['name'] && ! get_term_by( 'name', $tag['name'], 'post_tag' ) ) {
-				wp_update_term( $term_id, 'post_tag', array( 'name' => $tag['name'] ) ); // The theme owns tag names; the slug in the URL stays.
+				$updated = wp_update_term( $term_id, 'post_tag', array( 'name' => $tag['name'] ) ); // The theme owns tag names; the slug in the URL stays.
+				if ( is_wp_error( $updated ) ) {
+					$report['errors'][] = $tag['name'] . ': ' . $updated->get_error_message();
+				}
 			}
 			// A tag the site made on its own (for example "q-1094" for "Q 10:94") takes the theme's slug,
 			// so related entries and the cleanup below find it.
 			if ( $existing->slug !== $tag['slug'] && ! get_term_by( 'slug', $tag['slug'], 'post_tag' ) ) {
-				wp_update_term( $term_id, 'post_tag', array( 'slug' => $tag['slug'] ) );
+				$updated = wp_update_term( $term_id, 'post_tag', array( 'slug' => $tag['slug'] ) );
+				if ( is_wp_error( $updated ) ) {
+					$report['errors'][] = $tag['name'] . ': ' . $updated->get_error_message();
+				}
 			}
 		} else {
 			$made = wp_insert_term( $tag['name'], 'post_tag', array( 'slug' => $tag['slug'] ) );
 			if ( is_wp_error( $made ) ) {
+				$report['errors'][] = $tag['name'] . ': ' . $made->get_error_message();
 				continue;
 			}
 			$term_id = (int) $made['term_id'];
@@ -552,7 +578,6 @@ function islamicdilemma_write_item( $item, $post_id, $cats, $modified = null ) {
 		'post_excerpt' => $item['excerpt'] ?? '',
 		'post_content' => islamicdilemma_attach_images( islamicdilemma_fill_placeholders( $item['content'] ), false, $pending ),
 		'post_status'  => $item['status'] ?? 'publish',
-		'post_author'  => islamicdilemma_content_author(),
 	);
 	if ( 'page' === $item['type'] ) {
 		$data['menu_order'] = (int) ( $item['menu_order'] ?? 0 );
@@ -568,6 +593,8 @@ function islamicdilemma_write_item( $item, $post_id, $cats, $modified = null ) {
 	}
 	if ( $post_id ) {
 		$data['ID'] = $post_id;
+	} else {
+		$data['post_author'] = islamicdilemma_content_author();
 	}
 
 	$keep = null;
@@ -605,8 +632,8 @@ function islamicdilemma_write_item( $item, $post_id, $cats, $modified = null ) {
 
 /**
  * Posts whose theme images still wait for their Media Library copies. The
- * sync runs on init, inside a visitor's request, so it never sideloads: an
- * image is a copy, a resize into every registered size and several database
+ * sync never sideloads images during import. Creating an
+ * image requires a copy, a resize into every registered size and several database
  * writes, and twenty of them outlast a host's time limit. Cron adds them in
  * short batches instead (islamicdilemma_attach_batch()).
  *
@@ -796,7 +823,7 @@ add_action( 'init', 'islamicdilemma_maybe_attach_scan', 40 );
  * @param string $file   File name in assets/img.
  * @param string $alt    Alt text for a new attachment.
  * @param bool   $create Add the copy when there is none. False only looks one up:
- *                       the sync on init never sideloads (islamicdilemma_attach_batch() does).
+ *                       the importer never sideloads (islamicdilemma_attach_batch() does).
  * @return int Attachment ID, or 0 if there is none (yet) or it could not be added.
  */
 function islamicdilemma_theme_attachment( $file, $alt, $create = true ) {
@@ -941,10 +968,29 @@ function islamicdilemma_trash_post( $post_id ) {
 }
 
 /**
+ * Only the first successful import can run the optional cleanup.
+ */
+function islamicdilemma_initial_cleanup_ids() {
+	$state = get_option( ISLAMICDILEMMA_STATE, array() );
+	if ( ! empty( $state['initial'] ) || get_option( 'islamicdilemma_initial_cleanup_done' ) || ! islamicdilemma_removes_other_content() ) {
+		return array();
+	}
+	return get_posts(
+		array(
+			'post_type'      => array( 'post', 'page' ),
+			'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future' ),
+			'posts_per_page' => -1,
+			'fields'         => 'ids',
+			'meta_query'     => array( array( 'key' => ISLAMICDILEMMA_KEY_META, 'compare' => 'NOT EXISTS' ) ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+		)
+	);
+}
+
+/**
  * Bring the database in line with the theme's content.
  *
  * @param array $args {
- *     @type bool  $initial Move all non-theme posts and pages to the Trash first (first activation only).
+ *     @type bool  $initial Apply first-import settings after successful writes.
  *     @type array $restore Keys ("page:slug") to overwrite even if edited or deleted by the owner.
  * }
  * @return array Report of what happened.
@@ -962,31 +1008,9 @@ function islamicdilemma_sync_content( $args = array() ) {
 	}
 
 	islamicdilemma_new_tags( true );
-	$cats = islamicdilemma_sync_terms();
-
-	// First activation: everything that isn't theme content goes to the Trash (unless switched off).
-	if ( $args['initial'] && ! get_option( 'islamicdilemma_initial_cleanup_done' ) && islamicdilemma_removes_other_content() ) {
-		$others = get_posts(
-			array(
-				'post_type'      => array( 'post', 'page' ),
-				'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future' ),
-				'posts_per_page' => -1,
-				'fields'         => 'ids',
-				'meta_query'     => array( array( 'key' => ISLAMICDILEMMA_KEY_META, 'compare' => 'NOT EXISTS' ) ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
-			)
-		);
-		foreach ( $others as $other_id ) {
-			$title = get_the_title( $other_id );
-			if ( islamicdilemma_trash_post( $other_id ) ) {
-				$report['trashed'][] = $title . ' (' . get_post_type( $other_id ) . ', not theme content)';
-			} else {
-				$report['errors'][] = $title . ': could not move to the Trash.';
-			}
-		}
-	}
-
-	if ( $args['initial'] && empty( $report['errors'] ) ) {
-		update_option( 'islamicdilemma_initial_cleanup_done', true, false );
+	$cats = islamicdilemma_sync_terms( $report );
+	if ( ! empty( $report['errors'] ) ) {
+		return $report;
 	}
 
 	// An item the theme renamed keeps its post: the unedited post takes the new key and is written in place.
@@ -1029,6 +1053,10 @@ function islamicdilemma_sync_content( $args = array() ) {
 
 		if ( $post ) {
 			if ( islamicdilemma_item_source_hash( $item ) === get_post_meta( $post->ID, ISLAMICDILEMMA_SRC_META, true ) && ! $restore ) {
+				// A verified legacy record adopts its existing WordPress author as the baseline.
+				if ( 0 !== strpos( (string) get_post_meta( $post->ID, ISLAMICDILEMMA_SUM_META, true ), 'v3:' ) ) {
+					update_post_meta( $post->ID, ISLAMICDILEMMA_SUM_META, islamicdilemma_post_checksum( $post ) );
+				}
 				$report['unchanged'][] = $item['title'];
 				continue;
 			}
@@ -1057,6 +1085,11 @@ function islamicdilemma_sync_content( $args = array() ) {
 		update_option( ISLAMICDILEMMA_REGISTRY, $registry, false );
 		$report[ $post_id ? 'updated' : 'created' ][] = $item['title'];
 		islamicdilemma_log( $item['title'], $post_id ? ( $restore ? 'restored to the theme version' : 'took the theme\'s new text' ) : 'added' );
+	}
+
+	// Never retire or clean up content after a partial set of writes.
+	if ( ! empty( $report['errors'] ) ) {
+		return $report;
 	}
 
 	// Items replaced by a newer one are redirected, hidden and moved to the Trash, unless edited by hand.
@@ -1098,13 +1131,30 @@ function islamicdilemma_sync_content( $args = array() ) {
 	}
 
 	update_option( ISLAMICDILEMMA_REGISTRY, $registry, false );
+	if ( ! empty( $report['errors'] ) ) {
+		return $report;
+	}
+	if ( $args['initial'] && '' === $guard ) {
+		foreach ( islamicdilemma_initial_cleanup_ids() as $other_id ) {
+			$title = get_the_title( $other_id );
+			if ( islamicdilemma_trash_post( $other_id ) ) {
+				$report['trashed'][] = $title . ' (' . get_post_type( $other_id ) . ', not theme content)';
+			} else {
+				$report['errors'][] = $title . ': could not move to the Trash.';
+			}
+		}
+		if ( ! empty( $report['errors'] ) ) {
+			return $report;
+		}
+		update_option( 'islamicdilemma_initial_cleanup_done', true, false );
+	}
 	// The baseline moves only after a sync that was free to remove things, so a held drop is still seen later.
 	if ( empty( $report['errors'] ) && '' === $guard ) {
 		islamicdilemma_record_count();
 	}
 	islamicdilemma_apply_settings( $registry, $args['initial'] );
 	islamicdilemma_restore_new_tags( $items, $registry );
-	if ( islamicdilemma_removes_other_tags() && empty( $report['errors'] ) ) {
+	if ( '' === $guard && islamicdilemma_removes_other_tags() && empty( $report['errors'] ) ) {
 		islamicdilemma_remove_other_tags( $report );
 	}
 	return $report;
@@ -1147,19 +1197,48 @@ function islamicdilemma_apply_settings( $registry, $initial ) {
 }
 
 /**
- * Run a sync and remember the result. Uses a short lock so two requests
- * never sync at once.
+ * A site-specific MySQL/MariaDB lock belongs to this database connection.
+ * It survives long imports and is released on disconnect. Refuse recursive
+ * calls too, since GET_LOCK alone allows the same connection to re-enter.
+ */
+function islamicdilemma_with_sync_lock( $callback ) {
+	global $wpdb;
+	static $running = false;
+	$name = 'islamicdilemma:' . md5( DB_NAME . '/' . $wpdb->posts );
+	if ( $running || '1' !== (string) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, 0)', $name ) ) ) {
+		return null;
+	}
+	$running = true;
+	try {
+		return $callback();
+	} finally {
+		$running = false;
+		$wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $name ) );
+	}
+}
+
+/**
+ * Run a sync and remember the result. Scheduled checks skip unchanged content.
  *
  * @param array $args See islamicdilemma_sync_content().
  * @return array|null Report, or null if another sync is running.
  */
 function islamicdilemma_run_sync( $args = array() ) {
-	if ( get_transient( 'islamicdilemma_sync_lock' ) ) {
-		return null;
-	}
-	set_transient( 'islamicdilemma_sync_lock', 1, 5 * MINUTE_IN_SECONDS );
-	try {
-		$state  = get_option( ISLAMICDILEMMA_STATE, array() );
+	return islamicdilemma_with_sync_lock( static function () use ( $args ) {
+		$state = get_option( ISLAMICDILEMMA_STATE, array() );
+		$stamp = islamicdilemma_content_stamp();
+		if ( ! empty( $args['check_only'] ) ) {
+			if ( empty( $state['initial'] ) ) {
+				return array(); // First imports require activation or an explicit retry.
+			}
+			$digest = islamicdilemma_content_fingerprint();
+			if ( empty( $state['report']['errors'] ) && '' !== $digest && $digest === ( $state['fingerprint'] ?? '' ) && $stamp === islamicdilemma_content_stamp() ) {
+				$state['stamp']       = $stamp;
+				$state['verified_at'] = time();
+				update_option( ISLAMICDILEMMA_STATE, $state, false );
+				return array();
+			}
+		}
 		// A failed first import must retain its initial settings on retry.
 		$args['initial'] = empty( $state['initial'] );
 		$started = time();
@@ -1173,8 +1252,15 @@ function islamicdilemma_run_sync( $args = array() ) {
 			$state['dates_kept'] = $started;
 		}
 		if ( empty( $report['errors'] ) ) {
-			$state['fingerprint'] = islamicdilemma_content_fingerprint();
-			$state['stamp']       = islamicdilemma_content_stamp();
+			$digest = islamicdilemma_content_fingerprint();
+			if ( '' === $digest || $stamp !== islamicdilemma_content_stamp() ) {
+				$report['errors'][] = 'The content package changed during import. Please retry the sync.';
+			}
+		}
+		if ( empty( $report['errors'] ) ) {
+			$state['fingerprint'] = $digest;
+			$state['stamp']       = $stamp;
+			$state['verified_at'] = time();
 			$state['initial']     = true;
 			$state['version']     = ISLAMICDILEMMA_VERSION;
 		}
@@ -1182,47 +1268,43 @@ function islamicdilemma_run_sync( $args = array() ) {
 		$state['report']    = $report;
 		$state['notice']    = true;
 		update_option( ISLAMICDILEMMA_STATE, $state, false );
-	} finally {
-		delete_transient( 'islamicdilemma_sync_lock' );
-	}
-	return $report;
+		return $report;
+	} );
 }
 
-/**
- * First activation: import everything and clear out non-theme content.
- * Reactivating later syncs without clearing anything.
- */
+/** Import on activation. Keep the first import pending if it fails. */
 function islamicdilemma_on_activation() {
-	$state = get_option( ISLAMICDILEMMA_STATE, array() );
-	islamicdilemma_run_sync( array( 'initial' => empty( $state['initial'] ) ) );
+	islamicdilemma_run_sync();
 }
 add_action( 'after_switch_theme', 'islamicdilemma_on_activation' );
 
-/**
- * After a theme update, the shipped content changes without an activation
- * event. Compare fingerprints and sync when they differ.
- */
+/** Check a changed manifest promptly and verify the full package at least daily. */
 function islamicdilemma_maybe_sync() {
 	$state = get_option( ISLAMICDILEMMA_STATE, array() );
 	if ( empty( $state['initial'] ) ) {
-		return; // Activation handles the first import.
-	}
-	// Hash the bytes: deployments may preserve both file dates and file sizes.
-	$stamp = islamicdilemma_content_stamp();
-	if ( '' !== $stamp && ( $state['stamp'] ?? '' ) === $stamp ) {
 		return;
 	}
-	if ( '' === $stamp || ( $state['fingerprint'] ?? '' ) !== $stamp ) {
-		$report = islamicdilemma_run_sync();
-		if ( null === $report || ! empty( $report['errors'] ) ) {
-			return; // Retry this package after lock contention or a failed import.
-		}
-		$state = get_option( ISLAMICDILEMMA_STATE, array() );
+	$stamp = islamicdilemma_content_stamp();
+	if ( '' !== $stamp && $stamp === ( $state['stamp'] ?? '' ) && time() - (int) ( $state['verified_at'] ?? 0 ) < DAY_IN_SECONDS ) {
+		return;
 	}
-	$state['stamp'] = $stamp;
-	update_option( ISLAMICDILEMMA_STATE, $state, false );
+	if ( ! wp_next_scheduled( 'islamicdilemma_check_content' ) ) {
+		wp_schedule_single_event( time() + 1, 'islamicdilemma_check_content' );
+	}
 }
 add_action( 'init', 'islamicdilemma_maybe_sync', 30 );
+
+/** Avoid retrying a partial upload or a busy import on every request. */
+function islamicdilemma_check_content() {
+	$report = islamicdilemma_run_sync( array( 'check_only' => true ) );
+	if ( null === $report || ! empty( $report['errors'] ) ) {
+		wp_schedule_single_event( time() + 5 * MINUTE_IN_SECONDS, 'islamicdilemma_check_content' );
+	}
+}
+add_action( 'islamicdilemma_check_content', 'islamicdilemma_check_content' );
+add_action( 'switch_theme', static function () {
+	wp_clear_scheduled_hook( 'islamicdilemma_check_content' );
+} );
 
 /**
  * Once, on the first request after the upgrade to 1.4.9: put back the
@@ -1232,8 +1314,8 @@ add_action( 'init', 'islamicdilemma_maybe_sync', 30 );
  *
  * An item is repaired when nobody has edited it, its title, excerpt and
  * content match the shipped files, and its modified date falls in or after
- * the last sync run by an earlier version (five minutes' grace, the length
- * of the sync lock). It runs at init 25, before islamicdilemma_maybe_sync(),
+ * the last sync run by an earlier version (five minutes' grace, the former
+ * sync lock duration). It runs at init 25, before islamicdilemma_maybe_sync(),
  * and a sync by this version records the earlier sync in legacy_sync and
  * its own start in dates_kept. A date from dates_kept on was set by a sync
  * that keeps dates, so a text change this version syncs keeps its new date. The modified date
@@ -1243,7 +1325,15 @@ add_action( 'init', 'islamicdilemma_maybe_sync', 30 );
  * the repair, and is set only when every write succeeded.
  */
 function islamicdilemma_repair_modified_dates() {
-	if ( false !== get_option( ISLAMICDILEMMA_DATES_OPTION, false ) || get_transient( 'islamicdilemma_sync_lock' ) ) {
+	if ( false !== get_option( ISLAMICDILEMMA_DATES_OPTION, false ) ) {
+		return;
+	}
+	islamicdilemma_with_sync_lock( 'islamicdilemma_repair_modified_dates_locked' );
+}
+
+/** Recheck after taking the lock in case a concurrent repair just finished. */
+function islamicdilemma_repair_modified_dates_locked() {
+	if ( false !== get_option( ISLAMICDILEMMA_DATES_OPTION, false ) ) {
 		return;
 	}
 	$state = get_option( ISLAMICDILEMMA_STATE, array() );
@@ -1309,9 +1399,11 @@ add_action( 'init', 'islamicdilemma_repair_modified_dates', 25 );
  * @return array|null The report (reset, kept_edited, kept_other, errors, time), or null while a sync runs or when the package does not validate.
  */
 function islamicdilemma_reset_image_batch_dates() {
-	if ( get_transient( 'islamicdilemma_sync_lock' ) ) {
-		return null;
-	}
+	return islamicdilemma_with_sync_lock( 'islamicdilemma_reset_image_batch_dates_locked' );
+}
+
+/** Reset dates while the sync lock is held. */
+function islamicdilemma_reset_image_batch_dates_locked() {
 	$state = get_option( ISLAMICDILEMMA_STATE, array() );
 	$items = islamicdilemma_theme_items();
 	if ( empty( $state['initial'] ) || ! $items ) {

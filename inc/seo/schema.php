@@ -582,7 +582,7 @@ function islamicdilemma_schema_extend( $graph ) {
 
 	// Search results.
 	if ( is_search() ) {
-		$url   = get_search_link();
+		$url   = islamicdilemma_results_url( get_search_link() );
 		$page  = array(
 			'@type'    => array( 'WebPage', 'SearchResultsPage' ),
 			'@id'      => $url . '#webpage',
