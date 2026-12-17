@@ -92,7 +92,7 @@ t_is( 'inline tags', t_hrefs( $out ), array( "Mark 1:1 => {$B}mark/1/#v1", "John
 t_is( 'text kept', preg_replace( '#<a [^>]*>|</a>#', '', $out ), $in );
 
 // Range ends are checked like the start; an invalid numbered book never links its suffix.
-foreach ( array( '<p>John 3:16-999</p>', '<p>Mark 14-99</p>', '<p>John 3:16-5</p>', '<p>1 John 9:1</p>', '<p>Mark 14:1-17:2</p>' ) as $html ) {
+foreach ( array( '<p>John 3:16-999</p>', '<p>Mark 14-99</p>', '<p>John 3:16-5</p>', '<p>1 John 9:1</p>', '<p>John 3:16-0</p>', '<p>Mark 14-0</p>', '<p>Mark 14:1-0:8</p>', '<p>Mark 14:1-17:2</p>' ) as $html ) {
 	t_is( 'bad range or book: ' . $html, islamicdilemma_bibleref_apply( $html ), $html );
 }
 t_is( 'range end kept', t_hrefs( islamicdilemma_bibleref_apply( '<p>John 3:16-18; Jude 3-5</p>' ) ), array( "John 3:16-18 => {$B}john/3/#v16", "Jude 3-5 => {$B}jude/1/#v3" ) );
