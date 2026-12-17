@@ -161,7 +161,7 @@ function islamicdilemma_bibleref_url( string $slug, int $chapter, int $verse = 0
 
 /** One link. $label is the text as written; $text is what a screen reader hears of the target. */
 function islamicdilemma_bibleref_link( string $label, string $slug, int $chapter, int $verse, string $title ): string {
-	return '<a class="bible-ref" href="' . esc_url( islamicdilemma_bibleref_url( $slug, $chapter, $verse ) ) . '" rel="noopener" title="' . esc_attr( $title ) . '" aria-label="' . esc_attr( $title ) . '">' . $label . '</a>';
+	return '<a class="bible-ref" href="' . esc_url( islamicdilemma_bibleref_url( $slug, $chapter, $verse ) ) . '" rel="noopener" aria-label="' . esc_attr( $title ) . '">' . $label . '</a>';
 }
 
 /**
@@ -259,7 +259,8 @@ function islamicdilemma_bibleref_text( string $text, int &$count ): string {
 						break;
 					}
 				}
-				$ref = $new_chapter . ':' . $new_verse . ( null !== $to_verse ? '-' . ( null !== $to_chapter && $to_chapter !== $new_chapter ? $to_chapter . ':' : '' ) . $to_verse : '' );
+				$letter = isset( $c[4] ) && '' !== $c[4][0] ? $c[4][0] : ( isset( $c[6] ) && '' !== $c[6][0] ? $c[6][0] : '' );
+				$ref    = $new_chapter . ':' . $new_verse . $letter . ( null !== $to_verse ? '-' . ( null !== $to_chapter && $to_chapter !== $new_chapter ? $to_chapter . ':' : '' ) . $to_verse : '' );
 				$sep    = $c[1][0];
 				$seg    = substr( $c[0][0], strlen( $sep ) );
 				$out   .= $sep . islamicdilemma_bibleref_link( $seg, $slug, $new_chapter, $new_verse, 'Read ' . trim( strip_tags( html_entity_decode( $books[ $slug ][1][0] ) ) ) . ' ' . $ref . ' on The Bible Exposed' );

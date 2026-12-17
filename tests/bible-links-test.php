@@ -102,6 +102,9 @@ t_is( 'continuation name', 1 === preg_match( '#>31-35</a>#', $o ) && false !== s
 
 t_is( 'continuation end 99:0', t_hrefs( islamicdilemma_bibleref_apply( '<p>John 3:16, 17-99:0</p>' ) ), array( "John 3:16 => {$B}john/3/#v16" ) );
 
+$o = islamicdilemma_bibleref_apply( '<p>John 3:16, 17a</p>' );
+t_is( 'letter in name, no title', false !== strpos( $o, 'aria-label="Read John 3:17a on The Bible Exposed"' ) && false === strpos( $o, ' title=' ), true );
+
 // The base address can be changed with the filter's default intact here.
 t_is( 'base', islamicdilemma_bibleref_base(), 'https://thebible.exposed' );
 
