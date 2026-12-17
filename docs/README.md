@@ -43,6 +43,7 @@ php tests/article-parts-test.php
 php tests/seo-titles-test.php
 php tests/rank-math-bridge-test.php
 php tests/live-logs-test.php
+php tests/bible-links-test.php
 php tools/build/error_pages.php --check
 find assets blocks tools tests -name '*.js' -print0 | xargs -0 -n1 node --check
 node tests/search-overlay.js        # needs Playwright and Chromium
@@ -133,6 +134,7 @@ The single and page templates run, top to bottom: breadcrumbs, title, deck (the 
 - Key points (`blocks/answer-box`) read `_islamicdilemma_key_points`, typed in the Key points meta box. Empty, the block prints nothing.
 - The next step (`blocks/next-step`) comes from `islamicdilemma_next_steps()`. Keep reading is the newer, else the older, article in the same category; on pages, the next page in `islamicdilemma_reading_path()` (the argument, the reply, the two lists of errors, Enrichment), or the reply for pages off the path. Check the sources is `#notes` when the text has a Notes heading, else the Sources and scholarship page. Ask a question is the Contact page. Hidden on the front page, the Sitemap and the Book page.
 - The reading progress bar (`inc/presentation/progress.php`, `assets/css/progress.css`, `assets/js/progress.js`) prints first in the body on articles and inner pages. It carries `aria-hidden` and stays hidden until its script runs.
+- Bible references (`inc/content/bible-links.php`, 1.5.1) run on `the_content` at 26, after the contextual links, and only on single views. The HTML is split into tags and text and each reference in text outside the skipped elements gets an `a.bible-ref` link. A reference is a book from `islamicdilemma_bibleref_books()` (slug as at thebible.exposed, chapter count, spellings), a space, a chapter and optionally a verse, a range and further verses after `,` or `;`. The address is `{base}/bible/{slug}/{chapter}/#v{verse}`, the shape of the TBE theme (github.com/menj/TBE). A chapter or verse beyond the book is ignored. `assets/css/bibleref.css` loads only on a page that got a link. `tests/bible-links-test.php` covers it.
 - Contextual links (`inc/content/contextual-links.php`) run on `the_content` at 25 on articles and pages, never on the front page, Sitemap, Glossary, Verse index, Reading list, Contact or Book. Each entry of `inc/data/contextual-links.json` is a path on this site and its phrases; a path that does not resolve to a published post or page is skipped. Links carry the class `ctx-link` and look like any other link in the text.
 - FAQ: Details blocks with the `is-style-faq` style, or the `islamicdilemma/faq` pattern. Visible only: the JSON-LD graph has no FAQPage node, as `.claude/SEO.md` requires.
 - Tables: `islamicdilemma_table_region()` gives each table figure `role="region"`, `tabindex="0"` and the caption as its label.
@@ -201,6 +203,8 @@ Appearance, Theme content (`themes.php?page=islamicdilemma-content`, capability 
 | `islamicdilemma_reading_path` | the five page slugs | The pages the next step walks through, in order |
 | `islamicdilemma_next_steps` | keep reading, sources, ask | The next-step links (kind => label, title, address) for a post |
 | `islamicdilemma_progress_enabled` | true on articles and inner pages | Whether the reading progress bar prints |
+| `islamicdilemma_bible_refs_enabled` | `inc/content/bible-links.php` | Whether Bible references are linked on this view (default true) |
+| `islamicdilemma_bible_ref_base` | `inc/content/bible-links.php` | The reader's address, `https://thebible.exposed` by default |
 | `islamicdilemma_contextual_links_map` | `inc/data/contextual-links.json` | The phrase map, decoded |
 | `islamicdilemma_contextual_links_enabled` | true but on list and form pages | Contextual links on one post or page |
 | `islamicdilemma_contextual_links_max` | 6 | Most contextual links a page, 0 to 15 |

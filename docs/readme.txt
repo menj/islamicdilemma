@@ -3,8 +3,8 @@ Contributors: islamicdilemma
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.5.0
-Version: 1.5.0
+Stable tag: 1.5.1
+Version: 1.5.1
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Template: twentytwentyfive
@@ -136,6 +136,9 @@ Browsers ask for /favicon.ico at the top of the domain, such as example.com/favi
 
 == Upgrade Notice ==
 
+= 1.5.1 =
+Upload the whole theme folder. Nothing else to do. Cited Bible verses link to thebible.exposed from the next page load.
+
 = 1.5.0 =
 Upload the whole theme folder. If Rank Math is active, set the Site Title under Settings, General to "Islamic Dilemma Is No Dilemma", because every title tag ends with it. The four rewritten pages update on the next page load unless you edited them.
 
@@ -185,6 +188,9 @@ Nothing to do. Articles and pages gain a key points box, a reading progress bar,
 Documentation only: no new feature or content. As after any update, the error pages are rewritten once.
 
 == Changelog ==
+
+= 1.5.1 =
+* A cited Bible verse, such as John 3:16 or Mark 3:21, 31-35, links to that verse in the reader at thebible.exposed. Qur'an references, Arabic text, headings and verse cards are not linked.
 
 = 1.5.0 =
 * With Rank Math active, the title tags, descriptions, share image and structured data now come from the theme, as they do without it.

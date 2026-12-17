@@ -27,6 +27,10 @@ wp option update islamicdilemma_remove_other_tags 0
 
 ## Notes by version
 
+### To 1.5.1
+
+Upload the whole theme folder, including `assets/css/bibleref.css`. Nothing else to do. Bible references in stored content gain their links as pages render, so no post needs to be rewritten. To switch the links off, add `add_filter( 'islamicdilemma_bible_refs_enabled', '__return_false' );` in a small plugin.
+
 ### To 1.5.0
 
 Upload the whole theme folder. Then, if Rank Math is active:

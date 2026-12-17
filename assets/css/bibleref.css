@@ -1,0 +1,15 @@
+/* Bible references (inc/content/bible-links.php): a cited verse links to the reader at thebible.exposed.
+   A dotted underline sets it apart from the solid links to pages on this site. Colours follow the palette. */
+a.bible-ref{
+	text-decoration-line:underline;
+	text-decoration-style:dotted;
+	text-decoration-thickness:1px;
+	text-underline-offset:.2em;
+	text-decoration-color:var(--id-gold-text,currentColor);
+}
+a.bible-ref:hover,
+a.bible-ref:focus-visible{
+	text-decoration-style:solid;
+	text-decoration-color:currentColor;
+}
+@media print{a.bible-ref{text-decoration:none}}

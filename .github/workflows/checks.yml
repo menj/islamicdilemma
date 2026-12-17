@@ -32,6 +32,8 @@ jobs:
         run: php tests/seo-titles-test.php
       - name: Rank Math bridge
         run: php tests/rank-math-bridge-test.php
+      - name: Bible reference links
+        run: php tests/bible-links-test.php
   javascript:
     runs-on: ubuntu-latest
     steps:

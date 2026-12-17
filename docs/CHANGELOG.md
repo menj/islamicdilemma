@@ -2,6 +2,19 @@
 
 Every release of the Islamic Dilemma theme, newest first. The version at the top matches `style.css` and the Stable tag in `docs/readme.txt`, which keeps a short form of the latest entries.
 
+## 1.5.1 (2026-12-17)
+
+A cited Bible verse links to The Bible Exposed.
+
+### Added
+- `inc/content/bible-links.php`, `assets/css/bibleref.css` and `tests/bible-links-test.php`. "John 3:16" links to `https://thebible.exposed/bible/john/3/#v16`, the reader's chapter page at that verse. A range links to its first verse, "Mark 14" links to the chapter, and in "Mark 3:21, 31-35; 6:3" each part links on its own. The reader is the TBE theme (github.com/menj/TBE).
+- Spellings: full names, the usual abbreviations, Roman and written-out numbers, "Song of Songs" and the one-chapter books. A chapter or verse past the end of a book is not linked, and neither is a name that is not a Bible book.
+- Never linked: text inside a heading, an existing link, code, Arabic, Hebrew or Greek, a verse card (`is-style-ayah`, `is-style-bible`, `is-style-verse-ref` and the Arabic and hadith styles) or a Qur'an reference badge. About 120 references in the stored posts and pages are covered.
+- The filters `islamicdilemma_bible_refs_enabled` and `islamicdilemma_bible_ref_base` switch the links off or change the reader's address.
+
+### Changed
+- The link to John 15:23-27 in "Did the Prophet make the Torah his judge?" stays as written by hand; the filter skips existing links.
+
 ## 1.5.0 (2026-12-11)
 
 The live site runs Rank Math, and the theme stood down for it, so its title format, descriptions, share images and structured data never reached a page. The theme now hands them to Rank Math.
