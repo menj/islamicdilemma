@@ -161,7 +161,7 @@ function islamicdilemma_bibleref_url( string $slug, int $chapter, int $verse = 0
 
 /** One link. $label is the text as written; $text is what a screen reader hears of the target. */
 function islamicdilemma_bibleref_link( string $label, string $slug, int $chapter, int $verse, string $title ): string {
-	return '<a class="bible-ref" href="' . esc_url( islamicdilemma_bibleref_url( $slug, $chapter, $verse ) ) . '" rel="noopener" title="' . esc_attr( $title ) . '">' . $label . '</a>';
+	return '<a class="bible-ref" href="' . esc_url( islamicdilemma_bibleref_url( $slug, $chapter, $verse ) ) . '" rel="noopener" title="' . esc_attr( $title ) . '" aria-label="' . esc_attr( $title ) . '">' . $label . '</a>';
 }
 
 /**
@@ -206,10 +206,31 @@ function islamicdilemma_bibleref_text( string $text, int &$count ): string {
 			$verse   = $first;
 			$chapter = 1;
 		}
+		// The end of a range: "John 3:16-18", "Mark 14:1-16:8", "Mark 14-16", "Jude 3-5".
+		$end_chapter = 0;
+		$end_verse   = 0;
+		if ( $has_v ) {
+			if ( isset( $m[6] ) && '' !== $m[6][0] ) {
+				$end_verse   = (int) $m[6][0];
+				$end_chapter = isset( $m[5] ) && '' !== $m[5][0] ? (int) $m[5][0] : $chapter;
+			}
+		} elseif ( isset( $m[7] ) && '' !== $m[7][0] ) {
+			if ( 1 === $chapters ) {
+				$end_verse   = (int) $m[7][0];
+				$end_chapter = 1;
+			} else {
+				$end_chapter = (int) $m[7][0];
+			}
+		}
 		$ok = $chapter >= 1 && $chapter <= $chapters && ( 0 === $verse || ( $verse >= 1 && $verse <= 176 ) );
+		if ( $ok && $end_chapter > 0 ) {
+			$ok = $end_chapter <= $chapters && $end_chapter >= $chapter
+				&& ( 0 === $end_verse || ( $end_verse >= 1 && $end_verse <= 176 && ( $end_chapter > $chapter || $end_verse >= $verse ) ) );
+		}
 		if ( ! $ok ) {
-			$out .= substr( $text, $pos, $at + 1 - $pos );
-			$pos  = $at + 1;
+			// Leave the whole match alone, so "1 John 9:1" is never read again as "John 9:1".
+			$out .= substr( $text, $pos, $at + strlen( $whole ) - $pos );
+			$pos  = $at + strlen( $whole );
 			continue;
 		}
 		$out  .= substr( $text, $pos, $at - $pos );
@@ -217,6 +238,9 @@ function islamicdilemma_bibleref_text( string $text, int &$count ): string {
 		$out  .= islamicdilemma_bibleref_link( $label, $slug, $chapter, $verse, 'Read ' . trim( strip_tags( html_entity_decode( $label ) ) ) . ' on The Bible Exposed' );
 		++$count;
 		$pos = $at + strlen( $whole );
+		if ( $has_v && $end_chapter > 0 ) {
+			$chapter = $end_chapter; // "Mark 14:1-16:8, 12" goes on in chapter 16.
+		}
 
 		// More verses after a verse: ", 31-35" and "; 6:3".
 		if ( $verse > 0 && $has_v || ( $verse > 0 && 1 === $chapters ) ) {
@@ -224,14 +248,23 @@ function islamicdilemma_bibleref_text( string $text, int &$count ): string {
 			while ( $pos < $len && preg_match( $cont, $text, $c, PREG_OFFSET_CAPTURE, $pos ) ) {
 				$new_chapter = isset( $c[2] ) && '' !== $c[2][0] ? (int) $c[2][0] : $chapter;
 				$new_verse   = isset( $c[3] ) && '' !== $c[3][0] ? (int) $c[3][0] : ( isset( $c[5] ) && '' !== $c[5][0] ? (int) $c[5][0] : 0 );
+				$to_chapter  = isset( $c[7] ) && '' !== $c[7][0] ? (int) $c[7][0] : 0;
+				$to_verse    = isset( $c[8] ) && '' !== $c[8][0] ? (int) $c[8][0] : 0;
 				if ( $new_chapter < 1 || $new_chapter > $chapters || $new_verse < 1 || $new_verse > 176 ) {
 					break;
 				}
+				if ( $to_verse > 0 ) {
+					$last = $to_chapter > 0 ? $to_chapter : $new_chapter;
+					if ( $last > $chapters || $last < $new_chapter || $to_verse > 176 || ( $last === $new_chapter && $to_verse < $new_verse ) ) {
+						break;
+					}
+				}
+				$ref = $new_chapter . ':' . $new_verse . ( $to_verse > 0 ? '-' . ( $to_chapter > 0 && $to_chapter !== $new_chapter ? $to_chapter . ':' : '' ) . $to_verse : '' );
 				$sep    = $c[1][0];
 				$seg    = substr( $c[0][0], strlen( $sep ) );
-				$out   .= $sep . islamicdilemma_bibleref_link( $seg, $slug, $new_chapter, $new_verse, 'Read ' . trim( strip_tags( html_entity_decode( $books[ $slug ][1][0] ) ) ) . ' ' . $new_chapter . ':' . $new_verse . ' on The Bible Exposed' );
+				$out   .= $sep . islamicdilemma_bibleref_link( $seg, $slug, $new_chapter, $new_verse, 'Read ' . trim( strip_tags( html_entity_decode( $books[ $slug ][1][0] ) ) ) . ' ' . $ref . ' on The Bible Exposed' );
 				++$count;
-				$chapter = $new_chapter;
+				$chapter = $to_chapter > 0 ? $to_chapter : $new_chapter;
 				$pos    += strlen( $c[0][0] );
 			}
 		}

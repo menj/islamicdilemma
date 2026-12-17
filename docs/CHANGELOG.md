@@ -2,6 +2,16 @@
 
 Every release of the Islamic Dilemma theme, newest first. The version at the top matches `style.css` and the Stable tag in `docs/readme.txt`, which keeps a short form of the latest entries.
 
+## 1.6.1 (2026-12-17)
+
+Bible reference links: stricter checks and a fuller name for each link.
+
+- Fixed: the end of a range is checked like the start. "John 3:16-999", "Mark 14-99" and "John 3:16-5" are left unlinked.
+- Fixed: an invalid numbered book such as "1 John 9:1" is left alone as a whole. Its tail is no longer read as "John 9:1".
+- Fixed: after a range that ends in a later chapter, a bare verse belongs to that chapter. "Mark 14:1-16:8, 12" now links "12" to chapter 16.
+- Changed: every Bible reference link carries an `aria-label` with the full reference, so a fragment such as "31-35" has a complete name for a screen reader.
+- Changed: the dotted underline stays in print, so a reference remains distinguishable from plain text on paper.
+
 ## 1.6.0 (2026-12-17)
 
 Three plugins built in: Abstract Box, CitePress and Endmark.

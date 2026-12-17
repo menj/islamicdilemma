@@ -27,6 +27,10 @@ wp option update islamicdilemma_remove_other_tags 0
 
 ## Notes by version
 
+### To 1.6.1
+
+Upload the whole theme, including `inc/content/bible-links.php` and `assets/css/bibleref.css`. Nothing else to do.
+
 ### To 1.6.0
 
 Upload the whole theme folder, including `inc/content/academic-options.php`, `inc/content/abstract-box.php`, `inc/content/citepress.php`, `inc/content/endmark.php`, `assets/css/abstract-box.css`, `assets/css/citepress.css`, `assets/js/citepress.js` and `assets/js/blocks.js`. Send the `inc/content/` files before `functions.php`, which lists them. A "Cite this page" box now appears under each article and page, and an end mark closes each article. To stop either, open Appearance, Theme content, Academic and switch it off. If the Abstract Box, CitePress or Endmark plugin is active, the theme leaves that part to the plugin; you may deactivate and delete the plugin, because the theme does the same work. The plugins' own settings are not read: set the look again on the Academic tab. Posts that use `[abstract]`, `[cite]` or `[endmark]` keep working.
