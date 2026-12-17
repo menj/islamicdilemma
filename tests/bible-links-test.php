@@ -100,6 +100,8 @@ t_is( 'chapter after cross-chapter range', t_hrefs( islamicdilemma_bibleref_appl
 $o = islamicdilemma_bibleref_apply( '<p>Mark 3:21, 31-35</p>' );
 t_is( 'continuation name', 1 === preg_match( '#>31-35</a>#', $o ) && false !== strpos( $o, 'aria-label="Read Mark 3:31-35 on The Bible Exposed"' ), true );
 
+t_is( 'continuation end of 0 or 99:0', t_hrefs( islamicdilemma_bibleref_apply( '<p>John 3:16, 17-0; 18-99:0</p>' ) ), array( "John 3:16 => {$B}john/3/#v16" ) );
+
 // The base address can be changed with the filter's default intact here.
 t_is( 'base', islamicdilemma_bibleref_base(), 'https://thebible.exposed' );
 
