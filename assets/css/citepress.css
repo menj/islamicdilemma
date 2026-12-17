@@ -1,0 +1,22 @@
+/* Citations (inc/content/citepress.php): the "Cite this page" box. Colours follow the palette. */
+.isd-cite{
+	margin-block:2rem 1rem;
+	padding:1rem 1.25rem;
+	color:var(--wp--preset--color--ink,#202936);
+	background:var(--wp--preset--color--surface-2,#eee9de);
+	border:1px solid color-mix(in srgb,var(--wp--preset--color--navy,#18283c) 22%,transparent);
+	border-inline-start:3px solid var(--wp--preset--color--navy,#18283c);
+	border-radius:6px;
+	font-size:.9rem;
+	text-align:start;
+}
+.isd-cite__head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;margin-bottom:.6rem}
+.isd-cite__title{margin:0;font-size:1rem;font-weight:700;letter-spacing:.02em;color:var(--wp--preset--color--navy,#18283c)}
+.isd-cite__select{padding:.25rem 1.6rem .25rem .6rem;font:inherit;color:inherit;background-color:var(--wp--preset--color--surface,#fffdf8);border:1px solid color-mix(in srgb,currentColor 25%,transparent);border-radius:4px}
+.isd-cite__text{margin:0 0 .8rem;padding:.6rem .8rem;line-height:1.55;overflow-wrap:anywhere;word-break:break-word;background:var(--wp--preset--color--surface,#fffdf8);border-radius:4px;text-align:start;hyphens:none}
+.isd-cite__actions{display:flex;flex-wrap:wrap;gap:.4rem}
+.isd-cite__btn{padding:.3rem .75rem;font:inherit;font-size:.8125rem;cursor:pointer;color:var(--wp--preset--color--navy,#18283c);background:transparent;border:1px solid currentColor;border-radius:4px;transition:background-color .15s,color .15s}
+.isd-cite__btn[data-act="copy"]{color:var(--wp--preset--color--surface,#fffdf8);background:var(--wp--preset--color--navy,#18283c);border-color:var(--wp--preset--color--navy,#18283c)}
+.isd-cite__btn:hover,.isd-cite__btn:focus-visible{color:var(--wp--preset--color--surface,#fffdf8);background:var(--wp--preset--color--gold-text,#7d5c2a);border-color:var(--wp--preset--color--gold-text,#7d5c2a)}
+.isd-cite__btn:focus-visible,.isd-cite__select:focus-visible{outline:2px solid var(--wp--preset--color--gold-text,#7d5c2a);outline-offset:2px}
+@media print{.isd-cite__actions,.isd-cite__select{display:none}.isd-cite{border:1px solid #000;background:none}}

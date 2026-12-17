@@ -1,0 +1,15 @@
+/* End mark: the ornament that closes the last paragraph of an article. Colour from the palette unless set in Theme content > Academic. */
+.isd-endmark{
+	display:inline-block;
+	margin-inline-start:.45em;
+	font-family:var(--isd-sans,inherit);
+	font-size:.8em;
+	line-height:1;
+	color:var(--isd-endmark-color,var(--wp--preset--color--gold-text,currentColor));
+	user-select:none;
+	-webkit-user-select:none;
+}
+@media print{.isd-endmark{color:#000}}
+.isd-endmark--image img{display:inline-block;vertical-align:middle;width:auto;height:auto;max-height:1.2em;margin:0;padding:0;border:0;border-radius:0;box-shadow:none}
+.isd-endmark-line{margin-block:var(--wp--preset--spacing--40,1rem) 0;text-align:center}
+.isd-endmark-line .isd-endmark{margin-inline-start:0}

@@ -1,0 +1,52 @@
+/* Abstract box (inc/content/abstract-box.php): eight looks, one set of variables. Colours follow the palette
+   unless Theme content > Academic > Academic or the shortcode sets them. */
+.isd-abstract{
+	--isd-ab-bg-c:var(--isd-ab-bg,var(--wp--preset--color--surface-2,#eee9de));
+	--isd-ab-bg-end-c:var(--isd-ab-bg-end,var(--wp--preset--color--surface,#fffdf8));
+	--isd-ab-text-c:var(--isd-ab-text,var(--wp--preset--color--ink,#202936));
+	--isd-ab-title-c:var(--isd-ab-title,var(--wp--preset--color--navy,#18283c));
+	--isd-ab-accent-c:var(--isd-ab-accent,var(--wp--preset--color--gold-text,#7d5c2a));
+	margin-block:1.5rem 1.25rem;
+	padding:1rem 1.25rem;
+	color:var(--isd-ab-text-c);
+	background:var(--isd-ab-bg-c);
+	border-radius:var(--isd-ab-radius,8px);
+	text-align:start;
+	transition:transform .22s ease,box-shadow .22s ease,border-color .18s ease;
+}
+.isd-abstract__title{margin:0 0 .4rem;font-size:1.0625rem;font-weight:700;line-height:1.3;color:var(--isd-ab-title-c)}
+.isd-abstract__subtitle{margin:-.2rem 0 .6rem;font-size:.9rem;font-style:italic;opacity:.8}
+.isd-abstract__content>:first-child{margin-top:0}
+.isd-abstract__content>:last-child{margin-bottom:0}
+.isd-abstract__content ul{list-style:none;padding-inline-start:1.1rem}
+.isd-abstract__content ul>li{position:relative}
+.isd-abstract__content ul>li::before{content:"";position:absolute;inset-inline-start:-1rem;top:.7em;width:.4rem;height:.4rem;border-radius:50%;background:var(--isd-ab-accent-c)}
+.isd-abstract__content ol li::marker{color:var(--isd-ab-accent-c);font-weight:700}
+/* Modern: gradient, accent bar, soft shadow */
+.isd-abstract--modern{border-inline-start:3px solid var(--isd-ab-accent-c);background:linear-gradient(to right top,var(--isd-ab-bg-c),var(--isd-ab-bg-end-c));box-shadow:0 4px 6px rgb(0 0 0/.06)}
+/* Academic: dotted frame, spaced capitals */
+.isd-abstract--academic{padding:1.25rem 1.5rem;border:1px dotted var(--isd-ab-accent-c);border-radius:var(--isd-ab-radius,0)}
+.isd-abstract--academic .isd-abstract__title{text-transform:uppercase;letter-spacing:.08em;font-size:.9375rem}
+/* Minimal: a top rule only */
+.isd-abstract--minimal{background:var(--isd-ab-bg-end-c);border-top:2px solid var(--isd-ab-accent-c)}
+.isd-abstract--minimal .isd-abstract__title{font-size:1rem;letter-spacing:-.01em}
+/* Card: lifted, full border */
+.isd-abstract--card{padding:1.4rem 1.5rem;background:var(--isd-ab-bg-end-c);border:1px solid rgb(0 0 0/.08);box-shadow:0 1px 3px rgb(0 0 0/.06),0 8px 24px rgb(0 0 0/.1)}
+/* Ruled: rules above and below */
+.isd-abstract--ruled{background:transparent;border-block:1px solid var(--isd-ab-accent-c);border-radius:0;padding-inline:0}
+.isd-abstract--ruled .isd-abstract__title{font-variant:small-caps;letter-spacing:.06em}
+/* Editorial: wide margin rule, serif title */
+.isd-abstract--editorial{background:transparent;border-inline-start:6px double var(--isd-ab-accent-c);border-radius:0;padding-inline-start:1.4rem}
+.isd-abstract--editorial .isd-abstract__title{font-family:var(--wp--preset--font-family--sabon,Georgia,serif);font-size:1.25rem}
+/* Summary: tinted panel, accent title block */
+.isd-abstract--summary{background:var(--isd-ab-bg-c);border:1px solid color-mix(in srgb,var(--isd-ab-accent-c) 35%,transparent)}
+.isd-abstract--summary .isd-abstract__title{display:inline-block;margin-bottom:.6rem;padding:.15rem .6rem;color:#fff;background:var(--isd-ab-accent-c);border-radius:2px;font-size:.8125rem;text-transform:uppercase;letter-spacing:.08em}
+/* Bulletin: corner brackets */
+.isd-abstract--bulletin{background:var(--isd-ab-bg-end-c);border:1px solid color-mix(in srgb,var(--isd-ab-accent-c) 25%,transparent);border-radius:0}
+.isd-abstract--bulletin::before,.isd-abstract--bulletin::after{content:"";position:absolute;width:1rem;height:1rem;border:2px solid var(--isd-ab-accent-c)}
+.isd-abstract--bulletin{position:relative}
+.isd-abstract--bulletin::before{inset-block-start:-1px;inset-inline-start:-1px;border-width:2px 0 0 2px}
+.isd-abstract--bulletin::after{inset-block-end:-1px;inset-inline-end:-1px;border-width:0 2px 2px 0}
+@media (hover:hover){.isd-abstract--hover.isd-abstract--modern:hover,.isd-abstract--hover.isd-abstract--card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgb(0 0 0/.13)}.isd-abstract--hover.isd-abstract--academic:hover{border-style:solid}}
+@media (prefers-reduced-motion:reduce){.isd-abstract{transition:none}.isd-abstract--hover:hover{transform:none!important}}
+@media print{.isd-abstract{box-shadow:none;background:none;border:1px solid #000;break-inside:avoid}}
