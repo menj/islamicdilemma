@@ -3,8 +3,8 @@ Contributors: islamicdilemma
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.6.0
-Version: 1.6.0
+Stable tag: 1.6.1
+Version: 1.6.1
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Template: twentytwentyfive
@@ -148,6 +148,9 @@ Browsers ask for /favicon.ico at the top of the domain, such as example.com/favi
 
 == Upgrade Notice ==
 
+= 1.6.1 =
+Bible reference links are stricter and have fuller names for screen readers.
+
 = 1.6.0 =
 Upload the whole theme folder. A "Cite this page" box now appears under each article by default; switch it off under Appearance, Theme content, Academic. If you run the Abstract Box, CitePress or Endmark plugin, the theme leaves that part to the plugin.
 
@@ -203,6 +206,9 @@ Nothing to do. Articles and pages gain a key points box, a reading progress bar,
 Documentation only: no new feature or content. As after any update, the error pages are rewritten once.
 
 == Changelog ==
+
+= 1.6.1 =
+* Bible reference links: the end of a range is checked like the start ("John 3:16-999" is not linked), "1 John 9:1" no longer links as "John 9:1", a bare verse after "Mark 14:1-16:8" links to chapter 16, every link has a full accessible name, and the underline stays in print.
 
 = 1.6.0 =
 * Three of the owner's plugins built in: an abstract box ([abstract] or the Abstract box block), a Cite this page box in twenty styles with copy and download buttons ([cite] or the Citation box block, and Google Scholar tags), and the end mark ([endmark] or the End mark block, with a switch on each page). A new Academic tab holds their settings.
