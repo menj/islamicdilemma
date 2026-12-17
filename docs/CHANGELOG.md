@@ -2,6 +2,17 @@
 
 Every release of the Islamic Dilemma theme, newest first. The version at the top matches `style.css` and the Stable tag in `docs/readme.txt`, which keeps a short form of the latest entries.
 
+## 1.6.0 (2026-12-17)
+
+Three plugins built in: Abstract Box, CitePress and Endmark.
+
+### Added
+- Abstract box (`inc/content/abstract-box.php`, `assets/css/abstract-box.css`), after the Abstract Box plugin 2.2.9. The `[abstract]` shortcode and the Abstract box block print a boxed, titled summary in one of eight looks. Colours follow the palette (navy, gold, paper) unless the Academic tab or the shortcode sets them. Schema.org JSON-LD carries the abstract text as the page's `abstract`.
+- Citations (`inc/content/citepress.php`, `assets/css/citepress.css`, `assets/js/citepress.js`), after the CitePress plugin 3.0.1. A "Cite this page" box under each article gives the page in twenty styles, with a style picker, a copy button and downloads in BibTeX, RIS, EndNote, CSL-JSON, CFF and Dublin Core. The author comes from `author.json`. `[cite]` and `[citepress_cite]` place a box by hand, `[cite mode="inline"]` prints (Author, year), and a Citation box block does the same. Google Scholar tags go into the head. The Sitemap, Glossary, Verse index, Reading list, Contact and Book pages get no box. The plugin's analytics tables and numbered bibliography are not built in.
+- End mark (`inc/content/endmark.php`, `assets/css/endmark.css`), after Endmark 4.4.0. A small ornament closes the last running paragraph before the Notes. Symbol or picture, three places, a smallest word count, exclusions by category, tag and ID, no mark on phones or AMP, a margin, a switch on each page, the `[endmark]` shortcode, an End mark block and optional JSON-LD. Verse cards, columns, answer boxes, leads, Arabic lines and verse references never take it.
+- An Academic tab on Appearance, Theme content (`inc/content/academic-options.php`), with the settings in the option `islamicdilemma_options`. `assets/js/blocks.js` is the editor script for the three blocks.
+- `tests/academic-test.php` and `tests/endmark-test.php`, run in CI. The filters `islamicdilemma_cite_styles`, `islamicdilemma_cite_inline_templates`, `islamicdilemma_cite_authors`, `islamicdilemma_cite_enabled`, `islamicdilemma_cite_scholar_meta`, `islamicdilemma_abstract_schema_enabled`, `islamicdilemma_abstract_schema_type`, `islamicdilemma_endmark_enabled` and `islamicdilemma_endmark_schema_payload`. Each part steps aside while its plugin is active.
+
 ## 1.5.1 (2026-12-17)
 
 A cited Bible verse links to The Bible Exposed.

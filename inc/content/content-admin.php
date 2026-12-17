@@ -82,7 +82,7 @@ function islamicdilemma_content_actions() {
 	if ( empty( $_POST['islamicdilemma_action'] ) || ! current_user_can( 'edit_theme_options' ) ) {
 		return;
 	}
-	if ( ! in_array( $_POST['islamicdilemma_action'], array( 'settings', 'sync', 'restore', 'reset_dates' ), true ) ) {
+	if ( ! in_array( $_POST['islamicdilemma_action'], array( 'settings', 'academic', 'sync', 'restore', 'reset_dates' ), true ) ) {
 		return;
 	}
 	check_admin_referer( 'islamicdilemma_content' );
@@ -90,6 +90,11 @@ function islamicdilemma_content_actions() {
 		update_option( ISLAMICDILEMMA_REMOVE_OPTION, empty( $_POST['remove_other'] ) ? '0' : '1', false );
 		update_option( ISLAMICDILEMMA_REMOVE_TAGS_OPTION, empty( $_POST['remove_tags'] ) ? '0' : '1', false );
 		wp_safe_redirect( admin_url( 'themes.php?page=islamicdilemma-content&tab=settings&saved=1' ) );
+		exit;
+	}
+	if ( 'academic' === $_POST['islamicdilemma_action'] ) {
+		islamicdilemma_save_academic_options();
+		wp_safe_redirect( admin_url( 'themes.php?page=islamicdilemma-content&tab=academic&saved=1' ) );
 		exit;
 	}
 	if ( 'reset_dates' === $_POST['islamicdilemma_action'] ) {
@@ -181,7 +186,7 @@ function islamicdilemma_render_dates_reset( $state ) {
 function islamicdilemma_content_screen() {
 	$state = get_option( ISLAMICDILEMMA_STATE, array() );
 	$rows  = islamicdilemma_content_status();
-	$tab   = ( isset( $_GET['tab'] ) && in_array( $_GET['tab'], array( 'settings', 'errors' ), true ) ) ? sanitize_key( $_GET['tab'] ) : 'content'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$tab   = ( isset( $_GET['tab'] ) && in_array( $_GET['tab'], array( 'settings', 'academic', 'errors' ), true ) ) ? sanitize_key( $_GET['tab'] ) : 'content'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	?>
 	<div class="wrap islamicdilemma-admin">
 		<div class="idadm-header">
@@ -196,6 +201,7 @@ function islamicdilemma_content_screen() {
 		$islamicdilemma_tabs = array(
 			'content'  => array( __( 'Content', 'islamicdilemma' ), 'dashicons-admin-page' ),
 			'settings' => array( __( 'Settings', 'islamicdilemma' ), 'dashicons-admin-generic' ),
+			'academic' => array( __( 'Academic', 'islamicdilemma' ), 'dashicons-welcome-learn-more' ),
 			'errors'   => array( __( 'Error pages', 'islamicdilemma' ), 'dashicons-warning' ),
 		);
 		?>
@@ -207,6 +213,9 @@ function islamicdilemma_content_screen() {
 		<div class="idadm-panel">
 		<?php if ( 'errors' === $tab ) : ?>
 			<?php islamicdilemma_render_error_pages_tab(); ?>
+		<?php endif; ?>
+		<?php if ( 'academic' === $tab ) : ?>
+			<?php islamicdilemma_render_academic_tab(); ?>
 		<?php endif; ?>
 		<?php if ( 'content' === $tab ) : ?>
 		<p><?php esc_html_e( 'The pages and Enrichment articles below ship with the theme. They are added on activation and kept in step with each new theme version. Anything you edit or delete yourself is left alone, unless you choose to restore the theme version here.', 'islamicdilemma' ); ?></p>

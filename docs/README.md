@@ -44,6 +44,8 @@ php tests/seo-titles-test.php
 php tests/rank-math-bridge-test.php
 php tests/live-logs-test.php
 php tests/bible-links-test.php
+php tests/academic-test.php
+php tests/endmark-test.php
 php tools/build/error_pages.php --check
 find assets blocks tools tests -name '*.js' -print0 | xargs -0 -n1 node --check
 node tests/search-overlay.js        # needs Playwright and Chromium
@@ -80,7 +82,7 @@ To release: bump the version in `style.css` and `docs/readme.txt`, add the entry
 | `parts/` | header (with the search overlay) and footer |
 | `patterns/` | The five homepage sections, the Arabic verse card, the premise card, the article with sidebar and the FAQ (`faq.php`) |
 | `blocks/` | answer-box (key points), author-box, author-byline, brandmark, next-step, reading-time, result-type, search-toggle, shahada, term-entry |
-| `inc/content/` | Content sync and its admin screen and WP-CLI command, shortcodes, the article parts (`article-parts.php`: word count, key points, next step, FAQ style, table regions), the contextual links (`contextual-links.php`), glossary entries and their images, the reader tools (glossary, reading list, verse index, contact form, old-address redirects) |
+| `inc/content/` | Content sync and its admin screen and WP-CLI command, shortcodes, the article parts (`article-parts.php`: word count, key points, next step, FAQ style, table regions), the contextual links (`contextual-links.php`), Bible references (`bible-links.php`), the abstract box (`abstract-box.php`), the citations (`citepress.php`), the end mark (`endmark.php`) and their settings (`academic-options.php`), glossary entries and their images, the reader tools (glossary, reading list, verse index, contact form, old-address redirects) |
 | `inc/editor/` | Block styles |
 | `inc/identity/` | `author.php`, `book.php` and `brand.php`: they read `author.json` and `book.json` at the theme root and print the icons from `assets/brand/` |
 | `inc/presentation/` | Light-only mode, render filters, the reading progress bar (`progress.php`), the login screen, the error pages and their HTML |
@@ -134,6 +136,10 @@ The single and page templates run, top to bottom: breadcrumbs, title, deck (the 
 - Key points (`blocks/answer-box`) read `_islamicdilemma_key_points`, typed in the Key points meta box. Empty, the block prints nothing.
 - The next step (`blocks/next-step`) comes from `islamicdilemma_next_steps()`. Keep reading is the newer, else the older, article in the same category; on pages, the next page in `islamicdilemma_reading_path()` (the argument, the reply, the two lists of errors, Enrichment), or the reply for pages off the path. Check the sources is `#notes` when the text has a Notes heading, else the Sources and scholarship page. Ask a question is the Contact page. Hidden on the front page, the Sitemap and the Book page.
 - The reading progress bar (`inc/presentation/progress.php`, `assets/css/progress.css`, `assets/js/progress.js`) prints first in the body on articles and inner pages. It carries `aria-hidden` and stays hidden until its script runs.
+- Academic settings (`inc/content/academic-options.php`, 1.6.0): the option `islamicdilemma_options` (defaults in `islamicdilemma_option_defaults()`, read with `islamicdilemma_get_option()`, cleaned in `islamicdilemma_sanitize_options()`), edited on the Academic tab of Appearance, Theme content. The form posts `islamicdilemma_action=academic` through the screen's nonce in `inc/content/content-admin.php`.
+- Abstract box (`inc/content/abstract-box.php`, 1.6.0, after Abstract Box 2.2.9): the `[abstract]` shortcode and the `islamicdilemma/abstract` block (InnerBlocks, rendered by `islamicdilemma_abstract_render()`) print `div.isd-abstract.isd-abstract--{look}` with CSS variables (`--isd-ab-bg`, `--isd-ab-bg-end`, `--isd-ab-text`, `--isd-ab-title`, `--isd-ab-accent`, `--isd-ab-radius`) in a style attribute; an empty variable falls back to the palette in `assets/css/abstract-box.css`. `wp_head` at 20 prints JSON-LD with the first abstract's text as `abstract`. The editor script for the three blocks is `assets/js/blocks.js` (handle `islamicdilemma-blocks`, registered on `init` at 5).
+- Citations (`inc/content/citepress.php`, 1.6.0, after CitePress 3.0.1): `islamicdilemma_cite_styles()` holds the twenty templates; `islamicdilemma_cite_data()` reads the post; `islamicdilemma_cite_format()` fills the tokens with escaped values. `the_content` at 30 adds the box above the end (or at the top); `[cite]`, `[citepress_cite]` and the `islamicdilemma/cite` block place one by hand, and a page with one gets no automatic box. `assets/js/citepress.js` swaps styles, copies and builds the six downloads from the `data-isd-cite` JSON in the browser. `wp_head` at 5 prints the Google Scholar tags. The plugin's analytics tables and numbered bibliography are not built in. Skipped while CitePress is active.
+- End mark (`inc/content/endmark.php`, 1.6.0, after Endmark 4.4.0): `the_content` at 25 puts `span.isd-endmark` inside the last running paragraph before the Notes (`notes-title`, `is-style-notes`), or on its own line (`p.isd-endmark-line`) before the Notes or at the end. It skips a paragraph inside a blockquote, list, table, figure, details, aside or pre, inside a div that is a verse card, column, callout or answer box, or styled as a lead, Arabic line, verse reference or source. The post meta `_islamicdilemma_endmark_off` (the End mark box beside the editor, in REST for the block editor) switches one page off; `[endmark]` and the `islamicdilemma/endmark` block place it by hand and then the automatic mark is skipped. Skipped while the Endmark plugin is active.
 - Bible references (`inc/content/bible-links.php`, 1.5.1) run on `the_content` at 26, after the contextual links, and only on single views. The HTML is split into tags and text and each reference in text outside the skipped elements gets an `a.bible-ref` link. A reference is a book from `islamicdilemma_bibleref_books()` (slug as at thebible.exposed, chapter count, spellings), a space, a chapter and optionally a verse, a range and further verses after `,` or `;`. The address is `{base}/bible/{slug}/{chapter}/#v{verse}`, the shape of the TBE theme (github.com/menj/TBE). A chapter or verse beyond the book is ignored. `assets/css/bibleref.css` loads only on a page that got a link. `tests/bible-links-test.php` covers it.
 - Contextual links (`inc/content/contextual-links.php`) run on `the_content` at 25 on articles and pages, never on the front page, Sitemap, Glossary, Verse index, Reading list, Contact or Book. Each entry of `inc/data/contextual-links.json` is a path on this site and its phrases; a path that does not resolve to a published post or page is skipped. Links carry the class `ctx-link` and look like any other link in the text.
 - FAQ: Details blocks with the `is-style-faq` style, or the `islamicdilemma/faq` pattern. Visible only: the JSON-LD graph has no FAQPage node, as `.claude/SEO.md` requires.
@@ -203,6 +209,14 @@ Appearance, Theme content (`themes.php?page=islamicdilemma-content`, capability 
 | `islamicdilemma_reading_path` | the five page slugs | The pages the next step walks through, in order |
 | `islamicdilemma_next_steps` | keep reading, sources, ask | The next-step links (kind => label, title, address) for a post |
 | `islamicdilemma_progress_enabled` | true on articles and inner pages | Whether the reading progress bar prints |
+| `islamicdilemma_cite_styles` | `inc/content/citepress.php` | The twenty citation templates (key => name, template) |
+| `islamicdilemma_cite_inline_templates` | `inc/content/citepress.php` | The in-text forms for `[cite mode="inline"]` |
+| `islamicdilemma_cite_authors` | the author in `author.json` | The author names for a post |
+| `islamicdilemma_cite_enabled` | true on posts and pages except the list pages | Whether a post carries the citation box |
+| `islamicdilemma_cite_scholar_meta` | the Google Scholar tags | The tags before they print |
+| `islamicdilemma_abstract_schema_enabled`, `islamicdilemma_abstract_schema_type` | on, the Academic setting | The abstract JSON-LD on or off, and its type |
+| `islamicdilemma_endmark_enabled` | the Academic settings | Whether a post gets the end mark |
+| `islamicdilemma_endmark_schema_payload` | WebPageElement | The end mark's JSON-LD |
 | `islamicdilemma_bible_refs_enabled` | `inc/content/bible-links.php` | Whether Bible references are linked on this view (default true) |
 | `islamicdilemma_bible_ref_base` | `inc/content/bible-links.php` | The reader's address, `https://thebible.exposed` by default |
 | `islamicdilemma_contextual_links_map` | `inc/data/contextual-links.json` | The phrase map, decoded |

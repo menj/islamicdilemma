@@ -1,6 +1,6 @@
 # Islamic Dilemma: single source of truth
 
-Version 1.5.1. This file holds the fixed facts of the theme and the rules every change follows. On a matter of fact it wins over every other file in the repository. `.claude/FARUQI.md` holds the principle these facts serve; if the two ever pull apart, stop and ask the owner.
+Version 1.6.0. This file holds the fixed facts of the theme and the rules every change follows. On a matter of fact it wins over every other file in the repository. `.claude/FARUQI.md` holds the principle these facts serve; if the two ever pull apart, stop and ask the owner.
 
 ## Identity
 
@@ -135,6 +135,7 @@ Every font is a WOFF2 file in `assets/fonts/`, served from the theme. Qur'an quo
 | `tools/build/content/*.txt` | The article sources the build turns into `content/` |
 | `inc/data/seo-titles.json` | Short first parts of title tags, 27 characters at most, for the items whose full title would take the tag to 60 characters or more |
 | `inc/content/bible-links.php` | Bible references link to The Bible Exposed, https://thebible.exposed (source github.com/menj/TBE), at `/bible/{book}/{chapter}/#v{verse}`. Not linked: Qur'an references, verse cards, Arabic, Hebrew and Greek, headings and existing links |
+| `inc/content/abstract-box.php`, `inc/content/citepress.php`, `inc/content/endmark.php`, `inc/content/academic-options.php` | The owner's Abstract Box, CitePress and Endmark plugins built in (1.6.0), with settings in the option `islamicdilemma_options` on the Academic tab. The citation box is on by default under posts and pages except the list pages; its author is the one in `author.json`. The plugin analytics and numbered bibliography are left out on purpose. Each part steps aside while its plugin is active |
 | `inc/data/contextual-links.json` | The contextual links: each entry is a path on this site and the phrases that link to it. The first entry to name a phrase wins |
 
 `content/**` is stored with exact bytes (`-text` in `.gitattributes`), since the checksums are byte-exact.

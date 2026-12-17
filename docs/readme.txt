@@ -3,8 +3,8 @@ Contributors: islamicdilemma
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.5.1
-Version: 1.5.1
+Stable tag: 1.6.0
+Version: 1.6.0
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Template: twentytwentyfive
@@ -72,7 +72,7 @@ UPGRADING.md in the theme's docs folder has a note for each version and says wha
 
 == Settings ==
 
-Everything is under Appearance, Theme content. The screen has three tabs.
+Everything is under Appearance, Theme content. The screen has four tabs.
 
 = Content =
 
@@ -87,6 +87,18 @@ Some items show an "Updated" date that an image batch set, although nobody chang
 First activation: whether the first activation moves the site's other posts and pages to the Trash. It is on until you switch it off.
 
 Tags: whether each update deletes tags that are not part of the theme. A deleted tag is gone for good, and every post loses it, your own posts too. It is on until you switch it off, so switch it off before an update if you want to keep tags of your own.
+
+= Academic =
+
+The abstract box, the citations and the end mark.
+
+Abstract box: the look (eight to choose from), corner radius, a small lift on hover, schema.org JSON-LD and its type, and five optional colours. Empty colours follow the theme palette. Place a box with the [abstract] shortcode or the Abstract box block.
+
+Citations: a "Cite this page" box under each article, in twenty styles with a copy button and downloads (BibTeX, RIS, EndNote, CSL-JSON, CFF, Dublin Core). Choose where it goes, which styles are offered and which comes first, the author name, how many names come before "et al.", the pages that get none, and the Google Scholar tags in the page head. The reader's browser makes the copy and the downloads; nothing is sent anywhere. Place a box by hand with [cite] or the Citation box block; [cite mode="inline"] prints a short reference such as (Juferi, 2026).
+
+End mark: a small ornament that closes the article. Choose the symbol or a picture, where it stands (end of the last paragraph, before the Notes, or at the end), the pages that get none, and whether phones see it. A page can switch it off in the End mark box beside the editor, or place it with [endmark] or the End mark block.
+
+If the Abstract Box, CitePress or Endmark plugin is active, the theme leaves that part to the plugin.
 
 = Error pages =
 
@@ -135,6 +147,9 @@ The theme writes its .htaccess rules only on Apache. On Nginx, give your host th
 Browsers ask for /favicon.ico at the top of the domain, such as example.com/favicon.ico, even when the site lives in example.com/blog/. WordPress never sees that request, so put a copy of the theme's favicon.ico in the domain root folder. The icon tags in each page cover the pages either way. If you have set a Site Icon, put that icon there, converted to an ICO file named favicon.ico, instead.
 
 == Upgrade Notice ==
+
+= 1.6.0 =
+Upload the whole theme folder. A "Cite this page" box now appears under each article by default; switch it off under Appearance, Theme content, Academic. If you run the Abstract Box, CitePress or Endmark plugin, the theme leaves that part to the plugin.
 
 = 1.5.1 =
 Upload the whole theme folder. Nothing else to do. Cited Bible verses link to thebible.exposed from the next page load.
@@ -188,6 +203,9 @@ Nothing to do. Articles and pages gain a key points box, a reading progress bar,
 Documentation only: no new feature or content. As after any update, the error pages are rewritten once.
 
 == Changelog ==
+
+= 1.6.0 =
+* Three of the owner's plugins built in: an abstract box ([abstract] or the Abstract box block), a Cite this page box in twenty styles with copy and download buttons ([cite] or the Citation box block, and Google Scholar tags), and the end mark ([endmark] or the End mark block, with a switch on each page). A new Academic tab holds their settings.
 
 = 1.5.1 =
 * A cited Bible verse, such as John 3:16 or Mark 3:21, 31-35, links to that verse in the reader at thebible.exposed. Qur'an references, Arabic text, headings and verse cards are not linked.
