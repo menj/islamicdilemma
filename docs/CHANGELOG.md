@@ -2,6 +2,12 @@
 
 Every release of the Islamic Dilemma theme, newest first. The version at the top matches `style.css` and the Stable tag in `docs/readme.txt`, which keeps a short form of the latest entries.
 
+## 1.7.1 (2026-12-18)
+
+The read more gate wears the theme.
+
+- Changed: a new colour scheme, Theme, is the default for the read more gate. Its button is the theme's own: antique gold with midnight navy text, a lighter gold on hover, a pill, set in IBM Plex Sans capitals, with the fade in the paper colour. The Automatic, Light, Dark and Custom schemes remain. A site that already saved the Reading settings keeps the scheme it chose.
+
 ## 1.7.0 (2026-12-18)
 
 A read more gate for long posts.

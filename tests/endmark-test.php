@@ -143,7 +143,7 @@ t_check( 0 === $s['cite_auto'] && 0 === $s['endmark'], 'unchecked switches save 
 // The read more gate's input.
 $g = islamicdilemma_sanitize_options( array( 'gate_height' => 99999, 'gate_breakpoint' => 5, 'gate_scheme' => 'neon', 'gate_fade' => 'red', 'gate_button_text' => '#abcdef', 'gate_label' => '', 'gate_exclude_posts' => '4, 4 z 9', 'gate_types' => array( 'page', 'nope' ), 'gate_devices' => 'tablet' ) );
 t_check( 4000 === $g['gate_height'] && 320 === $g['gate_breakpoint'], 'gate height and phone width are clamped' );
-t_check( 'auto' === $g['gate_scheme'] && 'all' === $g['gate_devices'], 'an unknown scheme or device falls back' );
+t_check( 'theme' === $g['gate_scheme'] && 'all' === $g['gate_devices'], 'an unknown scheme or device falls back' );
 t_check( '#ffffff' === $g['gate_fade'] && '#abcdef' === $g['gate_button_text'], 'a bad colour falls back to the default, a good one stays' );
 t_check( 'Read Full Article' === $g['gate_label'] && '4, 9' === $g['gate_exclude_posts'] && array( 'page' ) === $g['gate_types'], 'label, IDs and types are cleaned' );
 t_check( 0 === $g['gate'], 'an unchecked gate saves as off' );
