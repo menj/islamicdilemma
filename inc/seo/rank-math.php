@@ -46,6 +46,10 @@ function islamicdilemma_rank_math_bridge() {
  */
 function islamicdilemma_rank_math_own( $field ) {
 	$key = 'rank_math_' . $field;
+	if ( is_home() && ! is_front_page() ) {
+		$id = (int) get_option( 'page_for_posts' );
+		return $id && '' !== trim( (string) get_post_meta( $id, $key, true ) );
+	}
 	if ( is_singular() ) {
 		return '' !== trim( (string) get_post_meta( get_queried_object_id(), $key, true ) );
 	}
