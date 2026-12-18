@@ -2,6 +2,14 @@
 
 Every release of the Islamic Dilemma theme, newest first. The version at the top matches `style.css` and the Stable tag in `docs/readme.txt`, which keeps a short form of the latest entries.
 
+## 1.7.0 (2026-12-18)
+
+A read more gate for long posts.
+
+- Added: `inc/content/read-more.php`, `assets/css/read-more.css` and `assets/js/read-more.js`. A long post shows its opening, fades the rest and offers a "Read Full Article" button. The whole text stays in the HTML the server sends, so search engines and AI crawlers read all of it. Without JavaScript, without CSS `:has()` support and when printing, the article shows in full. A footnote link, an anchor link or tabbing below the fold opens it, and a post that barely passes the fold opens at once.
+- Added: a Reading tab under Appearance, Theme content: on or off, posts or pages, every screen or phones only (with the phone width), the height shown, the fewest words, the button text, the fade height, the corner radius, four colour schemes (Automatic, Light, Dark, Custom with six colours), categories, tags and posts that are never folded, and full text for signed-in users. It is on by default for posts of 350 words or more.
+- Added: the filters `islamicdilemma_gate_applies` and `islamicdilemma_gate_priority`, and `tests/read-more-test.php`, with gate checks in `tests/endmark-test.php`.
+
 ## 1.6.2 (2026-12-18)
 
 - Existing posts, pages and tags stay in place by default. The dry run lists optional removals. A failed import stops cleanup.

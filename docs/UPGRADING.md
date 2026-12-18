@@ -27,6 +27,10 @@ wp option update islamicdilemma_remove_other_tags 0
 
 ## Notes by version
 
+### To 1.7.0
+
+Upload the whole theme, including `inc/content/read-more.php`, `assets/css/read-more.css` and `assets/js/read-more.js`. Posts of 350 words or more now fold behind a Read Full Article button. To keep them in full, switch it off under Appearance, Theme content, Reading.
+
 ### To 1.6.2
 
 Check that the host runs PHP 8.4 or later before updating. The theme no longer supports PHP 7.4 to 8.3.
