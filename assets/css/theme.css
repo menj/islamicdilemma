@@ -417,6 +417,9 @@ html.search-open { overflow: hidden; scrollbar-gutter: stable; }
 /* The dates' <time> carries the muted grey of post-date, which fails AA on navy; give it the hero's own meta colour. */
 .pagehero .meta .wp-block-post-date time, .pagehero .meta .updated-date time { color: var(--id-on-navy-muted); }
 .pagehero .wp-block-shortcode, .pagehero > p:empty { margin: 0 0 14px !important; }
+/* The constrained layout centres any child that has a max-width (margin-inline: auto). Keep the title and deck on the hero's left edge, aligned with the breadcrumb and byline. */
+.pagehero > .wp-block-post-title, .pagehero > h1, .pagehero > .deck, .pagehero > .wp-block-post-excerpt { margin-inline: 0 !important; text-align: left; }
+.pagehero .wp-block-post-excerpt p { text-align: left; hyphens: manual; }
 
 /* ---------- Article layout ---------- */
 .page-body, .article-body { padding-block: 56px 88px !important; }
