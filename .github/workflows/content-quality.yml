@@ -1,0 +1,63 @@
+name: Content quality gate
+on:
+  pull_request:
+    paths:
+      - 'content/**'
+      - 'tools/build/content/**'
+      - '.claude/CONTENT-QUALITY.yaml'
+      - '.github/workflows/content-quality.yml'
+      - 'docs/content-reviews/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install PyYAML==6.0.2
+      - name: Validate policy and require review records
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          python - <<'PY'
+          import os, subprocess, pathlib, yaml, json
+          p = yaml.safe_load(pathlib.Path('.claude/CONTENT-QUALITY.yaml').read_text())['ai_content_quality_remediation']
+          assert p['version'] == '2.0.0'
+          ids = [v['id'] for v in p['audit_checklist'].values()]
+          assert sorted(ids) == [f'CQ-{i:02}' for i in range(1,41)]
+          assert p['publication_gate']['autonomous_ai_publication'] is False
+          base = os.environ.get('BASE_SHA')
+          if not base:
+              print('Policy validated; no PR baseline, review gate not assessed.')
+              raise SystemExit(0)
+          changed = subprocess.check_output(['git','diff','--name-only',base,'HEAD'],text=True).splitlines()
+          for path in changed:
+              if path.startswith('content/') and path.endswith('.json') and pathlib.Path(path).exists():
+                  json.loads(pathlib.Path(path).read_text())
+          editorial = [x for x in changed if x.startswith(('content/','tools/build/content/'))]
+          if editorial:
+              records = [x for x in changed if x.startswith('docs/content-reviews/') and x.endswith('.json')]
+              covered = set()
+              for path in records:
+                  if not pathlib.Path(path).exists():
+                      continue
+                  r = json.loads(pathlib.Path(path).read_text())
+                  assert r.get('approval_status') == 'human_approved'
+                  assert r.get('reviewer_name') and r.get('reviewer_role') and r.get('review_date')
+                  assert r.get('explicit_publication_authorisation') is True
+                  assert r.get('material_claims_verified') is True
+                  assert r.get('critical_issues_remaining') == 0
+                  checks = r.get('checklist_results', {})
+                  assert set(checks) == set(ids)
+                  assert all(v in ('pass','not_applicable') for v in checks.values())
+                  covered.update(r.get('reviewed_files', []))
+              missing = set(editorial) - covered
+              assert not missing, 'Missing approved review records: ' + ', '.join(sorted(missing))
+              print('Review record fields validated; actual human approval must be independently confirmed.')
+          PY
