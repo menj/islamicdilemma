@@ -257,7 +257,6 @@ try {
 		check( 0 === $wpdb->update( 'wp_posts', array( 'post_modified' => 'x' ), array( 'ID' => $id, 'post_modified_gmt' => '2026-11-04 08:00:00' ) ), 'The date write matches the date it read.' );
 		$p = (object) array( 'post_title' => 'T', 'post_excerpt' => '', 'post_content' => 'Hello {{home_url}}' );
 		check( ! islamicdilemma_post_has_item_text( $p, array( 'title' => 'T', 'content' => 'Hello {{home_url}}' ) ) && islamicdilemma_post_has_item_text( (object) array( 'post_title' => 'T', 'post_excerpt' => '', 'post_content' => 'Hello https://example.test' ), array( 'title' => 'T', 'content' => 'Hello {{home_url}}' ) ), 'Text is compared with its placeholders filled.' );
-	}
 
 		// Superseded items, renames, guards and the log.
 		$two = function () {
@@ -330,6 +329,7 @@ try {
 		// The kill switch.
 		define( 'ISLAMICDILEMMA_DISABLE_SUPERSEDE', true );
 		check( islamicdilemma_supersede_disabled() && array() === islamicdilemma_superseded_pairs( true ) && ! islamicdilemma_supersede_hides(), 'The kill switch ends the redirect and the hiding.' );
+	}
 	echo $checks . " importer regression checks passed.\n";
 } finally {
 	$fixture = $fixture_dir;
