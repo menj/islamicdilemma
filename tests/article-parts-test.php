@@ -29,6 +29,8 @@ function wp_parse_url( $url, $part = -1 ) { return parse_url( $url, $part ); }
 function esc_url( $url ) { return $url; }
 function get_stylesheet_directory() { return dirname( __DIR__ ); }
 function url_to_postid( $url ) { return strlen( $url ); }
+define( 'ISLAMICDILEMMA_REGISTRY', 'islamicdilemma_content_registry' );
+function get_option( $key, $fallback = false ) { return $fallback; }
 function get_post_status() { return 'publish'; }
 function get_permalink( $id ) { return $GLOBALS['id_urls'][ $id ] ?? ''; }
 function wp_strip_all_tags( $text ) { return trim( strip_tags( $text ) ); }

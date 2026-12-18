@@ -444,6 +444,9 @@ function islamicdilemma_text_diff( $post, $item ) {
  */
 function islamicdilemma_sync_preview() {
 	$items    = islamicdilemma_theme_items();
+	if ( ! $items ) {
+		return array();
+	}
 	$registry = (array) get_option( ISLAMICDILEMMA_REGISTRY, array() );
 	$rows     = array();
 	$blocked  = islamicdilemma_removal_blocked();
@@ -466,6 +469,27 @@ function islamicdilemma_sync_preview() {
 			$action = 'refresh';
 		}
 		$rows[] = array( 'title' => (string) $item['title'], 'key' => $key, 'action' => $action, 'post_id' => $post ? (int) $post->ID : 0 );
+	}
+	foreach ( islamicdilemma_initial_cleanup_ids() as $id ) {
+		$rows[] = array(
+			'title'   => get_the_title( $id ) . ' (' . get_post_type( $id ) . ' #' . $id . ')',
+			'key'     => 'cleanup:' . $id,
+			'action'  => '' !== $blocked ? 'held' : 'cleanup-post',
+			'post_id' => (int) $id,
+		);
+	}
+	if ( islamicdilemma_removes_other_tags() ) {
+		$tags = islamicdilemma_other_tags();
+		if ( ! is_wp_error( $tags ) ) {
+			foreach ( $tags as $tag ) {
+				$rows[] = array(
+					'title'   => $tag->name . ' (#' . $tag->term_id . ')',
+					'key'     => 'tag:' . $tag->term_id,
+					'action'  => '' !== $blocked ? 'held' : 'cleanup-tag',
+					'post_id' => 0,
+				);
+			}
+		}
 	}
 	$pairs = islamicdilemma_superseded_pairs();
 	foreach ( islamicdilemma_supersedes_map() as $old => $new ) {
@@ -496,6 +520,8 @@ function islamicdilemma_sync_preview() {
  */
 function islamicdilemma_preview_labels() {
 	return array(
+		'cleanup-post'   => __( 'First import would move this to the Trash', 'islamicdilemma' ),
+		'cleanup-tag'    => __( 'Would permanently delete this tag from the site', 'islamicdilemma' ),
 		'create'         => __( 'Would be added', 'islamicdilemma' ),
 		'current'        => __( 'Matches the theme', 'islamicdilemma' ),
 		'refresh'        => __( 'Would take the theme\'s new text, because you have not edited it', 'islamicdilemma' ),

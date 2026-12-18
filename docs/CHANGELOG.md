@@ -2,6 +2,15 @@
 
 Every release of the Islamic Dilemma theme, newest first. The version at the top matches `style.css` and the Stable tag in `docs/readme.txt`, which keeps a short form of the latest entries.
 
+## 1.5.1 (2026-12-17)
+
+- Existing posts, pages and tags stay in place by default. The dry run lists optional removals. A failed import stops cleanup.
+- The importer keeps the assigned WordPress author. A database lock covers imports and date repairs. Scheduled checks handle changed manifests and daily file verification.
+- The hidden book stays out of public search and both sitemaps. The glossary accepts Arabic with or without vowel marks.
+- Short article links follow the active permalink format. Paginated lists and searches have distinct URLs in structured data. Enrichment honours manual Rank Math fields.
+- Repeated footnotes link back to each occurrence. The Site Editor recognises the brandmark and glossary entry blocks.
+- Added tests for cleanup, concurrent imports, search, links, metadata and editor blocks. The disabled-Trash test now runs only the cases that apply to that setting.
+
 ## 1.5.0 (2026-12-11)
 
 The live site runs Rank Math, and the theme stood down for it, so its title format, descriptions, share images and structured data never reached a page. The theme now hands them to Rank Math.
