@@ -41,6 +41,10 @@
 <!-- /wp:post-template --></div>
 <!-- /wp:query -->
 
+<!-- wp:shortcode -->
+[islamicdilemma_editorial_home]
+<!-- /wp:shortcode -->
+
 <!-- wp:paragraph {"className":"more-link"} -->
 <p class="more-link"><a href="/enrichment/" class="textlink">All Enrichment articles →</a></p>
 <!-- /wp:paragraph --></div>

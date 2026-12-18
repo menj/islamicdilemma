@@ -455,3 +455,7 @@ They are AVIF or WebP only (`tools/images/convert.py`). No API key is stored in 
 - "Back shortly" on every page: a theme file is missing or half written. The error log names it. Upload the file or the whole folder again.
 - A sync reports an error and changes nothing: the `content/` folder is incomplete or a checksum does not match. Upload the whole folder.
 - The error pages tab says another file is there: a plugin or the host wrote it, and the theme leaves it alone. Delete it by hand to let the theme write its own.
+
+### Enrichment editorial layout
+
+The `islamicdilemma_focus` shortcode links to published research by slug. The `islamicdilemma_editorial` shortcode adds featured research, recent replies, category selections, external readings and collections to the first Enrichment archive page. The ordinary paginated archive remains below. The `islamicdilemma_editorial_home` shortcode adds the external readings and collections inside the fifth homepage pattern. Four external readings link to their original publications and retain their author or publishing organisation. No external article is imported. Images come from existing post thumbnails when available.
