@@ -10,6 +10,7 @@ Every release of the Islamic Dilemma theme, newest first. The version at the top
 - Short article links follow the active permalink format. Paginated lists and searches have distinct URLs in structured data. Enrichment honours manual Rank Math fields.
 - Repeated footnotes link back to each occurrence. The Site Editor recognises the brandmark and glossary entry blocks.
 - Added tests for cleanup, concurrent imports, search, links, metadata and editor blocks. The disabled-Trash test now runs only the cases that apply to that setting.
+- The Abstract box, citation and end mark tests run on PHP 7.4. They supply `str_contains()` there, as WordPress does.
 - The Enrichment first page and the homepage gain featured research, latest replies, category picks, research collections and a header focus row. Four external readings link to the original publications, each with its author named.
 - Adjacent homepage sections share one vertical gap. The doubled padding before the three reading steps is gone.
 - Two article texts are corrected: the conclusion of the test of method and a Qur'an quotation boundary in the list of what is with you.
