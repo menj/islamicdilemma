@@ -33,7 +33,8 @@ emit("part--header",
                  *[B("navigation-link", {"label": label, "url": url, "kind": "custom", "isTopLevelLink": True})
                    for label, url in NAV]),
                B("islamicdilemma/search-toggle", {}),
-               justify="space-between", wrap=False, vertical="center")))
+               justify="space-between", wrap=False, vertical="center")),
+     SC("[islamicdilemma_focus]"))
 
 def FOOT_COL(title, links):
     return G("foot-col", H(2, title, "foot-title"), LIST(links, c="foot-links"))
@@ -94,9 +95,10 @@ def archive_list(no_results):
              B("query-no-results", {}, P(no_results)))
 
 
-def archive_page(eyebrow, title_blocks, intro_blocks, no_results):
+def archive_page(eyebrow, title_blocks, intro_blocks, no_results, editorial=False):
     return [HEADER,
             main(WRAP("archive-head", P(eyebrow, "is-style-eyebrow"), *title_blocks, *intro_blocks),
+                 SC("[islamicdilemma_editorial]") if editorial else None,
                  WRAP("archive-body",
                       COLS("archive-grid", COL("66%", archive_list(no_results)), COL("34%", SIDEBAR_BROWSE), align="wide"))),
             FOOTER]
@@ -150,7 +152,7 @@ for name, eyebrow, title, intro in [
         ("tag", "Enrichment · Topic", [B("query-title", {"type": "archive", "showPrefix": False, "level": 1})],
          [B("term-description", {"className": "archive-intro"})]),
         ("archive", "Enrichment · Archive", [B("query-title", {"type": "archive", "showPrefix": False, "level": 1})], [])]:
-    emit(f"template--{name}", *archive_page(eyebrow, title, intro, "Nothing has been published here yet."))
+    emit(f"template--{name}", *archive_page(eyebrow, title, intro, "Nothing has been published here yet.", editorial=name in ("home", "index")))
 
 emit("template--search",
      HEADER,
@@ -318,6 +320,7 @@ emit("pattern--recent-enrichment",
                 FLEX("meta", B("post-terms", {"term": "category"}), B("islamicdilemma/reading-time", {})),
                 B("post-title", {"isLink": True, "level": 3}),
                 B("post-excerpt", {"moreText": "Read commentary →", "showMoreOnNewLine": True})))),
+          SC("[islamicdilemma_editorial_home]"),
           P('<a class="textlink" href="/enrichment/">All Enrichment articles →</a>', "more-link")))
 
 emit("pattern--ayah",

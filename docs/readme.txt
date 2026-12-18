@@ -3,8 +3,8 @@ Contributors: islamicdilemma
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.6.1
-Version: 1.6.1
+Stable tag: 1.6.2
+Version: 1.6.2
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Template: twentytwentyfive
@@ -15,7 +15,7 @@ Child theme of Twenty Twenty-Five for islamicdilemma.info.
 
 This theme runs islamicdilemma.info, a Muslim reply to the "Islamic Dilemma" argument. It carries the whole site with it: the pages, the Enrichment articles, the glossary, the reading list and the reader tools.
 
-You install it, and it fills the site. When a new version brings new or changed articles, the site takes them on the next page load. An article you have edited by hand is never overwritten.
+Activation adds the pages and articles. WordPress checks for later changes in the background. Your edits stay in place.
 
 The design is light only, in midnight navy, antique gold and parchment. Every font ships inside the theme, so nothing is fetched from Google or any other server.
 
@@ -50,11 +50,7 @@ The theme adds every page and article it carries, with their categories and tags
 
 It also changes a few site settings: the site title and tagline, 10 posts per page, and readable addresses (pretty permalinks) if they are off.
 
-Then it moves every other post and page on the site to the Trash. Nothing is deleted: you can restore any of them from the Trash for as long as your site keeps it, 30 days unless your host or wp-config.php sets another time. To keep them where they are, switch this off before you activate.
-
-The Theme content screen only appears once the theme is active, so ask your host to switch both settings off first. UPGRADING.md, under "Before the first activation", has the two lines your host needs; the second one also keeps your own tags.
-
-After activation the same switches are under Appearance, Theme content, Settings.
+The theme keeps existing posts, pages and tags by default. The two cleanup settings are under Appearance, Theme content, Settings. An update keeps choices you saved in an earlier version.
 
 A notice on the dashboard says what was added and what went to the Trash. Images are copied into the Media Library a few at a time in the background, so the first visits stay fast.
 
@@ -62,11 +58,11 @@ A notice on the dashboard says what was added and what went to the Trash. Images
 
 Upload the new version in the same way as above. You need not press anything afterwards.
 
-On the next page load the theme compares its articles with the site. New articles are added and unedited ones take the new text. An article the theme no longer carries goes to the Trash, unless you edited it.
+WordPress schedules a background check on the next page load. You can also use Sync now under Appearance, Theme content. New articles are added and unedited ones take the new text. An article the theme no longer carries goes to the Trash, unless you edited it.
 
-Anything you changed by hand stays as you left it. That covers the text and the settings of an article: its address, date, status, categories, tags and featured image.
+Anything you changed by hand stays as you left it. That covers the text and the settings of an article: its author, address, date, status, categories, tags and featured image.
 
-Tags are the one exception. While the Tags setting is on, as it is until you switch it off, every sync deletes each tag the theme does not carry, from your own posts too. That means each update, and each press of Sync now.
+If you turn on tag cleanup, each successful sync permanently deletes tags outside the theme from all posts. Check the dry run under Appearance, Theme content before you sync.
 
 UPGRADING.md in the theme's docs folder has a note for each version and says what is planned next.
 
@@ -84,9 +80,9 @@ Some items show an "Updated" date that an image batch set, although nobody chang
 
 = Settings =
 
-First activation: whether the first activation moves the site's other posts and pages to the Trash. It is on until you switch it off.
+First activation can move other posts and pages to the Trash after the theme imports its own content. This setting starts off and applies only to the first import.
 
-Tags: whether each update deletes tags that are not part of the theme. A deleted tag is gone for good, and every post loses it, your own posts too. It is on until you switch it off, so switch it off before an update if you want to keep tags of your own.
+Tag cleanup starts off. Turning it on permanently removes other tags from the entire site on each sync.
 
 = Academic =
 
@@ -122,7 +118,7 @@ No. An article you edited keeps your text, and one you deleted is never put back
 
 = Where did my old posts go? =
 
-The first activation moved them to the Trash. Restore them from Posts, Trash or Pages, Trash, usually within 30 days. If the Trash is switched off on your site, the theme moves nothing.
+If cleanup was on during the first import, look under Posts, Trash or Pages, Trash. You can usually restore items within 30 days.
 
 = I see "Back shortly" on the site. =
 
@@ -147,6 +143,9 @@ The theme writes its .htaccess rules only on Apache. On Nginx, give your host th
 Browsers ask for /favicon.ico at the top of the domain, such as example.com/favicon.ico, even when the site lives in example.com/blog/. WordPress never sees that request, so put a copy of the theme's favicon.ico in the domain root folder. The icon tags in each page cover the pages either way. If you have set a Site Icon, put that icon there, converted to an ICO file named favicon.ico, instead.
 
 == Upgrade Notice ==
+
+= 1.6.2 =
+Upload the whole folder. Check both cleanup settings and leave them off to keep your content. If your host runs scheduled tasks separately, check that WordPress cron is running.
 
 = 1.6.1 =
 Bible reference links are stricter and have fuller names for screen readers.
@@ -206,6 +205,12 @@ Nothing to do. Articles and pages gain a key points box, a reading progress bar,
 Documentation only: no new feature or content. As after any update, the error pages are rewritten once.
 
 == Changelog ==
+
+= 1.6.2 =
+* The theme keeps existing posts, pages and tags by default. It preserves the WordPress author and checks updates in the background.
+* The glossary accepts Arabic searches. The hidden book stays out of search and sitemaps.
+* Article links, page numbers in search metadata, Enrichment titles, repeated notes and two editor previews have been corrected.
+* Enrichment and the homepage gain featured research, category picks and four attributed external readings. The homepage sections share one gap.
 
 = 1.6.1 =
 * Bible reference links: the end of a range is checked like the start ("John 3:16-999" is not linked), "1 John 9:1" no longer links as "John 9:1", a bare verse after "Mark 14:1-16:8" links to chapter 16, every link has a full accessible name, and the underline stays in print.

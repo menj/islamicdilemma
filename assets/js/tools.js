@@ -17,7 +17,7 @@
 		var count = bar.querySelector( '.tool-count' );
 		var cat = '';
 		var fold = function ( s ) {
-			return s.normalize( 'NFD' ).replace( /[̀-ͯʻʾʿʼ]/g, '' ).toLowerCase();
+			return s.normalize( 'NFD' ).replace( /[\u0300-\u036f\u0640\u064b-\u065f\u0670ʻʾʿʼ]/g, '' ).toLowerCase();
 		};
 		function apply() {
 			var term = fold( q.value.trim() );

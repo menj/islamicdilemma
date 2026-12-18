@@ -106,8 +106,8 @@ function islamicdilemma_content_actions() {
 	if ( 'restore' === $_POST['islamicdilemma_action'] && ! empty( $_POST['restore'] ) ) {
 		$restore = array_map( 'sanitize_text_field', (array) wp_unslash( $_POST['restore'] ) );
 	}
-	islamicdilemma_run_sync( array( 'restore' => $restore ) );
-	wp_safe_redirect( admin_url( 'themes.php?page=islamicdilemma-content&synced=1' ) );
+	$report = islamicdilemma_run_sync( array( 'restore' => $restore ) );
+	wp_safe_redirect( admin_url( 'themes.php?page=islamicdilemma-content&' . ( null === $report ? 'busy=1' : 'synced=1' ) ) );
 	exit;
 }
 add_action( 'admin_init', 'islamicdilemma_content_actions' );
@@ -189,6 +189,9 @@ function islamicdilemma_content_screen() {
 	$tab   = ( isset( $_GET['tab'] ) && in_array( $_GET['tab'], array( 'settings', 'academic', 'errors' ), true ) ) ? sanitize_key( $_GET['tab'] ) : 'content'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	?>
 	<div class="wrap islamicdilemma-admin">
+		<?php if ( isset( $_GET['busy'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only notice. ?>
+			<div class="notice notice-warning"><p><?php esc_html_e( 'Could not start the sync. The database lock is unavailable. Please try again shortly.', 'islamicdilemma' ); ?></p></div>
+		<?php endif; ?>
 		<div class="idadm-header">
 			<span class="idadm-header__icon dashicons dashicons-admin-page" aria-hidden="true"></span>
 			<div class="idadm-header__text">
@@ -291,7 +294,7 @@ function islamicdilemma_content_screen() {
 				<div class="idadm-field">
 					<label class="idadm-field__label" for="idadm-remove-tags"><?php esc_html_e( 'On every sync, delete tags that are not part of the theme', 'islamicdilemma' ); ?></label>
 					<span class="idadm-switch"><input type="checkbox" role="switch" id="idadm-remove-tags" name="remove_tags" value="1" aria-describedby="idadm-d-tags" <?php checked( islamicdilemma_removes_other_tags() ); ?>><span class="idadm-switch__track" aria-hidden="true"></span></span>
-					<p class="description idadm-field__help" id="idadm-d-tags"><?php esc_html_e( 'Tags are glossary entries. Tags you create yourself are removed at the next sync unless you switch this off. Posts keep their other tags.', 'islamicdilemma' ); ?></p>
+					<p class="description idadm-field__help" id="idadm-d-tags"><?php esc_html_e( 'Off by default. Turning this on permanently deletes tags outside the theme on every sync, including tags you create. Check the dry run before syncing.', 'islamicdilemma' ); ?></p>
 				</div>
 			</section>
 			<p><button type="submit" class="button button-primary" name="islamicdilemma_action" value="settings"><?php esc_html_e( 'Save settings', 'islamicdilemma' ); ?></button></p>

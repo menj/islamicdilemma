@@ -67,7 +67,7 @@ To release: bump the version in `style.css` and `docs/readme.txt`, add the entry
 1. `functions.php` defines `ISLAMICDILEMMA_VERSION` (from `style.css`) and `ISLAMICDILEMMA_PAPER_URL`.
 2. It lists every file it loads, checks that each one is readable, and only then loads them inside a `try`. A missing or half-written file sends visitors to `islamicdilemma_incomplete_theme()` (the upload guard, below).
 3. `after_setup_theme` (priority 11) adds editor styles and page excerpts, and removes post formats and core's bundled patterns.
-4. `init` registers the ten blocks, the key points meta and the FAQ block style and the pattern category, and drops the parent's patterns. At priority 25 `islamicdilemma_repair_modified_dates()` runs the one-time date repair, at 30 `islamicdilemma_maybe_sync()` brings the content up to date when a content file changed; at 40 `islamicdilemma_maybe_attach_scan()` queues posts that still hold a theme image address.
+4. `init` registers the ten blocks, the key points meta and the FAQ block style and the pattern category, and drops the parent's patterns. At priority 25 `islamicdilemma_repair_modified_dates()` runs the one-time date repair, at 30 `islamicdilemma_maybe_sync()` schedules a package check when due. At 40 `islamicdilemma_maybe_attach_scan()` queues posts that still hold a theme image address.
 5. `admin_init` writes or repairs the error pages (`islamicdilemma_maybe_install_dropins()`) and the `.htaccess` sections (`islamicdilemma_sec_sync_htaccess()`, at most once an hour).
 6. `after_switch_theme` runs the first import (`islamicdilemma_on_activation()`), writes the error pages and forces the `.htaccess` sync. `switch_theme` removes the theme's error pages and `.htaccess` sections on a single site.
 
@@ -154,25 +154,27 @@ The palette and the fonts are listed in `docs/SSOT.md`; every font is a WOFF2 fi
 
 ## Content sync
 
-The site's content ships with the theme as JSON in `content/`. On the first activation the theme:
+The site ships its content as JSON in `content/`. On first activation the theme imports the pages, articles, categories and tags. It keeps existing content unless cleanup was enabled before activation.
 
-- imports every page and Enrichment article, with categories and tags;
-- moves every other post and page on the site to the Trash (restore from Posts, Trash or Pages, Trash within 30 days);
-- sets Home as the front page and Enrichment as the posts page, turns on pretty permalinks if they are off, and sets 10 posts per page, the site title and the tagline.
+The theme sets Home as the front page and Enrichment as the posts page. It sets the site title, tagline and ten posts per page, and enables pretty permalinks if they are off.
 
 A notice in the dashboard reports what was added and what was moved to the Trash. If the Trash is off (`EMPTY_TRASH_DAYS` is zero), cleanup reports an error and keeps the content. The theme never deletes a post outright.
 
-Moving other content to the Trash is on by default. The first sync runs on `after_switch_theme`, before the Theme content screen exists, so switch it off before activating: `wp option update islamicdilemma_remove_other_content 0` (and `islamicdilemma_remove_other_tags 0` to keep other tags), or `add_filter( 'islamicdilemma_remove_other_content', '__return_false' );` in a plugin. Appearance, Theme content, Settings holds the same switches for later syncs.
+Both cleanup options default to `0`. Saved options and filters keep their effect. Only the first import can move posts and pages outside the registry to the Trash. A failed write stops cleanup. The dry run and importer share the same selection rules.
 
-When a new version holds new or changed content, it syncs on the next page load. The importer checks the manifest, every JSON file and its checksum before it changes any post. An incomplete package reports an error and changes nothing, and a failed write stays pending for the next try.
+On ordinary visits the update check hashes only `content/manifest.json`. A changed manifest or a day since `verified_at` queues `islamicdilemma_check_content` in WP-Cron. The job verifies every file and checksum, imports changed packages and retries a busy or failed run after five minutes. Switching themes clears the event. A failed first import needs an explicit retry.
 
-During a sync, new items are added, unedited theme items take the new version, and items the theme dropped go to the Trash unless edited. An item edited by hand (its text, or its status, slug, date, order, parent, template, comments, categories, tags or featured image) is never overwritten or removed, with one exception: the tag clean-up below. An item the owner deleted is never recreated.
+`islamicdilemma_with_sync_lock()` uses a nonblocking MySQL or MariaDB `GET_LOCK` scoped to the database and posts table. Sync and both date repairs share it. The owning session releases it when the job ends or the connection closes. If the database cannot grant the lock, the importer skips the run.
+
+The v3 edit checksum includes `post_author`. The importer verifies earlier checksums in their original format and records the current author when it upgrades a matching item. Only new posts take a default author.
+
+During a sync, new items are added, unedited theme items take the new version, and items the theme dropped go to the Trash unless edited. An item edited by hand (its text, author, status, slug, date, order, parent, template, comments, categories, tags or featured image) is never overwritten or removed, with one exception: the tag clean-up below. An item the owner deleted is never recreated.
 
 The modified date follows the text. A sync writes an item only when its stored hash of the shipped item (`_islamicdilemma_source`) differs and the post does not already hold every field the write sets (`islamicdilemma_post_matches_item()`). When it writes and the title, excerpt and content stay the same, it passes the old `post_modified` and `post_modified_gmt` to `islamicdilemma_write_item()`, and a `wp_insert_post_data` filter, added for that one write and removed after it, puts them back. Whether the text stays the same is read from `_islamicdilemma_content_hash` (the hash of the shipped title, excerpt and content) on an unedited item, and from the fields otherwise. The image batches swap image addresses without touching the date. Saves from the editor never pass through the filter.
 
 Once after the upgrade to 1.4.9, `islamicdilemma_repair_modified_dates()` (on `init` at 25, before the sync) gives back the date of items whose only change was a theme write: unedited, text matching the shipped files, and modified in or after the last sync by an earlier version less five minutes. A sync by 1.4.9 or later keeps that earlier time in `legacy_sync` and its own start time in `dates_kept`, in the content state; a date from `dates_kept` on is left alone, so a text change synced by 1.4.9 keeps its new date. The item's `post_modified` becomes the content file's `date`, or `post_date`, written only while it still holds the value the repair read. A database error leaves the flag unset, so the repair runs again, and the titles repaired so far stay in `dates_repaired`. `islamicdilemma_put_modified()` makes these date writes, and also puts back the dates of an item restored from the Trash that needed no write. It stores every unedited item's text hash, lists what it repaired in `islamicdilemma_content_state` (`dates_repaired`) and records the version in `islamicdilemma_dates_repaired`; delete that option to run it again.
 
-Each sync also deletes every tag whose slug and name are not in `content/terms.json` (`islamicdilemma_remove_other_tags`, on by default). `wp_delete_term()` removes it from every post, the owner's own posts too. Switch the setting off to keep such tags.
+If enabled, `islamicdilemma_remove_other_tags` permanently removes tags whose names and slugs are absent from `content/terms.json`. The dry run lists them. This applies to tags on the owner's posts too.
 
 Images in the content are copied into the Media Library after the import, so WordPress serves them at responsive sizes. The import queues the posts, and a cron batch (`islamicdilemma_attach_batch`) adds at most 3 images, each started within the batch's first 8 seconds, then schedules the next batch while any are left. A post edited during a batch is left as the editor saved it.
 
@@ -198,8 +200,8 @@ Appearance, Theme content (`themes.php?page=islamicdilemma-content`, capability 
 
 | Filter | Default | Effect |
 |---|---|---|
-| `islamicdilemma_remove_other_content` | the option, `1` | First activation moves other posts and pages to the Trash |
-| `islamicdilemma_remove_other_tags` | the option, `1` | Each sync deletes tags not in `content/terms.json` |
+| `islamicdilemma_remove_other_content` | the option, `0` | First activation moves other posts and pages to the Trash |
+| `islamicdilemma_remove_other_tags` | the option, `0` | Each sync deletes tags not in `content/terms.json` |
 | `islamicdilemma_seo_enabled` | true, false with an SEO plugin active | The theme's title format, meta tags and JSON-LD |
 | `islamicdilemma_rank_math_bridge` | true when Rank Math is active | Hands Rank Math the theme's title, descriptions and share image, and prints the theme's JSON-LD in place of Rank Math's |
 | `islamicdilemma_llms_txt_enabled` | true | Serves `/llms.txt` |
@@ -430,7 +432,11 @@ With Rank Math active, `inc/seo/rank-math.php` hands the plugin the theme's valu
 | `rank_math/opengraph/slack_enhanced_data` | The author's name in "Written by"; no labels on the front page |
 | `rank_math/json_ld` | Empty, so Rank Math prints no graph; `islamicdilemma_seo_head()` prints the theme's and `rel="author"` |
 
-A value typed into Rank Math's box (`rank_math_title`, `rank_math_description`) wins. Rank Math keeps the canonical link, the robots meta tag and its XML sitemap. `tests/rank-math-bridge-test.php` covers the bridge. `.claude/SEO.md` holds the rules every change must meet.
+The theme resolves short article links through the registry and `get_permalink()` as the content renders. It preserves query strings and fragments. The site permalink setting stays in place. The page number is part of the schema and fallback share URLs for archives and search results.
+
+The blank book page stays out of public search and both XML sitemaps until `book.json` has a title. Glossary filters match the Arabic term with or without vowel marks. Run `node tests/glossary-editor.js` to check the filter and the ten editor registrations.
+
+The Enrichment index uses the manual fields of `page_for_posts`. A value typed into Rank Math's box (`rank_math_title`, `rank_math_description`) wins. Rank Math keeps the canonical link, the robots meta tag and its XML sitemap. `tests/rank-math-bridge-test.php` covers the bridge. `.claude/SEO.md` holds the rules every change must meet.
 
 Old addresses that crawlers still ask for redirect with a 301 (`islamicdilemma_moved_address()` in `inc/content/tools.php`). These are the verse tags without separators (`/tag/q-568/` to `/tag/q-5-68/`) and dated addresses such as `/2026/10/27/is-the-god-of-islam-distant/`.
 
@@ -473,3 +479,7 @@ They are AVIF or WebP only (`tools/images/convert.py`). No API key is stored in 
 - "Back shortly" on every page: a theme file is missing or half written. The error log names it. Upload the file or the whole folder again.
 - A sync reports an error and changes nothing: the `content/` folder is incomplete or a checksum does not match. Upload the whole folder.
 - The error pages tab says another file is there: a plugin or the host wrote it, and the theme leaves it alone. Delete it by hand to let the theme write its own.
+
+### Enrichment editorial layout
+
+The `islamicdilemma_focus` shortcode links to published research by slug. The `islamicdilemma_editorial` shortcode adds featured research, recent replies, category selections, external readings and collections to the first Enrichment archive page. The ordinary paginated archive remains below. The `islamicdilemma_editorial_home` shortcode adds the external readings and collections inside the fifth homepage pattern. Four external readings link to their original publications and retain their author or publishing organisation. No external article is imported. Images come from existing post thumbnails when available.

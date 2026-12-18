@@ -2,6 +2,19 @@
 
 Every release of the Islamic Dilemma theme, newest first. The version at the top matches `style.css` and the Stable tag in `docs/readme.txt`, which keeps a short form of the latest entries.
 
+## 1.6.2 (2026-12-18)
+
+- Existing posts, pages and tags stay in place by default. The dry run lists optional removals. A failed import stops cleanup.
+- The importer keeps the assigned WordPress author. A database lock covers imports and date repairs. Scheduled checks handle changed manifests and daily file verification.
+- The hidden book stays out of public search and both sitemaps. The glossary accepts Arabic with or without vowel marks.
+- Short article links follow the active permalink format. Paginated lists and searches have distinct URLs in structured data. Enrichment honours manual Rank Math fields.
+- Repeated footnotes link back to each occurrence. The Site Editor recognises the brandmark and glossary entry blocks.
+- Added tests for cleanup, concurrent imports, search, links, metadata and editor blocks. The disabled-Trash test now runs only the cases that apply to that setting.
+- The Enrichment first page and the homepage gain featured research, latest replies, category picks, research collections and a header focus row. Four external readings link to the original publications, each with its author named.
+- Adjacent homepage sections share one vertical gap. The doubled padding before the three reading steps is gone.
+- Two article texts are corrected: the conclusion of the test of method and a Qur'an quotation boundary in the list of what is with you.
+- `.claude/CONTENT-QUALITY.yaml` sets the content quality policy. The content quality workflow checks the policy, the checklist and the file checksums, and a manual run requires a human approval record for changed editorial files.
+
 ## 1.6.1 (2026-12-17)
 
 Bible reference links: stricter checks and a fuller name for each link.

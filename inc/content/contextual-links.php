@@ -57,6 +57,53 @@ function islamicdilemma_ctx_map() {
 }
 
 /**
+ * Resolve only a single packaged post slug. Other paths, unpublished
+ * posts and unrelated links keep their original destination.
+ */
+function islamicdilemma_article_permalink( $slug ) {
+	$registry = get_option( ISLAMICDILEMMA_REGISTRY, array() );
+	$id       = (int) ( $registry[ 'post:' . $slug ] ?? 0 );
+	$post     = $id ? get_post( $id ) : null;
+	if ( ! $post || 'post' !== $post->post_type || 'publish' !== $post->post_status || $slug !== $post->post_name ) {
+		return '';
+	}
+	return (string) get_permalink( $post );
+}
+
+/** Expand short links in the shipped content without changing stored block markup. */
+function islamicdilemma_article_links( $content ) {
+	if ( is_admin() || false === stripos( $content, 'href=' ) || ! get_post_meta( get_the_ID(), ISLAMICDILEMMA_KEY_META, true ) ) {
+		return $content;
+	}
+	$home    = home_url( '/' );
+	$path    = wp_parse_url( $home, PHP_URL_PATH );
+	$pattern = '~^(?:' . preg_quote( $home, '~' ) . '|' . preg_quote( $path, '~' ) . ')([a-z0-9_-]+)/?([?#].*)?$~D';
+	$links   = array();
+	$html    = new WP_HTML_Tag_Processor( $content );
+	while ( $html->next_tag( 'A' ) ) {
+		$href = $html->get_attribute( 'href' );
+		if ( ! is_string( $href ) || ! preg_match( $pattern, $href, $match ) ) {
+			continue;
+		}
+		$slug = $match[1];
+		$links[ $slug ] = $links[ $slug ] ?? islamicdilemma_article_permalink( $slug );
+		$url = $links[ $slug ];
+		if ( '' === $url ) {
+			continue;
+		}
+		$suffix = $match[2] ?? '';
+		if ( 0 === strpos( $suffix, '?' ) && false !== strpos( $url, '?' ) ) {
+			$suffix = '&' . substr( $suffix, 1 );
+		}
+		if ( $href !== $url . $suffix ) {
+			$html->set_attribute( 'href', $url . $suffix );
+		}
+	}
+	return $html->get_updated_html();
+}
+add_filter( 'the_content', 'islamicdilemma_article_links', 24 );
+
+/**
  * Address of a published post or page by its path, or '' while it is a draft
  * or missing, so no link ever leads to a page readers cannot open.
  *
@@ -64,6 +111,13 @@ function islamicdilemma_ctx_map() {
  * @return string
  */
 function islamicdilemma_ctx_url( $path ) {
+	$slug = trim( (string) $path, '/' );
+	if ( preg_match( '/^[a-z0-9_-]+$/D', $slug ) ) {
+		$url = islamicdilemma_article_permalink( $slug );
+		if ( '' !== $url ) {
+			return $url;
+		}
+	}
 	$id = url_to_postid( home_url( '/' . ltrim( (string) $path, '/' ) ) );
 	return $id && 'publish' === get_post_status( $id ) ? (string) get_permalink( $id ) : '';
 }

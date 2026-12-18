@@ -356,6 +356,26 @@ function islamicdilemma_person_node() {
 }
 
 /**
+ * Use the same URL for a results page, its structured data and share tags.
+ * Preserve the archive or search query without copying tracking parameters.
+ */
+function islamicdilemma_results_url( $url ) {
+	if ( ! $url || is_wp_error( $url ) || ! is_paged() || is_singular() ) {
+		return $url;
+	}
+	$number = (int) get_query_var( 'paged' );
+	if ( $number < 2 ) {
+		return $url;
+	}
+	if ( ! get_option( 'permalink_structure' ) ) {
+		return add_query_arg( 'paged', $number, $url );
+	}
+	$query = wp_parse_url( $url, PHP_URL_QUERY );
+	$path  = explode( '?', get_pagenum_link( $number, false ), 2 )[0];
+	return $query ? $path . '?' . $query : $path;
+}
+
+/**
  * The JSON-LD graph for the current view.
  *
  * @return array
@@ -394,6 +414,7 @@ function islamicdilemma_schema_graph() {
 		return $graph;
 	}
 
+	$url        = islamicdilemma_results_url( $url );
 	$image      = islamicdilemma_page_image();
 	$image_node = islamicdilemma_image_node( $image, $url . '#primaryimage' );
 	$graph[]    = $image_node;
@@ -525,6 +546,7 @@ function islamicdilemma_seo_head() {
 	if ( ! $url ) {
 		$url = is_home() && ! is_front_page() ? get_permalink( (int) get_option( 'page_for_posts' ) ) : ( is_category() || is_tag() ? get_term_link( get_queried_object() ) : home_url( '/' ) );
 	}
+	$url     = islamicdilemma_results_url( $url );
 	$article = is_singular( 'post' ) || ( is_page() && ! is_front_page() );
 	$tags    = array(
 		'description'         => $description,
@@ -575,7 +597,7 @@ function islamicdilemma_seo_head() {
 	}
 	if ( ! is_singular() && ! is_search() && ! is_wp_error( $url ) ) {
 		// WordPress prints canonical links for single views only.
-		printf( '<link rel="canonical" href="%s">' . "\n", esc_url( is_paged() ? get_pagenum_link( get_query_var( 'paged' ) ) : $url ) );
+		printf( '<link rel="canonical" href="%s">' . "\n", esc_url( $url ) );
 	}
 	islamicdilemma_print_schema();
 }

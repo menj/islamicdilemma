@@ -21,3 +21,8 @@ Read `.claude/skills/anti-ai-writing-style/SKILL.md` (the `anti-ai-writing-style
 - New or changed posts can be built without a running WordPress: `python3 tools/build/build_content.py refresh . <post-slug> ...` writes the post JSON, `terms.json`, the manifest and its checksums. `python3 tools/build/check_serializer.py` proves the serializer against every stored post. Pages (columns, patterns) still go through `serialize.js`.
 
 Keep the five base documents to `.claude/skills/theme-docs/SKILL.md` whenever a change affects what they describe.
+
+
+## Mandatory content quality remediation
+
+Apply [CONTENT-QUALITY.yaml](CONTENT-QUALITY.yaml) v2.0.0 to every content audit, creation and revision. Assess CQ-01 through CQ-40 and run the mandatory five-step pass. Preserve authorship, theology, quotations and verified facts under the applicable conservative profile. Compare source and generated JSON against the original. Record missing evidence as unverified. Style checks are subordinate to semantic integrity. Never fabricate evidence or human review. Publication requires documented actual human approval and explicit authorisation; automated checks do not substitute for either.

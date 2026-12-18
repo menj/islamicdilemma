@@ -11,6 +11,8 @@ set_error_handler( function ( $severity, $message, $file, $line ) {
 define( 'ABSPATH', __DIR__ . '/' );
 define( 'ISLAMICDILEMMA_VERSION', 'test' );
 define( 'MINUTE_IN_SECONDS', 60 );
+define( 'DAY_IN_SECONDS', 86400 );
+define( 'DB_NAME', 'test' );
 define( 'EMPTY_TRASH_DAYS', in_array( '--no-trash', $argv, true ) ? 0 : 30 );
 class WP_Error {
 	private $message;
@@ -25,6 +27,19 @@ function clean_post_cache() {}
 /** The database table, as far as the date repair touches it. */
 class Fake_WPDB {
 	public $posts = 'wp_posts';
+	public function prepare( $sql, $name ) { return sprintf( $sql, $name ); }
+	public function get_var( $sql ) {
+		if ( 0 === strpos( $sql, 'SELECT GET_LOCK(' ) ) {
+			if ( ! empty( $GLOBALS['locks'] ) ) { return '0'; }
+			$GLOBALS['locks']['session'] = true;
+			return '1';
+		}
+		if ( 0 === strpos( $sql, 'SELECT RELEASE_LOCK(' ) ) {
+			unset( $GLOBALS['locks']['session'] );
+			return '1';
+		}
+		throw new RuntimeException( 'Unexpected SQL' );
+	}
 	public function update( $table, $data, $where ) {
 		if ( ! empty( $GLOBALS['fail_db'] ) && ( true === $GLOBALS['fail_db'] || $GLOBALS['fail_db'] === $where['ID'] ) ) { return false; }
 		foreach ( $where as $field => $value ) { if ( (string) $GLOBALS['posts'][ $where['ID'] ]->$field !== (string) $value ) { return 0; } }
@@ -39,6 +54,8 @@ function wp_parse_args( $args, $defaults ) { return array_merge( $defaults, $arg
 function get_option( $key, $default = false ) { return $GLOBALS['options'][ $key ] ?? $default; }
 function delete_option( $key ) { unset( $GLOBALS['options'][ $key ] ); return true; }
 function update_option( $key, $value, $autoload = null ) { $GLOBALS['options'][ $key ] = $value; return true; }
+function wp_next_scheduled( $hook ) { return $GLOBALS['events'][ $hook ] ?? false; }
+function wp_schedule_single_event( $time, $hook ) { $GLOBALS['events'][ $hook ] = $time; }
 function get_transient( $key ) { return $GLOBALS['locks'][ $key ] ?? false; }
 function set_transient( $key, $value, $ttl ) { $GLOBALS['locks'][ $key ] = $value; }
 function delete_transient( $key ) { unset( $GLOBALS['locks'][ $key ] ); }
@@ -47,6 +64,8 @@ function get_posts( $args ) {
 	if ( empty( $args['meta_query'] ) ) { return array(); }
 	return array_keys( array_filter( $GLOBALS['posts'], function ( $p ) { return empty( $GLOBALS['meta'][ $p->ID ][ ISLAMICDILEMMA_KEY_META ] ) && 'trash' !== $p->post_status; } ) );
 }
+function get_term_by() { return false; }
+function wp_insert_term() { return new WP_Error( 'failed_term', 'term insert failed' ); }
 function get_post_field( $field, $id ) { return get_post( $id )->$field ?? ''; }
 function get_post( $id ) { return $GLOBALS['posts'][ $id ] ?? null; }
 function get_the_title( $id ) { return get_post( $id )->post_title; }
@@ -106,7 +125,7 @@ function manifest() {
 	put_json( 'manifest.json', $m );
 }
 function reset_fixture() {
-	$GLOBALS['options'] = array(); $GLOBALS['locks'] = array(); $GLOBALS['posts'] = array(); $GLOBALS['meta'] = array();
+	$GLOBALS['events'] = array(); $GLOBALS['options'] = array(); $GLOBALS['locks'] = array(); $GLOBALS['posts'] = array(); $GLOBALS['meta'] = array();
 	$GLOBALS['trash_calls'] = 0; $GLOBALS['writes'] = 0; $GLOBALS['fail_db'] = false; $GLOBALS['filters'] = array(); $GLOBALS['now'] = '2026-11-04 09:00:00'; $GLOBALS['fail_write'] = false; $GLOBALS['throw_write'] = false; $GLOBALS['fail_trash'] = false; $GLOBALS['kses'] = true;
 	foreach ( array( 'home', 'enrichment' ) as $slug ) { put_json( 'pages/' . $slug . '.json', array( 'slug' => $slug, 'title' => $slug, 'content' => 'Original' ) ); }
 	put_json( 'posts/article.json', array( 'slug' => 'article', 'title' => 'Article', 'content' => 'Original' ) );
@@ -123,10 +142,30 @@ try {
 	check( true === islamicdilemma_validate_content(), 'Repository content package must validate.' );
 	$fixture = $fixture_dir;
 	reset_fixture();
+	$owner_post = array( 'post_type' => 'post', 'post_title' => 'Existing post', 'post_status' => 'publish', 'post_author' => 7 );
+	$owner = wp_insert_post( $owner_post );
+	islamicdilemma_run_sync();
+	check( ! islamicdilemma_removes_other_tags() && 'publish' === $posts[ $owner ]->post_status && ! $trash_calls, 'Default import preserves existing posts and tags.' );
+	reset_fixture();
+	$owner = wp_insert_post( $owner_post );
+	$options[ ISLAMICDILEMMA_REMOVE_OPTION ] = '1';
+	check( in_array( 'cleanup-post', array_column( islamicdilemma_sync_preview(), 'action' ), true ) && ! $trash_calls, 'Preview includes opted-in cleanup without removing posts.' );
+	put_json( 'terms.json', array( 'categories' => array(), 'tags' => array( array( 'name' => 'New term', 'slug' => 'new-term' ) ) ) ); manifest();
+	$r = islamicdilemma_run_sync();
+	check( ! empty( $r['errors'] ) && ! $trash_calls && count( $posts ) === 1, 'A failed tag insert prevents post imports and cleanup.' );
+	put_json( 'terms.json', array( 'categories' => array(), 'tags' => array() ) ); manifest();
+	$fail_write = true;
+	$r = islamicdilemma_run_sync();
+	check( ! empty( $r['errors'] ) && ! $trash_calls && 'publish' === $posts[ $owner ]->post_status, 'A failed import stops before optional cleanup.' );
+	$fail_write = false;
+	$r = islamicdilemma_run_sync();
 	if ( ! EMPTY_TRASH_DAYS ) {
+		check( ! empty( $r['errors'] ) && 'publish' === $posts[ $owner ]->post_status, 'Disabled Trash leaves the original post intact and reports the blocked removal.' );
 		check( false === islamicdilemma_trash_post( 1 ), 'Disabled Trash must not call permanent deletion.' );
 		check( 0 === $trash_calls, 'Core trash fallback must not be called.' );
 	} else {
+		check( empty( $r['errors'] ) && 1 === $trash_calls && 'trash' === $posts[ $owner ]->post_status, 'A successful retry honours the explicit cleanup choice.' );
+		reset_fixture();
 		check( true === islamicdilemma_validate_content(), 'Valid fixture.' );
 		$before = islamicdilemma_content_stamp();
 		$file = $fixture . '/content/posts/article.json'; $mtime = filemtime( $file ); $size = filesize( $file );
@@ -168,10 +207,44 @@ try {
 		check( empty( $r['errors'] ) && 1 === count( $r['trashed'] ), 'Removal retries successfully.' );
 		reset_fixture(); islamicdilemma_run_sync();
 		put_json( 'posts/article.json', array( 'slug' => 'article', 'title' => 'Revised', 'content' => 'Revised' ) ); manifest();
-		set_transient( 'islamicdilemma_sync_lock', 1, 300 ); $saved = $options[ ISLAMICDILEMMA_STATE ];
-		islamicdilemma_maybe_sync(); check( $saved === $options[ ISLAMICDILEMMA_STATE ], 'Lock contention must not swallow a pending update.' );
-		delete_transient( 'islamicdilemma_sync_lock' ); islamicdilemma_maybe_sync();
+		$saved = $options[ ISLAMICDILEMMA_STATE ];
+		islamicdilemma_maybe_sync();
+		check( wp_next_scheduled( 'islamicdilemma_check_content' ) && $saved === $options[ ISLAMICDILEMMA_STATE ], 'A visitor queues a changed package without importing it.' );
+		$events = array();
+		$locks['other'] = true;
+		islamicdilemma_check_content();
+		check( $saved === $options[ ISLAMICDILEMMA_STATE ] && isset( $locks['other'] ) && wp_next_scheduled( 'islamicdilemma_check_content' ) > time() + 60, 'Lock contention leaves the import pending and schedules a delayed retry.' );
+		$locks = $events = array();
+		islamicdilemma_check_content();
 		check( in_array( 'Revised', $options[ ISLAMICDILEMMA_STATE ]['report']['updated'], true ), 'Pending update must run after lock release.' );
+
+		$writes = 0;
+		islamicdilemma_maybe_sync();
+		check( ! $events, 'A recently verified package schedules no work.' );
+		$options[ ISLAMICDILEMMA_STATE ]['verified_at'] = 1;
+		$saved = $options[ ISLAMICDILEMMA_STATE ];
+		$file = $fixture . '/content/posts/article.json';
+		$bytes = file_get_contents( $file );
+		file_put_contents( $file, str_replace( 'Revised', 'Damaged', $bytes ) );
+		islamicdilemma_maybe_sync();
+		check( wp_next_scheduled( 'islamicdilemma_check_content' ), 'A daily check covers an unchanged manifest.' );
+		$events = array();
+		islamicdilemma_check_content();
+		check( ! $writes && wp_next_scheduled( 'islamicdilemma_check_content' ) && $saved['fingerprint'] === $options[ ISLAMICDILEMMA_STATE ]['fingerprint'], 'A partial upload is retried without writes.' );
+		file_put_contents( $file, $bytes );
+		islamicdilemma_check_content();
+		check( ! $writes && $options[ ISLAMICDILEMMA_STATE ]['verified_at'] > 1, 'A restored package verifies without importing again.' );
+
+		// Legacy checksums adopt the existing author without rewriting the post.
+		reset_fixture(); islamicdilemma_run_sync();
+		$id = $options[ ISLAMICDILEMMA_REGISTRY ]['post:article'];
+		$meta[ $id ][ ISLAMICDILEMMA_SUM_META ] = islamicdilemma_post_checksum( $posts[ $id ], 2 );
+		$posts[ $id ]->post_author = 7;
+		$writes = 0; islamicdilemma_run_sync();
+		check( ! $writes && 7 === $posts[ $id ]->post_author && 0 === strpos( $meta[ $id ][ ISLAMICDILEMMA_SUM_META ], 'v3:' ), 'Legacy author adopted in place.' );
+		put_json( 'posts/article.json', array( 'slug' => 'article', 'title' => 'Article', 'content' => 'Updated' ) ); manifest();
+		islamicdilemma_run_sync();
+		check( 'Updated' === $posts[ $id ]->post_content && 7 === $posts[ $id ]->post_author, 'A real text update preserves the existing author.' );
 
 		// The "Updated" date: only a change to the text a reader sees moves it.
 		reset_fixture(); islamicdilemma_run_sync();
@@ -183,7 +256,8 @@ try {
 		check( 0 === $writes && in_array( 'Article', $r['unchanged'], true ), 'A package change that leaves the post as it is writes nothing.' );
 		$posts[ $id ]->post_author = 7; put_json( 'posts/article.json', array( 'slug' => 'article', 'title' => 'Article', 'content' => 'Original' ) ); manifest();
 		islamicdilemma_run_sync();
-		check( 1 === $writes && 1 === $posts[ $id ]->post_author && '2026-10-30 08:00:00' === $posts[ $id ]->post_modified, 'A different author is written, as before, and the date stays.' );
+		check( 0 === $writes && 7 === $posts[ $id ]->post_author && islamicdilemma_is_edited( $posts[ $id ] ), 'Author-only edits survive a changed package.' );
+		$posts[ $id ]->post_author = 1;
 		$writes = 0;
 		check( '2026-10-30 08:00:00' === $posts[ $id ]->post_modified, 'An item the sync did not write keeps its modified date.' );
 		put_json( 'pages/home.json', array( 'slug' => 'home', 'title' => 'home', 'content' => 'Original', 'menu_order' => 4 ) ); manifest();
@@ -209,9 +283,9 @@ try {
 		$fail_db = $reg['post:article']; $posts[ $reg['page:enrichment'] ]->post_modified_gmt = '2026-11-04 08:59:30'; islamicdilemma_repair_modified_dates();
 		check( ! isset( $options[ ISLAMICDILEMMA_DATES_OPTION ] ) && array( 'enrichment' ) === $options[ ISLAMICDILEMMA_STATE ]['dates_repaired'], 'A failed date write leaves the repair to run again and keeps what it repaired.' );
 		$fail_db = false; $posts[ $reg['page:enrichment'] ]->post_modified = $posts[ $reg['page:enrichment'] ]->post_modified_gmt = '2026-11-01 10:00:00';
-		set_transient( 'islamicdilemma_sync_lock', 1, 300 ); islamicdilemma_repair_modified_dates();
+		$locks['other'] = true; islamicdilemma_repair_modified_dates();
 		check( ! isset( $options[ ISLAMICDILEMMA_DATES_OPTION ] ), 'The repair waits while a sync runs.' );
-		delete_transient( 'islamicdilemma_sync_lock' ); islamicdilemma_repair_modified_dates();
+		unset( $locks['other'] ); islamicdilemma_repair_modified_dates();
 		check( '2026-10-30 08:00:00' === $posts[ $reg['post:article'] ]->post_modified && '2026-10-30 08:00:00' === $posts[ $reg['post:article'] ]->post_modified_gmt, 'The repair puts a synced item back to its published date.' );
 		check( '2026-11-01 10:00:00' === $posts[ $reg['page:enrichment'] ]->post_modified, 'The repair leaves a date from before the last sync.' );
 		check( '2026-11-04 08:59:30' === $posts[ $reg['page:home'] ]->post_modified, 'The repair leaves an edited item.' );
@@ -233,9 +307,9 @@ try {
 		foreach ( $reg as $post_id ) { $posts[ $post_id ]->post_modified = $posts[ $post_id ]->post_modified_gmt = '2026-11-03 10:00:00'; }
 		$posts[ $reg['page:home'] ]->post_content = 'Owner edit';
 		$posts[ $reg['page:enrichment'] ]->post_modified = $posts[ $reg['page:enrichment'] ]->post_modified_gmt = '2026-11-05 10:00:00';
-		set_transient( 'islamicdilemma_sync_lock', 1, 300 );
+		$locks['other'] = true;
 		check( null === islamicdilemma_reset_image_batch_dates() && '2026-11-03 10:00:00' === $posts[ $reg['post:article'] ]->post_modified, 'The reset waits while a sync runs.' );
-		delete_transient( 'islamicdilemma_sync_lock' );
+		unset( $locks['other'] );
 		$fail_db = $reg['post:article']; $r = islamicdilemma_reset_image_batch_dates();
 		check( array( 'Article' ) === $r['errors'] && array() === $r['reset'], 'A failed date write is reported and nothing else changes for that item.' );
 		$fail_db = false; $r = islamicdilemma_reset_image_batch_dates();
@@ -257,7 +331,6 @@ try {
 		check( 0 === $wpdb->update( 'wp_posts', array( 'post_modified' => 'x' ), array( 'ID' => $id, 'post_modified_gmt' => '2026-11-04 08:00:00' ) ), 'The date write matches the date it read.' );
 		$p = (object) array( 'post_title' => 'T', 'post_excerpt' => '', 'post_content' => 'Hello {{home_url}}' );
 		check( ! islamicdilemma_post_has_item_text( $p, array( 'title' => 'T', 'content' => 'Hello {{home_url}}' ) ) && islamicdilemma_post_has_item_text( (object) array( 'post_title' => 'T', 'post_excerpt' => '', 'post_content' => 'Hello https://example.test' ), array( 'title' => 'T', 'content' => 'Hello {{home_url}}' ) ), 'Text is compared with its placeholders filled.' );
-	}
 
 		// Superseded items, renames, guards and the log.
 		$two = function () {
@@ -330,6 +403,7 @@ try {
 		// The kill switch.
 		define( 'ISLAMICDILEMMA_DISABLE_SUPERSEDE', true );
 		check( islamicdilemma_supersede_disabled() && array() === islamicdilemma_superseded_pairs( true ) && ! islamicdilemma_supersede_hides(), 'The kill switch ends the redirect and the hiding.' );
+	}
 	echo $checks . " importer regression checks passed.\n";
 } finally {
 	$fixture = $fixture_dir;

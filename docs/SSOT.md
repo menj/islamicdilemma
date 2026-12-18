@@ -1,6 +1,6 @@
 # Islamic Dilemma: single source of truth
 
-Version 1.6.1. This file holds the fixed facts of the theme and the rules every change follows. On a matter of fact it wins over every other file in the repository. `.claude/FARUQI.md` holds the principle these facts serve; if the two ever pull apart, stop and ask the owner.
+Version 1.6.2. This file holds the fixed facts of the theme and the rules every change follows. On a matter of fact it wins over every other file in the repository. `.claude/FARUQI.md` holds the principle these facts serve; if the two ever pull apart, stop and ask the owner.
 
 ## Identity
 
@@ -130,7 +130,7 @@ Every font is a WOFF2 file in `assets/fonts/`, served from the theme. Qur'an quo
 | `content/settings.json` | Front page, posts page, permalinks, site title and tagline |
 | `content/reading-list.json` | The reading list |
 | `author.json` | The author box, byline and `Person` schema. Nothing author-related shows until `name` is set |
-| `book.json` | The companion book. The Book page returns 404 until `title` is set |
+| `book.json` | The companion book. The Book page returns 404 and stays out of public search and sitemaps until `title` is set |
 | `assets/img/credits.json` | The credit and licence of every image |
 | `tools/build/content/*.txt` | The article sources the build turns into `content/` |
 | `inc/data/seo-titles.json` | Short first parts of title tags, 27 characters at most, for the items whose full title would take the tag to 60 characters or more |
@@ -139,6 +139,12 @@ Every font is a WOFF2 file in `assets/fonts/`, served from the theme. Qur'an quo
 | `inc/data/contextual-links.json` | The contextual links: each entry is a path on this site and the phrases that link to it. The first entry to name a phrase wins |
 
 `content/**` is stored with exact bytes (`-text` in `.gitattributes`), since the checksums are byte-exact.
+
+## Import rules
+
+- Both cleanup settings start off. A saved choice survives an upgrade. The dry run lists other items selected for cleanup.
+- New items receive a WordPress author. Updates preserve the assigned author, and the v3 checksum detects a change of author.
+- Ordinary visits compare the manifest digest. WP-Cron checks the full package on change and once a day. A database lock serialises imports and date repairs.
 
 ## Superseded content
 
