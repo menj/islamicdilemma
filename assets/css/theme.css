@@ -315,6 +315,8 @@ html.search-open { overflow: hidden; scrollbar-gutter: stable; }
 
 /* ---------- Homepage sections ---------- */
 .section { padding-block: 72px !important; }
+/* The preceding homepage section already supplies the space between them. */
+.site-main > .section + .section,
 .section.recent { padding-top: 0 !important; }
 .cards3 { gap: 22px !important; }
 .is-style-card, .post-card, .item {
