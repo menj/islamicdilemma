@@ -67,6 +67,7 @@ jobs:
           ids = [v['id'] for v in p['audit_checklist'].values()]
           base = os.environ.get('BASE_SHA')
           assert base and re.fullmatch(r'[0-9a-fA-F]{40}', base), 'Full approved baseline SHA required'
+          base = base.lower()
           subprocess.run(['git','merge-base','--is-ancestor',base,'HEAD'],check=True)
           assert base != subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(), 'Baseline must precede candidate'
           changed = subprocess.check_output(['git','diff','--name-only',base,'HEAD'],text=True).splitlines()

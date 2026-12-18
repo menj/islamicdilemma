@@ -25,11 +25,12 @@ $lock = 'islamicdilemma:' . md5( DB_NAME . '/' . $wpdb->posts );
 $taken = $peer->get_var( $peer->prepare( 'SELECT GET_LOCK(%s, 0)', $lock ) );
 try {
 	id_check( '1' === (string) $taken && null === islamicdilemma_run_sync(), 'A second connection cannot run a concurrent import' );
+	id_check( '0' === (string) $wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $lock ) ), 'A session that does not hold the lock cannot release it' );
 } finally {
 	$released = $peer->get_var( $peer->prepare( 'SELECT RELEASE_LOCK(%s)', $lock ) );
 	$peer->close();
 }
-id_check( '1' === (string) $released, 'Only the original session released the lock' );
+id_check( '1' === (string) $released, 'The session that holds the lock released it' );
 $r = islamicdilemma_run_sync();
 id_check( empty( $r['created'] ) && empty( $r['updated'] ) && empty( $r['errors'] ), 'Second sync is idempotent' );
 // The "Updated" date means a change to the text. Imports, image batches and syncs that change nothing keep it.

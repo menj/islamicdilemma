@@ -277,7 +277,8 @@ function islamicdilemma_focus() {
 	foreach ( $topics as $label => $slug ) {
 		$post = islamicdilemma_editorial_post( $slug );
 		if ( $post ) {
-			$links .= '<a href="' . esc_url( get_permalink( $post ) ) . '">' . esc_html( $label ) . '</a>';
+			$current = is_singular() && get_queried_object_id() === (int) $post->ID ? ' aria-current="page"' : '';
+			$links  .= '<a href="' . esc_url( get_permalink( $post ) ) . '"' . $current . '>' . esc_html( $label ) . '</a>';
 		}
 	}
 	return $links ? '<nav class="id-focus" aria-label="Research topics"><div class="id-focus-inner"><span class="id-editorial-label">In focus</span>' . $links . '</div></nav>' : '';
@@ -301,7 +302,7 @@ function islamicdilemma_editorial_card( $post, $image = false, $excerpt = false 
 	if ( $excerpt ) {
 		$html .= '<p>' . esc_html( wp_strip_all_tags( get_the_excerpt( $post ) ) ) . '</p>';
 	}
-	$html .= '<span class="id-editorial-date">' . esc_html( get_the_date( '', $post ) ) . '</span></div></article>';
+	$html .= '<time class="id-editorial-date" datetime="' . esc_attr( get_the_date( 'c', $post ) ) . '">' . esc_html( get_the_date( '', $post ) ) . '</time></div></article>';
 	return $html;
 }
 

@@ -13,6 +13,7 @@ Every release of the Islamic Dilemma theme, newest first. The version at the top
 - Changed: the theme needs PHP 8.4 or later, up from 7.4. CI no longer runs PHP 7.4.
 - The Enrichment first page and the homepage gain featured research, latest replies, category picks, research collections and a header focus row. Four external readings link to the original publications, each with its author named.
 - Adjacent homepage sections share one vertical gap. The doubled padding before the three reading steps is gone.
+- The focus row and the editorial links have 44px tap areas on phones and touch screens. The focus row marks the current article with `aria-current`, and article cards give their date in a `time` element.
 - Two article texts are corrected: the conclusion of the test of method and a Qur'an quotation boundary in the list of what is with you.
 - `.claude/CONTENT-QUALITY.yaml` sets the content quality policy. The content quality workflow checks the policy, the checklist and the file checksums, and a manual run requires a human approval record for changed editorial files.
 

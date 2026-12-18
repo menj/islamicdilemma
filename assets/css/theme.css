@@ -901,8 +901,8 @@ hr.wp-block-separator:not(.is-style-dots):not(.is-style-wide):not(.alignwide):no
 .id-external p, .id-external .id-editorial-date { color: var(--id-on-navy-muted); }
 .id-external .id-editorial-label, .id-external .id-editorial-link, .id-external-related a { color: var(--id-on-navy-gold); }
 .id-external-grid, .id-collections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
-.id-external-grid article { border: 1px solid rgba(255,255,255,.24); border-radius: var(--id-r-sm); padding: 20px; min-width: 0; }
-.id-external-related { border-top: 1px solid rgba(255,255,255,.24); padding-top: 12px; }
+.id-external-grid article { border: 1px solid color-mix(in srgb, var(--id-on-navy) 24%, transparent); border-radius: var(--id-r-sm); padding: 20px; min-width: 0; }
+.id-external-related { border-top: 1px solid color-mix(in srgb, var(--id-on-navy) 24%, transparent); padding-top: 12px; }
 .id-collections article { background: var(--id-surface-2); border-inline-start: 3px solid var(--id-gold); padding: 18px; min-width: 0; }
 @media (max-width: 781px) {
 	.id-lead-grid { grid-template-columns: minmax(0, 1fr); }

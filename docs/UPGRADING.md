@@ -18,7 +18,7 @@ Never upload WordPress core to a live folder without `wp-config.php` in place. T
 
 ## Before the first activation
 
-Version 1.5.1 keeps your posts, pages and tags by default. If your site already has saved cleanup settings, check them before activating. Set both options to zero to keep your content.
+Version 1.6.2 keeps your posts, pages and tags by default. If your site already has saved cleanup settings, check them before activating. Set both options to zero to keep your content.
 
 ```bash
 wp option update islamicdilemma_remove_other_content 0
