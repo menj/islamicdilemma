@@ -3,8 +3,8 @@ Contributors: islamicdilemma
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.7.0
-Version: 1.7.0
+Stable tag: 1.7.1
+Version: 1.7.1
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Template: twentytwentyfive
@@ -148,6 +148,9 @@ Browsers ask for /favicon.ico at the top of the domain, such as example.com/favi
 
 == Upgrade Notice ==
 
+= 1.7.1 =
+The Read Full Article button now uses the theme's colours and shape unless you chose another scheme.
+
 = 1.7.0 =
 Long posts now fold behind a Read Full Article button by default. Switch it off under Appearance, Theme content, Reading. Upload the whole folder.
 
@@ -212,6 +215,9 @@ Nothing to do. Articles and pages gain a key points box, a reading progress bar,
 Documentation only: no new feature or content. As after any update, the error pages are rewritten once.
 
 == Changelog ==
+
+= 1.7.1 =
+* The read more gate has a Theme colour scheme, now the default: the theme's gold pill button on a paper fade.
 
 = 1.7.0 =
 * A read more gate: a long post shows its opening, fades the rest and offers a Read Full Article button. The whole text stays in the HTML for search engines, and the full article shows without JavaScript and when printing. Set it on the new Reading tab. On by default for posts of 350 words or more.

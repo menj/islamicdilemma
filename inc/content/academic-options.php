@@ -68,7 +68,7 @@ function islamicdilemma_option_defaults() {
 		'gate_height'           => 600,
 		'gate_min_words'        => 350,
 		'gate_label'            => 'Read Full Article',
-		'gate_scheme'           => 'auto',
+		'gate_scheme'           => 'theme',
 		'gate_fade_height'      => 160,
 		'gate_radius'           => 4,
 		'gate_fade'             => '#ffffff',
@@ -175,7 +175,7 @@ function islamicdilemma_sanitize_options( $in ) {
 	$out['gate_min_words']     = max( 0, min( 20000, (int) ( isset( $in['gate_min_words'] ) ? $in['gate_min_words'] : 350 ) ) );
 	$gate_label                = mb_substr( sanitize_text_field( isset( $in['gate_label'] ) ? $in['gate_label'] : '' ), 0, 60 );
 	$out['gate_label']         = '' !== $gate_label ? $gate_label : $gate_def['gate_label'];
-	$out['gate_scheme']        = islamicdilemma_pick( $in, 'gate_scheme', array( 'auto', 'light', 'dark', 'custom' ), 'auto' );
+	$out['gate_scheme']        = islamicdilemma_pick( $in, 'gate_scheme', array( 'theme', 'auto', 'light', 'dark', 'custom' ), 'theme' );
 	$out['gate_fade_height']   = max( 40, min( 400, (int) ( isset( $in['gate_fade_height'] ) ? $in['gate_fade_height'] : 160 ) ) );
 	$out['gate_radius']        = max( 0, min( 40, (int) ( isset( $in['gate_radius'] ) ? $in['gate_radius'] : 4 ) ) );
 	foreach ( array( 'gate_fade', 'gate_button_bg', 'gate_button_text', 'gate_button_border', 'gate_hover_bg', 'gate_hover_text' ) as $gate_key ) {
@@ -382,7 +382,7 @@ function islamicdilemma_render_reading_tab() {
 			islamicdilemma_academic_field( $o, 'gate_label', __( 'Button text', 'islamicdilemma' ), '', array(), 'maxlength="60" size="30"' );
 			islamicdilemma_academic_field( $o, 'gate_fade_height', __( 'Fade height in pixels', 'islamicdilemma' ), __( 'From 40 to 400.', 'islamicdilemma' ), array(), 'inputmode="numeric" maxlength="3" size="6"' );
 			islamicdilemma_academic_field( $o, 'gate_radius', __( 'Button corner radius in pixels', 'islamicdilemma' ), __( 'From 0 to 40.', 'islamicdilemma' ), array(), 'inputmode="numeric" maxlength="2" size="4"' );
-			islamicdilemma_academic_field( $o, 'gate_scheme', __( 'Colours', 'islamicdilemma' ), __( 'Automatic matches the page behind the article. Custom uses the six colours below.', 'islamicdilemma' ), array( 'auto' => __( 'Automatic', 'islamicdilemma' ), 'light' => __( 'Light', 'islamicdilemma' ), 'dark' => __( 'Dark', 'islamicdilemma' ), 'custom' => __( 'Custom', 'islamicdilemma' ) ) );
+			islamicdilemma_academic_field( $o, 'gate_scheme', __( 'Colours', 'islamicdilemma' ), __( 'Theme is the theme button: gold with navy text. Automatic matches the page behind the article. Custom uses the six colours below.', 'islamicdilemma' ), array( 'theme' => __( 'Theme', 'islamicdilemma' ), 'auto' => __( 'Automatic', 'islamicdilemma' ), 'light' => __( 'Light', 'islamicdilemma' ), 'dark' => __( 'Dark', 'islamicdilemma' ), 'custom' => __( 'Custom', 'islamicdilemma' ) ) );
 			foreach ( array( 'gate_fade' => __( 'Fade', 'islamicdilemma' ), 'gate_button_bg' => __( 'Button', 'islamicdilemma' ), 'gate_button_text' => __( 'Button text', 'islamicdilemma' ), 'gate_button_border' => __( 'Button border', 'islamicdilemma' ), 'gate_hover_bg' => __( 'Button on hover', 'islamicdilemma' ), 'gate_hover_text' => __( 'Text on hover', 'islamicdilemma' ) ) as $key => $label ) {
 				islamicdilemma_academic_field( $o, $key, $label, '', array(), 'maxlength="7" size="9" placeholder="#ffffff"' );
 			}

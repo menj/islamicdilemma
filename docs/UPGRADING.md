@@ -27,6 +27,10 @@ wp option update islamicdilemma_remove_other_tags 0
 
 ## Notes by version
 
+### To 1.7.1
+
+Upload the whole theme. The read more gate's default scheme is now Theme (the gold button). If you saved the Reading settings before, your chosen scheme is kept; pick Theme under Appearance, Theme content, Reading, Colours to change.
+
 ### To 1.7.0
 
 Upload the whole theme, including `inc/content/read-more.php`, `assets/css/read-more.css` and `assets/js/read-more.js`. Posts of 350 words or more now fold behind a Read Full Article button. To keep them in full, switch it off under Appearance, Theme content, Reading.

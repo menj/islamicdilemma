@@ -38,6 +38,18 @@ function islamicdilemma_gate_scheme( string $scheme, array $o ): array {
 			'button-hover-text' => $bg,
 		);
 	};
+	if ( 'theme' === $scheme ) {
+		// The theme's own button: antique gold with midnight navy text, a lighter gold on hover, a pill.
+		return array(
+			'fade'              => 'var(--wp--preset--color--paper, #ffffff)',
+			'button-bg'         => 'var(--wp--preset--color--gold, #b18b54)',
+			'button-text'       => 'var(--wp--preset--color--navy, #18283c)',
+			'button-border'     => 'var(--wp--preset--color--gold, #b18b54)',
+			'button-hover-bg'   => '#d3ad72',
+			'button-hover-text' => 'var(--wp--preset--color--navy, #18283c)',
+			'radius'            => '999px',
+		);
+	}
 	if ( 'light' === $scheme ) {
 		return $set( '#ffffff', '#111111' );
 	}
@@ -158,7 +170,8 @@ add_action(
 			'height'      => (int) $o['gate_height'] . 'px',
 			'fade-height' => (int) $o['gate_fade_height'] . 'px',
 			'radius'      => (int) $o['gate_radius'] . 'px',
-		) + islamicdilemma_gate_scheme( (string) $o['gate_scheme'], $o );
+		);
+		$vars = islamicdilemma_gate_scheme( (string) $o['gate_scheme'], $o ) + $vars; // A scheme may set its own radius.
 		$css  = '';
 		foreach ( $vars as $name => $value ) {
 			$css .= '--isd-' . $name . ':' . $value . ';';
