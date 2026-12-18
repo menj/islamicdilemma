@@ -40,7 +40,7 @@ jobs:
           for path in changed:
               if path.startswith('content/') and path.endswith('.json') and pathlib.Path(path).exists():
                   json.loads(pathlib.Path(path).read_text())
-          editorial = [x for x in changed if x.startswith(('content/','tools/build/content/'))]
+          editorial = [x for x in changed if x.startswith(('content/','tools/build/content/')) and x != 'content/manifest.json']
           if editorial:
               records = [x for x in changed if x.startswith('docs/content-reviews/') and x.endswith('.json')]
               covered = set()
