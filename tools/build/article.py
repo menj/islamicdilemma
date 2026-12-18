@@ -175,11 +175,32 @@ def sidebar_blocks(side):
 
 
 def footnote_refs(blocks):
-    """Turn [1] markers into linked superscripts, in order of appearance."""
-    import json
-    text = json.dumps(blocks, ensure_ascii=False)
-    text = re.sub(r"\[(\d+)\]", lambda m: f'<sup class=\\"n\\"><a href=\\"#n{m.group(1)}\\" id=\\"r{m.group(1)}\\">{m.group(1)}</a></sup>', text)
-    return json.loads(text)
+    """Keep one target per note and give every reference its own return link."""
+    counts = {}
+
+    def marker(match):
+        num = match[1]
+        counts[num] = counts.get(num, 0) + 1
+        suffix = "" if counts[num] == 1 else f"-{counts[num]}"
+        return f'<sup class="n"><a href="#n{num}" id="r{num}{suffix}">{num}</a></sup>'
+
+    def visit(nodes):
+        for node in nodes:
+            attrs = node["attributes"]
+            if "content" in attrs:
+                attrs["content"] = re.sub(r"\[(\d+)\]", marker, attrs["content"])
+            yield node
+            yield from visit(node.get("innerBlocks", []))
+
+    for node in visit(blocks):
+        if node["attributes"].get("className") != "is-style-notes":
+            continue
+        for num, item in enumerate(node["innerBlocks"], 1):
+            for index in range(2, counts.get(str(num), 0) + 1):
+                item["attributes"]["content"] += (
+                    f' <a aria-label="Back to reference {num}, occurrence {index}" href="#r{num}-{index}">↩</a>'
+                )
+    return blocks
 
 
 def build(path):

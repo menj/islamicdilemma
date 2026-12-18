@@ -89,7 +89,7 @@ function is_search() {
 	return false;
 }
 function is_home() {
-	return false;
+	return 'posts' === $GLOBALS['rmt_view'];
 }
 function is_category() {
 	return false;
@@ -114,7 +114,7 @@ function get_post( $id ) {
 	return $posts[ $id ] ?? null;
 }
 function get_option( $name ) {
-	return 'page_on_front' === $name ? 1 : '';
+	return 'page_on_front' === $name ? 1 : ( 'page_for_posts' === $name ? 3 : '' );
 }
 function get_post_meta( $id, $key ) {
 	return $GLOBALS['rmt_meta'][ $id ][ $key ] ?? '';
@@ -232,6 +232,14 @@ $GLOBALS['rmt_meta'][2]['rank_math_title'] = 'Typed in Rank Math';
 RMT_Paper::$title = null;
 $title = html_entity_decode( wp_get_document_title(), ENT_QUOTES, 'UTF-8' );
 rmt_check( 'Typed in Rank Math | Islamic Dilemma.info' !== $title && false === strpos( $title, 'Islamic Dilemma Is No Dilemma' ), "a title typed into Rank Math wins (\"$title\")" );
+
+$GLOBALS['rmt_view'] = 'posts';
+$GLOBALS['rmt_meta'][3]['rank_math_title'] = 'Enrichment title';
+$GLOBALS['rmt_meta'][3]['rank_math_description'] = ' ';
+rmt_check( islamicdilemma_rank_math_own( 'title' ) && ! islamicdilemma_rank_math_own( 'description' ), 'Posts page overrides are independent per field' );
+$GLOBALS['rmt_meta'][3]['rank_math_description'] = 'Custom summary';
+rmt_check( 'Custom summary' === apply_filters( 'rank_math/frontend/description', 'Custom summary' ), 'Posts page keeps its Rank Math description' );
+rmt_check( 'Enrichment title' === apply_filters( 'rank_math/frontend/title', 'Enrichment title' ), 'Posts page keeps its Rank Math title' );
 
 echo $rmt_fail ? "\n$rmt_fail failed\n" : "\nAll passed\n";
 exit( $rmt_fail ? 1 : 0 );

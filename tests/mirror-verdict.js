@@ -5,7 +5,9 @@ const path = require('node:path');
 const { chromium } = require('playwright');
 
 const root = path.join(__dirname, '..');
-const markup = fs.readFileSync(path.join(root, 'patterns/bible-mirror.php'), 'utf8')
+const markup = ['bible-mirror', 'begin-here']
+  .map(name => fs.readFileSync(path.join(root, 'patterns', name + '.php'), 'utf8'))
+  .join('\n')
   .replace(/<\?php[\s\S]*?\?>/g, '')
   .replace(/src="[^"]*"/g, 'src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"');
 const theme = JSON.parse(fs.readFileSync(path.join(root, 'theme.json'), 'utf8'));
@@ -39,12 +41,12 @@ const near = (a, b, description) => assert.ok(Math.abs(a - b) < 1, description +
 (async () => {
   const browser = await chromium.launch();
   try {
-    for (const width of [320, 390, 720, 721, 768, 1024, 1440, 1920]) {
+    for (const width of [320, 390, 720, 721, 768, 781, 782, 1024, 1440, 1920]) {
       const page = await browser.newPage({ viewport: { width, height: 900 } });
       try {
-        await page.setContent('<!doctype html><html><head><style>' + coreLayout + '</style></head><body>' + markup + '</body></html>');
+        await page.setContent('<!doctype html><html><head><style>' + coreLayout + '</style></head><body><main class="site-main is-layout-flow">' + markup + '</main></body></html>');
         await page.evaluate(() => {
-          document.querySelector('.section').classList.add('is-layout-constrained');
+          document.querySelectorAll('.section').forEach(section => section.classList.add('is-layout-constrained'));
           document.querySelector('.verdict-answers').classList.add('is-layout-flow');
           document.querySelectorAll('.verdict-row').forEach(row => row.classList.add('is-layout-flow'));
         });
@@ -60,6 +62,7 @@ const near = (a, b, description) => assert.ok(Math.abs(a - b) < 1, description +
           return {
             mirror: rect('.mirror'),
             panel: rect('.mirror-verdict'),
+            steps: rect('.section + .section .section-head'),
             first: rect('.verdict-row:first-child'),
             second: rect('.verdict-row:last-child'),
             firstLabel: rect('.verdict-row:first-child .verdict-case'),
@@ -72,6 +75,7 @@ const near = (a, b, description) => assert.ok(Math.abs(a - b) < 1, description +
         near(r.panel.left, r.mirror.left, width + 'px left edge');
         near(r.panel.right, r.mirror.right, width + 'px right edge');
         near(r.panel.left, width - r.panel.right, width + 'px horizontal centring');
+        near(r.steps.top - r.panel.bottom, width <= 781 ? 52 : 72, width + 'px gap before the three steps');
         assert.ok(r.overflow <= 0, width + 'px horizontal overflow: ' + r.overflow);
         if (width > 720) {
           near(r.firstLabel.top, r.secondLabel.top, width + 'px answer alignment');

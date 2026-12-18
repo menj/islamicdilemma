@@ -10,7 +10,7 @@ How to bring a live site up to a new version, what each version asks of you, and
 4. Open any admin page as an administrator. That writes the error pages and the `.htaccess` sections the new version wants.
 5. Read the note below for every version you are passing.
 
-You can skip versions. When the shipped content has changed, it syncs on the next page load after the upload, whatever version you came from, and it never overwrites an item edited by hand. A release whose content did not change, such as 1.4.6, 1.4.7, 1.4.8 or 1.4.9, syncs nothing.
+You can skip versions. When the shipped content has changed, WordPress schedules a background check on the next visit. The sync keeps items edited by hand. A release whose content did not change, such as 1.4.6, 1.4.7, 1.4.8 or 1.4.9, syncs nothing.
 
 An upload straight into the live folder is riskier. While one of the PHP files `functions.php` loads is missing, visitors see a 503 "Back shortly" page, and the login screen keeps working. Nothing checks `functions.php` itself, the templates, the styles, the images or `content/`, so the temporary folder and the rename stay the safe way.
 
@@ -18,7 +18,7 @@ Never upload WordPress core to a live folder without `wp-config.php` in place. T
 
 ## Before the first activation
 
-The first activation moves every other post and page to the Trash and deletes the tags the theme does not carry. It runs before Appearance, Theme content can be opened, so to keep them, switch both settings off first, with WP-CLI:
+Version 1.6.2 keeps your posts, pages and tags by default. If your site already has saved cleanup settings, check them before activating. Set both options to zero to keep your content.
 
 ```bash
 wp option update islamicdilemma_remove_other_content 0
@@ -26,6 +26,16 @@ wp option update islamicdilemma_remove_other_tags 0
 ```
 
 ## Notes by version
+
+### To 1.6.2
+
+Check that the host runs PHP 8.4 or later before updating. The theme no longer supports PHP 7.4 to 8.3.
+
+Check Appearance, Theme content, Settings before updating. An existing choice to delete other tags still applies. Leave both settings off to keep your own material.
+
+Upload the whole folder. Let WP-Cron run or use Sync now. If the sync reports a lock problem, retry after any running import finishes. If it persists, ask the host whether the database supports MySQL or MariaDB named locks.
+
+Check an Arabic term in the glossary and the second page of Enrichment. The site keeps its permalink structure. A manual Rank Math title or description on Enrichment takes precedence.
 
 ### To 1.6.1
 

@@ -250,3 +250,33 @@ function islamicdilemma_sitemap_skip_book( $args, $post_type ) {
 	return $args;
 }
 add_filter( 'wp_sitemaps_posts_query_args', 'islamicdilemma_sitemap_skip_book', 10, 2 );
+
+/** Keep the placeholder out of public search while it answers 404. */
+function islamicdilemma_search_skip_book( $query ) {
+	if ( is_admin() || ! $query->is_search() || ( defined( 'REST_REQUEST' ) && REST_REQUEST && current_user_can( 'edit_pages' ) ) ) {
+		return;
+	}
+	$id = islamicdilemma_hidden_book_id();
+	if ( ! $id ) {
+		return;
+	}
+	$in = islamicdilemma_supersede_cut_includes( $query->get( 'post__in' ), array( $id ) );
+	if ( null !== $in ) {
+		$query->set( 'post__in', $in );
+		return;
+	}
+	$excluded = (array) $query->get( 'post__not_in' );
+	$excluded[] = $id;
+	$query->set( 'post__not_in', array_values( array_unique( $excluded ) ) );
+}
+add_action( 'pre_get_posts', 'islamicdilemma_search_skip_book', 15 );
+
+/** Rank Math receives the other sitemap exclusions at priority 10. */
+add_filter( 'rank_math/sitemap/posts_to_exclude', static function ( $ids ) {
+	$id = islamicdilemma_hidden_book_id();
+	if ( $id ) {
+		$ids[] = $id;
+		$ids   = array_values( array_unique( $ids ) );
+	}
+	return $ids;
+}, 20 );

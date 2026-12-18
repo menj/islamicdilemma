@@ -23,13 +23,15 @@
 @media (max-width: 599px), (pointer: coarse) {
 	.pagehero .crumbs a,
 	.textlink,
-	.wp-block-post-excerpt__more-link {
+	.wp-block-post-excerpt__more-link,
+	.id-editorial-link {
 		position: relative;
 	}
 
 	.pagehero .crumbs a::after,
 	.textlink::after,
-	.wp-block-post-excerpt__more-link::after {
+	.wp-block-post-excerpt__more-link::after,
+	.id-editorial-link::after {
 		content: "";
 		position: absolute;
 		top: 50%;
@@ -42,6 +44,13 @@
 	.tags a,
 	.wp-block-tag-cloud.tags a,
 	.chip {
+		min-height: 44px;
+	}
+
+	/* The focus row wraps on phones, so its links take the full height rather than an overlay. */
+	.id-focus a {
+		display: inline-flex;
+		align-items: center;
 		min-height: 44px;
 	}
 }
