@@ -39,6 +39,8 @@ jobs:
         run: php tests/academic-test.php
       - name: End mark and Academic settings
         run: php tests/endmark-test.php
+      - name: Read more gate
+        run: php tests/read-more-test.php
   javascript:
     runs-on: ubuntu-latest
     steps:

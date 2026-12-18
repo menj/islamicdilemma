@@ -61,6 +61,25 @@ function islamicdilemma_option_defaults() {
 		'cite_exclude'          => '',
 		'cite_scholar'          => 1,
 		'cite_orcid'            => '',
+		'gate'                  => 1,
+		'gate_types'            => array( 'post' ),
+		'gate_devices'          => 'all',
+		'gate_breakpoint'       => 782,
+		'gate_height'           => 600,
+		'gate_min_words'        => 350,
+		'gate_label'            => 'Read Full Article',
+		'gate_scheme'           => 'auto',
+		'gate_fade_height'      => 160,
+		'gate_radius'           => 4,
+		'gate_fade'             => '#ffffff',
+		'gate_button_bg'        => '#ffffff',
+		'gate_button_text'      => '#111111',
+		'gate_button_border'    => '#111111',
+		'gate_hover_bg'         => '#111111',
+		'gate_hover_text'       => '#ffffff',
+		'gate_exclude_terms'    => '',
+		'gate_exclude_posts'    => '',
+		'gate_skip_logged_in'   => 0,
 	);
 }
 
@@ -147,6 +166,25 @@ function islamicdilemma_sanitize_options( $in ) {
 	$out['cite_exclude']  = islamicdilemma_id_list( isset( $in['cite_exclude'] ) ? $in['cite_exclude'] : '' );
 	$out['cite_scholar']  = $bool( 'cite_scholar' );
 	$out['cite_orcid']    = mb_substr( sanitize_text_field( isset( $in['cite_orcid'] ) ? $in['cite_orcid'] : '' ), 0, 40 );
+	$gate_def                  = islamicdilemma_option_defaults();
+	$out['gate']               = $bool( 'gate' );
+	$out['gate_types']         = $types( 'gate_types' );
+	$out['gate_devices']       = islamicdilemma_pick( $in, 'gate_devices', array( 'all', 'mobile' ), 'all' );
+	$out['gate_breakpoint']    = max( 320, min( 1600, (int) ( isset( $in['gate_breakpoint'] ) ? $in['gate_breakpoint'] : 782 ) ) );
+	$out['gate_height']        = max( 200, min( 4000, (int) ( isset( $in['gate_height'] ) ? $in['gate_height'] : 600 ) ) );
+	$out['gate_min_words']     = max( 0, min( 20000, (int) ( isset( $in['gate_min_words'] ) ? $in['gate_min_words'] : 350 ) ) );
+	$gate_label                = mb_substr( sanitize_text_field( isset( $in['gate_label'] ) ? $in['gate_label'] : '' ), 0, 60 );
+	$out['gate_label']         = '' !== $gate_label ? $gate_label : $gate_def['gate_label'];
+	$out['gate_scheme']        = islamicdilemma_pick( $in, 'gate_scheme', array( 'auto', 'light', 'dark', 'custom' ), 'auto' );
+	$out['gate_fade_height']   = max( 40, min( 400, (int) ( isset( $in['gate_fade_height'] ) ? $in['gate_fade_height'] : 160 ) ) );
+	$out['gate_radius']        = max( 0, min( 40, (int) ( isset( $in['gate_radius'] ) ? $in['gate_radius'] : 4 ) ) );
+	foreach ( array( 'gate_fade', 'gate_button_bg', 'gate_button_text', 'gate_button_border', 'gate_hover_bg', 'gate_hover_text' ) as $gate_key ) {
+		$gate_colour      = $hex( $gate_key );
+		$out[ $gate_key ] = '' !== $gate_colour ? $gate_colour : $gate_def[ $gate_key ];
+	}
+	$out['gate_exclude_terms'] = islamicdilemma_id_list( isset( $in['gate_exclude_terms'] ) ? $in['gate_exclude_terms'] : '' );
+	$out['gate_exclude_posts'] = islamicdilemma_id_list( isset( $in['gate_exclude_posts'] ) ? $in['gate_exclude_posts'] : '' );
+	$out['gate_skip_logged_in'] = $bool( 'gate_skip_logged_in' );
 	return $out;
 }
 
@@ -154,7 +192,16 @@ function islamicdilemma_sanitize_options( $in ) {
 function islamicdilemma_save_academic_options() {
 	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- the caller checked the nonce.
 	$raw = isset( $_POST['islamicdilemma_options'] ) ? wp_unslash( $_POST['islamicdilemma_options'] ) : array();
-	update_option( ISLAMICDILEMMA_OPTIONS, islamicdilemma_sanitize_options( $raw ), false );
+	$new = islamicdilemma_sanitize_options( $raw );
+	// Each tab owns its own keys: the Reading tab the gate_* ones, the Academic tab the rest.
+	$reading = isset( $_POST['islamicdilemma_group'] ) && 'reading' === $_POST['islamicdilemma_group']; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+	$cur     = islamicdilemma_get_option();
+	foreach ( $new as $key => $value ) {
+		if ( $reading === ( 0 === strpos( $key, 'gate' ) ) ) {
+			$cur[ $key ] = $value;
+		}
+	}
+	update_option( ISLAMICDILEMMA_OPTIONS, $cur, false );
 }
 
 /** A switch row in the screen's own markup. */
@@ -302,6 +349,49 @@ function islamicdilemma_render_academic_tab() {
 			?>
 		</section>
 		<p><button type="submit" class="button button-primary" name="islamicdilemma_action" value="academic"><?php esc_html_e( 'Save settings', 'islamicdilemma' ); ?></button></p>
+	</form>
+	<?php
+}
+
+/** The Reading tab: the read more gate. */
+function islamicdilemma_render_reading_tab() {
+	$o = islamicdilemma_get_option();
+	?>
+	<form method="post" class="idadm-form">
+		<?php wp_nonce_field( 'islamicdilemma_content' ); ?>
+		<input type="hidden" name="islamicdilemma_group" value="reading">
+		<p><?php esc_html_e( 'A long post shows its opening, fades the rest and offers a button that opens the full article. Every reader and every crawler receives the whole text in the HTML; only the screen changes. The full article shows without JavaScript and when printing.', 'islamicdilemma' ); ?></p>
+
+		<section class="idadm-card" aria-labelledby="idadm-h-gate">
+			<h2 id="idadm-h-gate"><?php esc_html_e( 'Read more gate', 'islamicdilemma' ); ?></h2>
+			<?php
+			islamicdilemma_academic_switch( $o, 'gate', __( 'Fold long posts', 'islamicdilemma' ), __( 'On by default for posts. A footnote link, an anchor link or tabbing below the fold opens the article.', 'islamicdilemma' ) );
+			foreach ( array( 'post' => __( 'Posts', 'islamicdilemma' ), 'page' => __( 'Pages', 'islamicdilemma' ) ) as $type => $label ) {
+				$id = 'idadm-gate-types-' . $type;
+				?>
+				<div class="idadm-field">
+					<label class="idadm-field__label" for="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( sprintf( /* translators: %s: Posts or Pages */ __( 'Fold: %s', 'islamicdilemma' ), $label ) ); ?></label>
+					<span class="idadm-switch"><input type="checkbox" role="switch" id="<?php echo esc_attr( $id ); ?>" name="islamicdilemma_options[gate_types][]" value="<?php echo esc_attr( $type ); ?>" <?php checked( in_array( $type, (array) $o['gate_types'], true ) ); ?>><span class="idadm-switch__track" aria-hidden="true"></span></span>
+				</div>
+				<?php
+			}
+			islamicdilemma_academic_field( $o, 'gate_devices', __( 'Where it folds', 'islamicdilemma' ), '', array( 'all' => __( 'Every screen', 'islamicdilemma' ), 'mobile' => __( 'Phones only', 'islamicdilemma' ) ) );
+			islamicdilemma_academic_field( $o, 'gate_breakpoint', __( 'Phone width in pixels', 'islamicdilemma' ), __( 'From 320 to 1600. Used by Phones only.', 'islamicdilemma' ), array(), 'inputmode="numeric" maxlength="4" size="6"' );
+			islamicdilemma_academic_field( $o, 'gate_height', __( 'Height shown before the fade, in pixels', 'islamicdilemma' ), __( 'From 200 to 4000.', 'islamicdilemma' ), array(), 'inputmode="numeric" maxlength="4" size="6"' );
+			islamicdilemma_academic_field( $o, 'gate_min_words', __( 'Fewest words', 'islamicdilemma' ), __( 'Shorter posts are never folded. 0 means every post.', 'islamicdilemma' ), array(), 'inputmode="numeric" maxlength="5" size="6"' );
+			islamicdilemma_academic_field( $o, 'gate_label', __( 'Button text', 'islamicdilemma' ), '', array(), 'maxlength="60" size="30"' );
+			islamicdilemma_academic_field( $o, 'gate_fade_height', __( 'Fade height in pixels', 'islamicdilemma' ), __( 'From 40 to 400.', 'islamicdilemma' ), array(), 'inputmode="numeric" maxlength="3" size="6"' );
+			islamicdilemma_academic_field( $o, 'gate_radius', __( 'Button corner radius in pixels', 'islamicdilemma' ), __( 'From 0 to 40.', 'islamicdilemma' ), array(), 'inputmode="numeric" maxlength="2" size="4"' );
+			islamicdilemma_academic_field( $o, 'gate_scheme', __( 'Colours', 'islamicdilemma' ), __( 'Automatic matches the page behind the article. Custom uses the six colours below.', 'islamicdilemma' ), array( 'auto' => __( 'Automatic', 'islamicdilemma' ), 'light' => __( 'Light', 'islamicdilemma' ), 'dark' => __( 'Dark', 'islamicdilemma' ), 'custom' => __( 'Custom', 'islamicdilemma' ) ) );
+			foreach ( array( 'gate_fade' => __( 'Fade', 'islamicdilemma' ), 'gate_button_bg' => __( 'Button', 'islamicdilemma' ), 'gate_button_text' => __( 'Button text', 'islamicdilemma' ), 'gate_button_border' => __( 'Button border', 'islamicdilemma' ), 'gate_hover_bg' => __( 'Button on hover', 'islamicdilemma' ), 'gate_hover_text' => __( 'Text on hover', 'islamicdilemma' ) ) as $key => $label ) {
+				islamicdilemma_academic_field( $o, $key, $label, '', array(), 'maxlength="7" size="9" placeholder="#ffffff"' );
+			}
+			islamicdilemma_academic_field( $o, 'gate_exclude_terms', __( 'Never fold these categories or tags', 'islamicdilemma' ), __( 'Category or tag ID numbers, separated by commas.', 'islamicdilemma' ), array(), 'size="30"' );
+			islamicdilemma_academic_field( $o, 'gate_exclude_posts', __( 'Never fold these posts', 'islamicdilemma' ), __( 'Post ID numbers, separated by commas.', 'islamicdilemma' ), array(), 'size="30"' );
+			islamicdilemma_academic_switch( $o, 'gate_skip_logged_in', __( 'Show the full article to signed-in users', 'islamicdilemma' ) );
+			?>
+		</section>
+		<p><button type="submit" class="button button-primary" name="islamicdilemma_action" value="reading"><?php esc_html_e( 'Save settings', 'islamicdilemma' ); ?></button></p>
 	</form>
 	<?php
 }

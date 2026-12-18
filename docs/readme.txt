@@ -3,8 +3,8 @@ Contributors: islamicdilemma
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.6.2
-Version: 1.6.2
+Stable tag: 1.7.0
+Version: 1.7.0
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Template: twentytwentyfive
@@ -68,7 +68,7 @@ UPGRADING.md in the theme's docs folder has a note for each version and says wha
 
 == Settings ==
 
-Everything is under Appearance, Theme content. The screen has four tabs.
+Everything is under Appearance, Theme content. The screen has five tabs.
 
 = Content =
 
@@ -93,6 +93,10 @@ Abstract box: the look (eight to choose from), corner radius, a small lift on ho
 Citations: a "Cite this page" box under each article, in twenty styles with a copy button and downloads (BibTeX, RIS, EndNote, CSL-JSON, CFF, Dublin Core). Choose where it goes, which styles are offered and which comes first, the author name, how many names come before "et al.", the pages that get none, and the Google Scholar tags in the page head. The reader's browser makes the copy and the downloads; nothing is sent anywhere. Place a box by hand with [cite] or the Citation box block; [cite mode="inline"] prints a short reference such as (Juferi, 2026).
 
 End mark: a small ornament that closes the article. Choose the symbol or a picture, where it stands (end of the last paragraph, before the Notes, or at the end), the pages that get none, and whether phones see it. A page can switch it off in the End mark box beside the editor, or place it with [endmark] or the End mark block.
+
+= Reading =
+
+The read more gate. A long post shows its opening, fades the rest and offers a Read Full Article button. Choose posts or pages, every screen or phones only, the height shown, the fewest words (350 by default), the button text, the fade height and corner radius, a colour scheme (Automatic, Light, Dark or Custom), and the categories, tags and posts that are never folded. The whole text stays in the HTML for search engines, and the article shows in full without JavaScript and when printing.
 
 If the Abstract Box, CitePress or Endmark plugin is active, the theme leaves that part to the plugin.
 
@@ -143,6 +147,9 @@ The theme writes its .htaccess rules only on Apache. On Nginx, give your host th
 Browsers ask for /favicon.ico at the top of the domain, such as example.com/favicon.ico, even when the site lives in example.com/blog/. WordPress never sees that request, so put a copy of the theme's favicon.ico in the domain root folder. The icon tags in each page cover the pages either way. If you have set a Site Icon, put that icon there, converted to an ICO file named favicon.ico, instead.
 
 == Upgrade Notice ==
+
+= 1.7.0 =
+Long posts now fold behind a Read Full Article button by default. Switch it off under Appearance, Theme content, Reading. Upload the whole folder.
 
 = 1.6.2 =
 The theme now needs PHP 8.4 or later. Upload the whole folder. Check both cleanup settings and leave them off to keep your content. If your host runs scheduled tasks separately, check that WordPress cron is running.
@@ -205,6 +212,9 @@ Nothing to do. Articles and pages gain a key points box, a reading progress bar,
 Documentation only: no new feature or content. As after any update, the error pages are rewritten once.
 
 == Changelog ==
+
+= 1.7.0 =
+* A read more gate: a long post shows its opening, fades the rest and offers a Read Full Article button. The whole text stays in the HTML for search engines, and the full article shows without JavaScript and when printing. Set it on the new Reading tab. On by default for posts of 350 words or more.
 
 = 1.6.2 =
 * The theme needs PHP 8.4 or later.

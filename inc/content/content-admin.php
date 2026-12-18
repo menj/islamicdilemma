@@ -82,7 +82,7 @@ function islamicdilemma_content_actions() {
 	if ( empty( $_POST['islamicdilemma_action'] ) || ! current_user_can( 'edit_theme_options' ) ) {
 		return;
 	}
-	if ( ! in_array( $_POST['islamicdilemma_action'], array( 'settings', 'academic', 'sync', 'restore', 'reset_dates' ), true ) ) {
+	if ( ! in_array( $_POST['islamicdilemma_action'], array( 'settings', 'academic', 'reading', 'sync', 'restore', 'reset_dates' ), true ) ) {
 		return;
 	}
 	check_admin_referer( 'islamicdilemma_content' );
@@ -92,9 +92,9 @@ function islamicdilemma_content_actions() {
 		wp_safe_redirect( admin_url( 'themes.php?page=islamicdilemma-content&tab=settings&saved=1' ) );
 		exit;
 	}
-	if ( 'academic' === $_POST['islamicdilemma_action'] ) {
+	if ( in_array( $_POST['islamicdilemma_action'], array( 'academic', 'reading' ), true ) ) {
 		islamicdilemma_save_academic_options();
-		wp_safe_redirect( admin_url( 'themes.php?page=islamicdilemma-content&tab=academic&saved=1' ) );
+		wp_safe_redirect( admin_url( 'themes.php?page=islamicdilemma-content&tab=' . ( 'reading' === $_POST['islamicdilemma_action'] ? 'reading' : 'academic' ) . '&saved=1' ) );
 		exit;
 	}
 	if ( 'reset_dates' === $_POST['islamicdilemma_action'] ) {
@@ -186,7 +186,7 @@ function islamicdilemma_render_dates_reset( $state ) {
 function islamicdilemma_content_screen() {
 	$state = get_option( ISLAMICDILEMMA_STATE, array() );
 	$rows  = islamicdilemma_content_status();
-	$tab   = ( isset( $_GET['tab'] ) && in_array( $_GET['tab'], array( 'settings', 'academic', 'errors' ), true ) ) ? sanitize_key( $_GET['tab'] ) : 'content'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$tab   = ( isset( $_GET['tab'] ) && in_array( $_GET['tab'], array( 'settings', 'academic', 'reading', 'errors' ), true ) ) ? sanitize_key( $_GET['tab'] ) : 'content'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	?>
 	<div class="wrap islamicdilemma-admin">
 		<?php if ( isset( $_GET['busy'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only notice. ?>
@@ -205,6 +205,7 @@ function islamicdilemma_content_screen() {
 			'content'  => array( __( 'Content', 'islamicdilemma' ), 'dashicons-admin-page' ),
 			'settings' => array( __( 'Settings', 'islamicdilemma' ), 'dashicons-admin-generic' ),
 			'academic' => array( __( 'Academic', 'islamicdilemma' ), 'dashicons-welcome-learn-more' ),
+			'reading'  => array( __( 'Reading', 'islamicdilemma' ), 'dashicons-book-alt' ),
 			'errors'   => array( __( 'Error pages', 'islamicdilemma' ), 'dashicons-warning' ),
 		);
 		?>
@@ -219,6 +220,9 @@ function islamicdilemma_content_screen() {
 		<?php endif; ?>
 		<?php if ( 'academic' === $tab ) : ?>
 			<?php islamicdilemma_render_academic_tab(); ?>
+		<?php endif; ?>
+		<?php if ( 'reading' === $tab ) : ?>
+			<?php islamicdilemma_render_reading_tab(); ?>
 		<?php endif; ?>
 		<?php if ( 'content' === $tab ) : ?>
 		<p><?php esc_html_e( 'The pages and Enrichment articles below ship with the theme. They are added on activation and kept in step with each new theme version. Anything you edit or delete yourself is left alone, unless you choose to restore the theme version here.', 'islamicdilemma' ); ?></p>
