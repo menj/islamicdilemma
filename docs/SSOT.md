@@ -13,7 +13,7 @@ Version 1.6.2. This file holds the fixed facts of the theme and the rules every 
 | Theme folder | `islamicdilemma`, all lower case, on the live server and in the zip |
 | Text domain | `islamicdilemma` |
 | Parent theme | Twenty Twenty-Five (`Template: twentytwentyfive`) |
-| Requirements | WordPress 6.7 or later (tested on 7.1), PHP 7.4 or later |
+| Requirements | WordPress 6.7 or later (tested on 7.1), PHP 8.4 or later |
 | Author for schema | Mohd Elfie Nieshaem Juferi, https://menj.bio (`author.json`) |
 | Backbone | The paper *Reconsidering the "Islamic Dilemma"* (2026), `ISLAMICDILEMMA_PAPER_URL` in `functions.php` |
 | Licence | GNU GPL version 3 or later (owner decision, 5 November 2026); the full text is in `LICENSE` at the theme root |

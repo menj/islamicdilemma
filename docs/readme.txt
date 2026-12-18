@@ -2,7 +2,7 @@
 Contributors: islamicdilemma
 Requires at least: 6.7
 Tested up to: 7.1
-Requires PHP: 7.4
+Requires PHP: 8.4
 Stable tag: 1.6.2
 Version: 1.6.2
 License: GNU General Public License v3 or later
@@ -145,7 +145,7 @@ Browsers ask for /favicon.ico at the top of the domain, such as example.com/favi
 == Upgrade Notice ==
 
 = 1.6.2 =
-Upload the whole folder. Check both cleanup settings and leave them off to keep your content. If your host runs scheduled tasks separately, check that WordPress cron is running.
+The theme now needs PHP 8.4 or later. Upload the whole folder. Check both cleanup settings and leave them off to keep your content. If your host runs scheduled tasks separately, check that WordPress cron is running.
 
 = 1.6.1 =
 Bible reference links are stricter and have fuller names for screen readers.
@@ -207,6 +207,7 @@ Documentation only: no new feature or content. As after any update, the error pa
 == Changelog ==
 
 = 1.6.2 =
+* The theme needs PHP 8.4 or later.
 * The theme keeps existing posts, pages and tags by default. It preserves the WordPress author and checks updates in the background.
 * The glossary accepts Arabic searches. The hidden book stays out of search and sitemaps.
 * Article links, page numbers in search metadata, Enrichment titles, repeated notes and two editor previews have been corrected.

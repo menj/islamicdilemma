@@ -12,13 +12,6 @@ if ( 'cli' !== PHP_SAPI ) {
 	exit;
 }
 
-// WordPress supplies str_contains() on PHP 7.4; the stubbed run must do the same.
-if ( ! function_exists( 'str_contains' ) ) {
-	function str_contains( $haystack, $needle ) {
-		return '' === $needle || false !== strpos( $haystack, $needle );
-	}
-}
-
 define( 'ABSPATH', __DIR__ . '/' );
 define( 'ISLAMICDILEMMA_VERSION', 'test' );
 $GLOBALS['t_opt'] = array( 'cite_et_al' => 3, 'cite_formats' => array( 'apa', 'mla', 'wikipedia', 'oscola' ), 'cite_author' => '', 'abstract_style' => 'modern', 'abstract_radius' => 8, 'abstract_hover' => 1 );

@@ -9,7 +9,7 @@ The Twenty Twenty-Five child theme behind islamicdilemma.info. This file is for 
 | Version | 1.4.8 (`style.css`; `ISLAMICDILEMMA_VERSION` reads it) |
 | Parent | Twenty Twenty-Five, which must stay installed |
 | WordPress | 6.7 or later, tested on 7.1 |
-| PHP | 7.4 or later; CI runs 7.4, 8.4 and 8.5 |
+| PHP | 8.4 or later; CI runs 8.4 and 8.5 |
 | Web server | Apache 2.2 or 2.4 gets its rules written by the theme. Nginx needs the rules below in the server block |
 | Multisite | Works. The `.htaccess` sections and the error pages stay on a theme switch, and only the main site writes the error pages |
 | Licence | GNU GPL version 3 or later; the full text is in `LICENSE` at the theme root |
@@ -54,7 +54,7 @@ python3 tools/build/check_serializer.py
 python3 -I tools/verify/yusufali.py . report
 ```
 
-GitHub Actions (`.github/workflows/checks.yml`) runs the PHP syntax check, the importer and error page checks, the web server rules, the article parts check and the title check on PHP 7.4, 8.4 and 8.5. It also runs the JavaScript syntax check and the search dialog in Chromium at phone and desktop widths, with and without reduced motion. A last job installs a disposable WordPress, activates the theme and runs `tests/wordpress.php` against a real database. `tests/live-logs-test.php` is not in CI yet; run it by hand.
+GitHub Actions (`.github/workflows/checks.yml`) runs the PHP syntax check, the importer and error page checks, the web server rules, the article parts check and the title check on PHP 8.4 and 8.5. It also runs the JavaScript syntax check and the search dialog in Chromium at phone and desktop widths, with and without reduced motion. A last job installs a disposable WordPress, activates the theme and runs `tests/wordpress.php` against a real database. `tests/live-logs-test.php` is not in CI yet; run it by hand.
 
 Content is authored as plain text in `tools/build/content/`. `python3 tools/build/build_content.py refresh . <post-slug> ...` writes the post JSON, `content/terms.json`, the manifest and its checksums. Pages with columns or patterns still go through `tools/build/serialize.js`, which uses WordPress's own serializer.
 

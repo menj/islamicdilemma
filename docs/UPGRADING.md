@@ -29,6 +29,8 @@ wp option update islamicdilemma_remove_other_tags 0
 
 ### To 1.6.2
 
+Check that the host runs PHP 8.4 or later before updating. The theme no longer supports PHP 7.4 to 8.3.
+
 Check Appearance, Theme content, Settings before updating. An existing choice to delete other tags still applies. Leave both settings off to keep your own material.
 
 Upload the whole folder. Let WP-Cron run or use Sync now. If the sync reports a lock problem, retry after any running import finishes. If it persists, ask the host whether the database supports MySQL or MariaDB named locks.
