@@ -86,7 +86,11 @@ jobs:
                   assert r.get('explicit_publication_authorisation') is True
                   assert r.get('material_claims_verified') is True
                   assert r.get('critical_issues_remaining') == 0
-                  checks = r.get('checklist_results', {})
+                  checks = r.get('checklist_results', [])
+                  if isinstance(checks, list):
+                      pairs = [(c.get('check_id'), c.get('status')) for c in checks]
+                      assert len(pairs) == len(ids), 'One result per check required'
+                      checks = dict(pairs)
                   assert set(checks) == set(ids)
                   assert all(v in ('pass','not_applicable') for v in checks.values())
                   covered.update(r.get('reviewed_files', []))
