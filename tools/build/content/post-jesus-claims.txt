@@ -3,7 +3,7 @@ slug: did-jesus-claim-to-be-god
 title: Did Jesus claim to be God? The Gospel passages read in full
 excerpt: Christian apologists cite "before Abraham was, I am", "I and the Father are one" and Thomas's "my Lord and my God" as Jesus' claims to deity. Read with the verses around them, the same Gospels show Jesus answering the charge of blasphemy, praying to "the only true God" and calling the Father "my God".
 category: Biblical Texts
-tags: jesus, gospel of john, trinity, q 5:116, q 19:30
+tags: jesus, gospel of john, trinity, q 5:116
 date: 2026-10-26
 image: sea-of-galilee.webp | The Sea of Galilee | The Sea of Galilee. Berthold Werner, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Sea_of_Galilee_BW_2.jpg">Wikimedia Commons</a>
 

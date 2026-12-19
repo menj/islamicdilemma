@@ -3,7 +3,7 @@ slug: injil-where-is-it
 title: Where is the Injil?
 excerpt: "If the Injil was a different book, where is it?" The question assumes the Qur'an's Gospel is a book like the four Gospels. The Gospels themselves suggest otherwise.
 category: Biblical Texts
-tags: injil, textual history, q 5:46
+tags: injil, textual history, q 5:46, reconsidering the islamic dilemma
 date: 2026-10-14
 image: codex-sinaiticus-matthew-6.webp | A page of Codex Sinaiticus in Greek uncial script, showing Matthew 6:4–32 | Codex Sinaiticus, fourth century: Matthew 6:4–32, British Library. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Codex_Sinaiticus_Matthew_6,4-32.JPG">Wikimedia Commons</a>
 
