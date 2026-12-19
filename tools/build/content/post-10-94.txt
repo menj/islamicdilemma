@@ -3,7 +3,7 @@ slug: ask-those-who-read-scripture
 title: "Ask those who read the scripture before you": Q 10:94 in context
 excerpt: The argument says the Prophet was sent to the People of the Book to resolve his doubts. The verse is a conditional, it answers itself, and it is about one story the Torah also tells.
 category: Qur'anic Studies
-tags: Q 10:94, People of the Book, Qur'anic exegesis
+tags: q 10:94, people of the book, qur'anic exegesis
 date: 2026-10-18
 image: folio-of-an-early-quran-manuscript-in.webp | A folio of an early Qur'an manuscript in Kufic script | A folio of an early Qur’an manuscript in Kufic script. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Abbasid_Koran_folio_from_Egypt.jpg">Wikimedia Commons</a>
 

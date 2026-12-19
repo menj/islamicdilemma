@@ -3,7 +3,7 @@ slug: old-testament-before-the-quran
 title: The Old Testament before the Qur'an: Hebrew, Greek and Samaritan lists
 excerpt: The Torah of the Qur'an had no single list of books around it. Samaritans kept five books, Palestinian Jews counted 22 or 24, and Greek-speaking Jews and Christians read more.
 category: Biblical Texts
-tags: Torah, Canon, Septuagint, Samaritan Pentateuch, Reconsidering the Islamic Dilemma
+tags: torah, canon, septuagint, samaritan pentateuch, reconsidering the islamic dilemma
 date: 2026-11-11 09:00
 image: hebrew-text-in-a-torah-scroll.webp | Hebrew text in a Torah scroll | Hebrew text in a Torah scroll. Photo: <a href="https://www.pexels.com/photo/tora-and-hand-over-it-5192346/">Maor Attias / Pexels</a>
 

@@ -3,7 +3,7 @@ slug: sources-for-written-change
 title: Sources cited for written change in the Torah and the Gospel
 excerpt: Every citation in a widely circulated compilation of evidence for textual change, with its reference, what the source says and whether the wording was found on Shamela. Some entries cut against the site's own emphasis, and all of them are listed.
 category: Qur'anic Studies
-tags: Taḥrīf, Classical scholarship, Qur'anic exegesis, Q 2:75, Q 5:13
+tags: taḥrīf, classical scholarship, qur'anic exegesis, q 2:75, q 5:13
 date: 2026-11-01 14:30
 image: handwritten-arabic-pages-in-an-old-book.webp | Illuminated pages of an old Arabic manuscript | Illuminated pages of an old Arabic manuscript, with panels of red, blue and gold. Photo: <a href="https://www.pexels.com/photo/close-up-of-illuminated-manuscript-text-29342494/">mohamed abdelghaffar / Pexels</a>
 

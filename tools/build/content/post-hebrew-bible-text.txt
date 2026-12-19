@@ -3,7 +3,7 @@ slug: hebrew-bible-before-masoretic-text
 title: The Hebrew Bible before the Masoretic text
 excerpt: The Dead Sea Scrolls showed that before 70 CE the Hebrew Bible circulated in several forms side by side: a Jeremiah one-eighth shorter, an Isaiah with thousands of differences, a lost paragraph of Samuel, and a disputed mountain in Deuteronomy. The source is mainstream scholarship.
 category: Biblical Texts
-tags: Torah, Dead Sea Scrolls, Septuagint, Samaritan Pentateuch, Textual criticism, Reconsidering the Islamic Dilemma
+tags: torah, dead sea scrolls, septuagint, samaritan pentateuch, textual criticism, reconsidering the islamic dilemma
 date: 2026-10-30 00:30
 image: shrine-of-the-book-in-jerusalem-where.webp | The Shrine of the Book in Jerusalem, where the Great Isaiah Scroll is kept | The Shrine of the Book in Jerusalem, where the Great Isaiah Scroll is kept. deror_avi, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Shrine_of_the_Book_2.jpg">Wikimedia Commons</a>
 

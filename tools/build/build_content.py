@@ -29,7 +29,7 @@ CAT_BY_NAME = {c["name"]: c["slug"] for c in CATEGORIES}
 
 # A tag whose name matches an entry in term-entries.json keeps that entry's slug (the full name of a person
 # can differ from the short slug in its URL).
-ENTRY_SLUG = {e["name"]: e["slug"] for e in json.loads((CONTENT / "term-entries.json").read_text(encoding="utf-8"))}
+ENTRY_SLUG = {e["name"].lower(): e["slug"] for e in json.loads((CONTENT / "term-entries.json").read_text(encoding="utf-8"))}
 
 # Articles are dropped from URL slugs.
 STOPWORDS = {"a", "an", "the"}
@@ -106,7 +106,7 @@ def cmd_json(markup_dir, theme_dir):
             record["category"] = CAT_BY_NAME[it["category"]]
             record["tags"] = [article.smart(t.strip()) for t in it.get("tags", "").split(",") if t.strip()]
             for name in record["tags"]:
-                tags[name] = ENTRY_SLUG.get(name, slugify(name))
+                tags[name] = ENTRY_SLUG.get(name.lower(), slugify(name))
             path = dest / "posts" / f'{it["slug"]}.json'
             manifest["posts"].append(f'posts/{it["slug"]}.json')
         path.write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -170,7 +170,7 @@ def cmd_refresh(theme_dir, slugs):
             manifest_posts.append(f'posts/{it["slug"]}.json')
             for name in (x.strip() for x in it.get("tags", "").split(",") if x.strip()):
                 name = article.smart(name)
-                tags[name] = ENTRY_SLUG.get(name, slugify(name))
+                tags[name] = ENTRY_SLUG.get(name.lower(), slugify(name))
     entries = {e["slug"]: e for e in json.loads((CONTENT / "term-entries.json").read_text(encoding="utf-8"))}
     merged = {s: {"slug": s, "name": n} for n, s in tags.items()}
     for s, e in entries.items():

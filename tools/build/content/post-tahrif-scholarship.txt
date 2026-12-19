@@ -3,7 +3,7 @@ slug: what-classical-muslim-scholars-said-about-tahrif
 title: What classical Muslim scholars actually said about taḥrīf
 excerpt: The Islamic Dilemma assumes Islam teaches that the Bible was rewritten wholesale. The classical record says otherwise. From al-Ṭabarī to al-Rāzī, most scholars located the corruption in meaning, read the Bible through the Qur'an as criterion, and some quoted it at length.
 category: Qur'anic Studies
-tags: Taḥrīf, Q 2:75, Q 4:46, Q 5:13, Classical scholarship, Reconsidering the Islamic Dilemma
+tags: taḥrīf, q 2:75, q 4:46, q 5:13, classical scholarship, reconsidering the islamic dilemma
 date: 2026-10-30 00:30
 image: pages-of-an-old-arabic-manuscript.webp | Pages of an old Arabic manuscript | Pages of an old Arabic manuscript. Photo: <a href="https://www.pexels.com/photo/old-book-with-handwriting-18491910/">Adam Noor / Pexels</a>
 

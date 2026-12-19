@@ -3,7 +3,7 @@ slug: quran-argues-with-its-hearers
 title: The Qur'an argues with its hearers: reading the "confirmation" verses in their setting
 excerpt: The verses the dilemma quotes are not detached statements about the modern Bible. They are moves in a living argument with the Jews and Christians of Medina, holding them to their own standards. Read that way, the cushion narration, Matthew 23 and Q 4:157 stop being problems.
 category: Qur'anic Studies
-tags: Q 5:43, Q 4:157, Q 50:38, Hadith, Matthew 23, Reconsidering the Islamic Dilemma
+tags: q 5:43, q 4:157, q 50:38, hadith, matthew 23, reconsidering the islamic dilemma
 date: 2026-10-30 00:30
 image: prophets-mosque-in-medina-2.webp | The Prophet's Mosque in Medina | The Prophet’s Mosque in Medina. Photo: <a href="https://www.pexels.com/photo/minarets-of-al-masjid-an-nabawi-in-medina-33169789/">Tarik Sami / Pexels</a>
 

@@ -3,7 +3,7 @@ slug: which-bible-one-gospel-many-canons
 title: Which Bible? One Gospel, many canons
 excerpt: The Islamic Dilemma treats "the Bible" as one fixed book the Qur'an's first hearers would have recognised. No such book existed. Christians in the second century spoke of one Gospel, Syriac Christians in Arabia read a 22-book New Testament, and the churches still do not agree on their canons.
 category: Biblical Texts
-tags: Injil, Canon, Peshitta, Diatessaron, Irenaeus, Reconsidering the Islamic Dilemma
+tags: injil, canon, peshitta, diatessaron, irenaeus, reconsidering the islamic dilemma
 date: 2026-10-30 00:30
 image: stack-of-old-bibles.webp | A stack of books | A stack of books. Photo: <a href="https://www.pexels.com/photo/chinese-bible-in-stack-of-books-23021420/">Chris Liu / Pexels</a>
 

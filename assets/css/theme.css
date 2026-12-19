@@ -457,6 +457,8 @@ sup.n a { font: 600 0.68em/1 var(--id-ui); text-decoration: none; padding-inline
 	border: 1px solid var(--id-line); color: var(--id-ink); transition: background-color .2s ease, color .2s ease;
 }
 .tags a:hover { background: var(--id-navy); border-color: var(--id-navy); color: var(--id-on-navy); }
+/* Post tags show in lowercase; the glossary keeps the terms' own capitalisation. */
+.tags a { text-transform: lowercase; }
 .wp-block-post-terms__separator { display: none; }
 
 /* Sidebar */

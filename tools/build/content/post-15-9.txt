@@ -3,7 +3,7 @@ slug: does-quran-15-9-depend-on-6-115
 title: Does the Qur'an's preservation depend on "none can change His words"?
 excerpt: If "none can change His words" means God's decrees rather than a text, critics argue, then Q 15:9 cannot guarantee the Qur'an either. But 15:9 uses different words, says something different, and is explained differently by the earliest commentators.
 category: Qur'anic Studies
-tags: Q 15:9, Q 6:115, Preservation, Qur'anic exegesis
+tags: q 15:9, q 6:115, preservation, qur'anic exegesis
 date: 2026-10-25
 image: quran-manuscript-in-the-topkap-palace-collection.webp | An illuminated page of a Qur'an manuscript | An illuminated page of a Qur’an manuscript. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Page_from_the_Qur%27an_of_Sultan_Ibrahim_(TKS_EH_209,_f.3v).jpg">Wikimedia Commons</a>
 

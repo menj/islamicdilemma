@@ -3,7 +3,7 @@ slug: four-lists-four-regions
 title: Four lists, four regions: the New Testaments of Greek, Latin, Syriac and Ethiopic Christians
 excerpt: The Islamic Dilemma needs one New Testament. The churches where Muslims first met Christians held at least four lists of books.
 category: Biblical Texts
-tags: Injil, Canon, Peshitta, Reconsidering the Islamic Dilemma
+tags: injil, canon, peshitta, reconsidering the islamic dilemma
 date: 2026-11-10 09:00
 image: codex-vaticanus-hebrews.webp | A page of Codex Vaticanus in Greek uncial script, showing 2 Thessalonians and Hebrews | Codex Vaticanus, fourth century: 2 Thessalonians 3:11–18 and Hebrews 1:1–2:2, Vatican Library. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Codex_Vaticanus_B,_2Thess._3,11-18,_Hebr._1,1-2,2.jpg">Wikimedia Commons</a>
 

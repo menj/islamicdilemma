@@ -3,7 +3,7 @@ slug: every-verse-on-gospel
 title: Every verse on the Gospel, read in full
 excerpt: Advocates of the Islamic Dilemma list every Qur'anic reference to the Gospel and say each one affirms it. Read in full, every one affirms the Gospel given to Jesus, and none describes the New Testament.
 category: Qur'anic Studies
-tags: Injil, Q 7:157, Q 57:27, Qur'anic exegesis
+tags: injil, q 7:157, q 57:27, qur'anic exegesis
 date: 2026-10-24
 image: evangelist-portrait-from-a-medieval-gospel-book.webp | A page of a medieval Latin Bible with a decorated initial | A page of a medieval Latin Bible with a decorated initial. Hausbuch Master, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Hausbuch_Master_-_Gospel_Book_with_Evangelist_Portraits-_Decorated_Initial_-_1952.465.172.a_-_Cleveland_Museum_of_Art.tif">Wikimedia Commons</a>
 

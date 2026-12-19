@@ -3,7 +3,7 @@ slug: two-standards-method-behind-dilemma
 title: Two standards: the method behind the Islamic Dilemma
 excerpt: The Islamic Dilemma circulates mainly through Answering Islam, Sam Shamoun and David Wood. Their material quotes classical Muslim sources selectively, applies textual criticism to Muslim proof-texts but not Christian ones, assumes Paul's authority, and reads the Gospels charitably and the Qur'an suspiciously.
 category: Replies and Rejoinders
-tags: Answering Islam, Sam Shamoun, David Wood, Method, Textual criticism, Reconsidering the Islamic Dilemma
+tags: answering islam, sam shamoun, david wood, method, textual criticism, reconsidering the islamic dilemma
 date: 2026-10-30 00:30
 image: set-of-balance-scales.webp | A set of balance scales | A set of balance scales. Photo: <a href="https://www.pexels.com/photo/a-golden-balance-scale-beside-a-laptop-6077797/">KATRIN  BOLOVTSOVA / Pexels</a>
 

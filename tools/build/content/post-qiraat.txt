@@ -3,7 +3,7 @@ slug: qiraat-and-preservation-of-quran
 title: The qirāʾāt and the preservation of the Qur'an: what Muslims should and should not claim
 excerpt: Christian writers point to the canonical readings of the Qur'an as proof that its text has variants too. The readings are real, and Muslim scholars recorded them openly. What they show is one written text recited in ways the Prophet taught, not a text that drifted.
 category: Qur'anic Studies
-tags: Qira'at, Preservation, Uthmanic codex, Textual history
+tags: qira'at, preservation, uthmanic codex, textual history
 date: 2026-10-24
 image: page-of-an-old-arabic-quran-manuscript.webp | A decorated page of an Arabic Qur'an | A decorated page of an Arabic Qur’an. Photo: <a href="https://www.pexels.com/photo/open-quran-with-arabic-calligraphy-in-warm-light-36188877/">Jahra Tasfia Reza / Pexels</a>
 
