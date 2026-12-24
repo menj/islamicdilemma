@@ -90,21 +90,36 @@ function islamicdilemma_render_shortcode_block( $content ) {
 add_filter( 'render_block_core/shortcode', 'islamicdilemma_render_shortcode_block' );
 
 /**
+ * Whether a className attribute holds a class as a whole token, the way
+ * CSS matches it, so "inside-title" does not count as "side-title".
+ *
+ * @param string $class_name The block's className attribute.
+ * @param string $token      The class to look for.
+ * @return bool
+ */
+function islamicdilemma_has_class( $class_name, $token ) {
+	return in_array( $token, preg_split( '/\s+/', trim( (string) $class_name ) ), true );
+}
+
+/**
  * Collect level-two headings from parsed blocks, depth first.
  *
- * Sidebar box titles (`side-title`) and the notes heading (`notes-title`) are left out:
- * they are not sections of the page and carry no anchor.
+ * Leaves out the notes heading and every heading in a sidebar box (any
+ * block with the is-style-side-box class, or a heading with the
+ * side-title class), since
+ * those sit outside the main column and carry no anchor of their own.
  *
- * @param array $blocks Parsed blocks.
- * @param array $found  Headings found so far.
+ * @param array $blocks  Parsed blocks.
+ * @param array $found   Headings found so far.
+ * @param bool  $in_side Whether these blocks sit inside a sidebar box.
  * @return array List of array( id, text ).
  */
-function islamicdilemma_collect_headings( $blocks, $found = array() ) {
+function islamicdilemma_collect_headings( $blocks, $found = array(), $in_side = false ) {
 	foreach ( $blocks as $block ) {
-		if ( 'core/heading' === $block['blockName'] ) {
+		$class = isset( $block['attrs']['className'] ) ? (string) $block['attrs']['className'] : '';
+		if ( 'core/heading' === $block['blockName'] && ! $in_side ) {
 			$level = isset( $block['attrs']['level'] ) ? (int) $block['attrs']['level'] : 2;
-			$class = isset( $block['attrs']['className'] ) ? $block['attrs']['className'] : '';
-			if ( 2 === $level && false === strpos( $class, 'notes-title' ) && false === strpos( $class, 'side-title' ) ) {
+			if ( 2 === $level && ! islamicdilemma_has_class( $class, 'notes-title' ) && ! islamicdilemma_has_class( $class, 'side-title' ) ) {
 				$html = $block['innerHTML'];
 				$text = trim( wp_strip_all_tags( $html ) );
 				$id   = preg_match( '/\sid="([^"]+)"/', $html, $m ) ? $m[1] : sanitize_title( $text );
@@ -116,7 +131,8 @@ function islamicdilemma_collect_headings( $blocks, $found = array() ) {
 			}
 		}
 		if ( ! empty( $block['innerBlocks'] ) ) {
-			$found = islamicdilemma_collect_headings( $block['innerBlocks'], $found );
+			$side  = $in_side || islamicdilemma_has_class( $class, 'is-style-side-box' );
+			$found = islamicdilemma_collect_headings( $block['innerBlocks'], $found, $side );
 		}
 	}
 	return $found;

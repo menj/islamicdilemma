@@ -5,8 +5,10 @@
  *
  * Loads inc/content/shortcodes.php with small stand-ins for the WordPress
  * functions it calls, then builds the list for stored pages. The list holds
- * the main column's level-two sections only: never a sidebar box title, never
- * the notes heading, and never a level-three heading.
+ * the main column's level-two sections only: never a heading inside a sidebar
+ * box, never a box title, never the notes heading, and never a level-three
+ * heading. Class names match whole, so a look-alike class is kept. Every
+ * stored page with sidebar boxes is checked for list entries without an anchor.
  *
  * @since 1.7.4
  * @package islamicdilemma
@@ -114,6 +116,47 @@ toc_check( false === strpos( $toc, 'Margin notes' ) && false === strpos( $toc, '
 // One section is not worth a list.
 $GLOBALS['toc_post'] = (object) array( 'post_content' => '<!-- wp:heading --><h2 class="wp-block-heading">Only</h2><!-- /wp:heading --><!-- wp:heading {"className":"side-title"} --><h2 class="wp-block-heading side-title">Read next</h2><!-- /wp:heading -->' );
 toc_check( '' === islamicdilemma_toc( array() ), 'one section and a side box: no list' );
+
+// Built blocks: a box at any depth or on any block, and whole class names only.
+$toc_h = function ( $text, $class = '', $id = '' ) {
+	$html = '<h2 class="wp-block-heading' . ( $class ? ' ' . $class : '' ) . '"' . ( $id ? ' id="' . $id . '"' : '' ) . '>' . $text . '</h2>';
+	return array( 'blockName' => 'core/heading', 'attrs' => $class ? array( 'className' => $class ) : array(), 'innerBlocks' => array(), 'innerHTML' => $html );
+};
+$toc_b = function ( $name, $class, $inner ) {
+	return array( 'blockName' => $name, 'attrs' => $class ? array( 'className' => $class ) : array(), 'innerBlocks' => $inner, 'innerHTML' => '' );
+};
+$toc_ids = array_map(
+	function ( $heading ) {
+		return $heading[0];
+	},
+	islamicdilemma_collect_headings(
+		array(
+			$toc_h( 'First section', '', 'first' ),
+			$toc_b( 'core/group', '', array( $toc_h( 'Second section', '', 'second' ) ) ),
+			$toc_h( 'Loose side title', 'side-title' ),
+			$toc_b( 'core/group', 'is-style-side-box', array( $toc_h( 'Plain heading in a box' ) ) ),
+			$toc_b( 'core/group', 'is-style-side-box', array( $toc_b( 'core/group', '', array( $toc_h( 'Nested in a box' ) ) ) ) ),
+			$toc_b( 'core/column', 'extra is-style-side-box', array( $toc_h( 'Box on a column' ) ) ),
+			$toc_h( 'Look-alike class', 'inside-title', 'third' ),
+			$toc_b( 'core/group', 'is-style-side-boxed', array( $toc_h( 'Look-alike box', '', 'fourth' ) ) ),
+		)
+	)
+);
+toc_check( array( 'first', 'second', 'third', 'fourth' ) === $toc_ids, 'built blocks: only main-column headings (' . implode( ', ', $toc_ids ) . ')' );
+
+// Every stored page or post with sidebar boxes: each listed heading has its anchor on the page.
+$toc_pages = 0;
+foreach ( glob( dirname( __DIR__ ) . '/content/{pages,posts}/*.json', GLOB_BRACE ) as $toc_file ) {
+	$toc_html = (string) ( json_decode( file_get_contents( $toc_file ), true )['content'] ?? '' );
+	if ( false === strpos( $toc_html, 'is-style-side-box' ) ) {
+		continue;
+	}
+	++$toc_pages;
+	foreach ( islamicdilemma_collect_headings( parse_blocks( $toc_html ) ) as $toc_item ) {
+		toc_check( false !== strpos( $toc_html, 'id="' . $toc_item[0] . '"' ), basename( $toc_file, '.json' ) . ': "' . $toc_item[1] . '" has an anchor' );
+	}
+}
+toc_check( $toc_pages >= 3, "stored pages with sidebar boxes were checked ($toc_pages)" );
 
 echo $toc_fail ? "$toc_fail failed\n" : "All passed\n";
 exit( $toc_fail ? 1 : 0 );
