@@ -24,6 +24,7 @@ $islamicdilemma_files = array(
 	'/inc/presentation/light-only.php',
 	'/inc/editor/block-styles.php',
 	'/inc/presentation/render-filters.php',
+	'/inc/presentation/pullquote.php',
 	'/inc/content/shortcodes.php',
 	'/inc/content/article-parts.php',
 	'/inc/content/academic-options.php',

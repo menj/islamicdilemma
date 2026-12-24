@@ -27,6 +27,10 @@ wp option update islamicdilemma_remove_other_tags 0
 
 ## Notes by version
 
+### To 1.8.0
+
+Upload the whole theme, open any admin page, then clear any page or CDN cache. All 37 articles update on the next visit, each with one pullquote added; no other text changes and no address changes. An article edited in WordPress keeps its own text; compare it with the theme's copy under Appearance, Theme content, and add a pullquote block in the editor if you want one.
+
 ### To 1.7.7
 
 Upload the whole theme, then clear any page or CDN cache. No page or article changes. The homepage loses the "Perspectives from other writers" section, which stays on the first Enrichment page.

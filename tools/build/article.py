@@ -114,6 +114,9 @@ def body_blocks(body, drop_cap=True):
             # Timeline, one entry per line: date | title | text
             rows = [[s.strip() for s in l.split("|", 2)] for l in lines[1:] if l.count("|") >= 2]
             blocks.append(LIST([f"<strong>{inline(d)}</strong><span class=\"tl-title\">{inline(ti)}</span> {inline(tx)}" for d, ti, tx in rows], c="timeline"))
+        elif chunk.startswith("::pull "):
+            # Pullquote: a sentence repeated from the article itself, set large in a framed card.
+            blocks.append(B("pullquote", {"value": inline(" ".join(lines)[7:].strip())}))
         elif chunk.startswith("::shortcode "):
             blocks.append(SC(chunk[12:].strip()))
         elif chunk.startswith("::shahada"):

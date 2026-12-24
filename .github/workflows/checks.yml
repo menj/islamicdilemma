@@ -43,6 +43,8 @@ jobs:
         run: php tests/read-more-test.php
       - name: On this page list
         run: php tests/toc-test.php
+      - name: Pullquotes
+        run: php tests/pullquote-test.php
   javascript:
     runs-on: ubuntu-latest
     steps:

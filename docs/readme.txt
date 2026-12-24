@@ -3,8 +3,8 @@ Contributors: islamicdilemma
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.7.7
-Version: 1.7.7
+Stable tag: 1.8.0
+Version: 1.8.0
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Template: twentytwentyfive
@@ -148,6 +148,9 @@ Browsers ask for /favicon.ico at the top of the domain, such as example.com/favi
 
 == Upgrade Notice ==
 
+= 1.8.0 =
+Upload the theme and open any admin page. All 37 articles update by themselves with a pullquote each; clear any page cache afterwards.
+
 = 1.7.7 =
 Upload the theme and clear any page cache. The homepage stops repeating the external readings, which stay on the Enrichment page.
 
@@ -233,6 +236,9 @@ Nothing to do. Articles and pages gain a key points box, a reading progress bar,
 Documentation only: no new feature or content. As after any update, the error pages are rewritten once.
 
 == Changelog ==
+
+= 1.8.0 =
+* Pullquotes: a sentence from the article set large in a framed card, with gold quotation marks at two corners. Every article now carries at least one.
 
 = 1.7.7 =
 * "Perspectives from other writers" appears on the Enrichment page only. The homepage no longer repeats it.
