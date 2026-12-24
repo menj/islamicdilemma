@@ -1,6 +1,6 @@
 # Islamic Dilemma: single source of truth
 
-Version 1.7.7. This file holds the fixed facts of the theme and the rules every change follows. On a matter of fact it wins over every other file in the repository. `.claude/FARUQI.md` holds the principle these facts serve; if the two ever pull apart, stop and ask the owner.
+Version 1.8.0. This file holds the fixed facts of the theme and the rules every change follows. On a matter of fact it wins over every other file in the repository. `.claude/FARUQI.md` holds the principle these facts serve; if the two ever pull apart, stop and ask the owner.
 
 ## Identity
 
@@ -190,6 +190,7 @@ The single and page templates keep this order: breadcrumbs, title, deck, meta ro
 - The next step offers only keep reading, check the sources and ask a question. Never a price, a buy button or sign-up wording.
 - FAQ-style questions show on the page only. No FAQPage markup, as `.claude/SEO.md` rules out.
 - The author's name shows in the byline and the author box, as before.
+- Every article carries at least one pullquote (since 1.8.0). A pullquote repeats a sentence of its own article word for word, and never puts words into the article that are not in it. `tests/pullquote-test.php` enforces both.
 - Contextual links stay on this site, and the site is never described in public as part of a network of sites.
 
 ## Homepage order

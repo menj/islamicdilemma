@@ -1,7 +1,7 @@
 """Serialize an article's block tree to WordPress block markup without a running WordPress.
 
 serialize.js does this with the real block editor, which needs a live site. This module writes the same
-markup for the few core blocks the articles use (paragraph, heading, image, group, quote, list, list-item, table),
+markup for the few core blocks the articles use (paragraph, heading, image, group, quote, pullquote, list, list-item, table),
 and tools/build/check_serializer.py proves it by regenerating every article in content/ and comparing the
 result with the stored markup. Use serialize.js when a block type outside this set is introduced.
 
@@ -26,6 +26,7 @@ COMMENT_ORDER = {
     "core/list": ["ordered", "className"],
     "core/list-item": [],
     "core/table": ["className"],
+    "core/pullquote": ["className"],
 }
 
 
@@ -88,6 +89,10 @@ def block(b):
         cls = "wp-block-quote" + (f' {attrs["className"]}' if attrs.get("className") else "")
         cite = f'<cite>{attrs["citation"]}</cite>' if attrs.get("citation") else ""
         return wrap(name, attrs, f'<blockquote class="{cls}">' + "\n".join(block(i) for i in inner_blocks) + f"{cite}</blockquote>")
+    if name == "core/pullquote":
+        cls = "wp-block-pullquote" + (f' {attrs["className"]}' if attrs.get("className") else "")
+        cite = f'<cite>{attrs["citation"]}</cite>' if attrs.get("citation") else ""
+        return wrap(name, attrs, f'<figure class="{cls}"><blockquote><p>{attrs["value"]}</p>{cite}</blockquote></figure>')
     if name == "core/list":
         tag = "ol" if attrs.get("ordered") else "ul"
         cls = "wp-block-list" + (f' {attrs["className"]}' if attrs.get("className") else "")

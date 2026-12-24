@@ -11,6 +11,8 @@ image: evangelist-portrait-from-a-medieval-gospel-book.webp | A page of a mediev
 
 Every one of these verses speaks of the Gospel as God gave it to Jesus. Not one describes four books, apostles or letters. And two of them say things about the Gospel that the argument's own position cannot accept.
 
+::pull Every one of these verses speaks of the Gospel as God gave it to Jesus.
+
 ## How to read the list {#how}
 
 For each verse we ask three questions. What does it say the Gospel is?

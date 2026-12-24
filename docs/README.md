@@ -122,6 +122,7 @@ Block styles for editors:
 - Paragraph: Arabic verse, Lead, Eyebrow label, Verse reference
 - Group: Verse card, Gold callout, Sidebar box, Card
 - Quote: Scripture quotation
+- Pullquote: no style to choose. Every pullquote takes the framed card in `assets/css/pullquote.css`, loaded only where one appears. In an article source, `::pull <sentence>` builds one; the sentence must be copied word for word from the same article.
 - List: Footnotes
 - Button: Ghost on navy
 - Text toolbar: "Qur'an reference" tags a reference such as Q 5:47 in gold

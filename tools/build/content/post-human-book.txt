@@ -42,6 +42,8 @@ A book that challenges its readers to find contradictions in it is not hiding fr
 
 In the ninth century Ibn Qutaybah wrote a whole book on passages that readers found difficult, *Taʾwīl Mushkil al-Qurʾān*, and later scholars such as al-Zarkashī devoted chapters to verses that appear, at first reading, to conflict.[1] The tradition did not suppress the questions. It answered them in writing.
 
+::pull A book that challenges its readers to find contradictions in it is not hiding from scrutiny.
+
 ## A worked example: "sister of Aaron" {#sister-of-aaron}
 
 The most famous alleged factual error in the Qur'an is in Sūrat Maryam. When Mary returns to her people with the infant Jesus, they say:

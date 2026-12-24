@@ -2,6 +2,16 @@
 
 Every release of the Islamic Dilemma theme, newest first. The version at the top matches `style.css` and the Stable tag in `docs/readme.txt`, which keeps a short form of the latest entries.
 
+## 1.8.0 (2026-12-24)
+
+Pullquotes.
+
+- Added: the core pullquote block has a framed card style, `assets/css/pullquote.css`. A thin gold frame stops short of two corners, where gold quotation marks sit, and the text is centred in the reading face. Every colour and face is a theme token, so a palette change in the Site Editor carries through. The file loads only on a page that holds a pullquote, through `wp_enqueue_block_style()` in `inc/presentation/pullquote.php`, and in the editor.
+- Added: a pullquote that repeats words found elsewhere in its post carries `aria-hidden`, so a screen reader reads the sentence once. A pullquote with words of its own stays readable.
+- Added: `::pull` in the plain-text article sources builds a pullquote. `tools/build/serialize_py.py` writes the block, and its markup was checked against WordPress's own serializer.
+- Changed: each of the 37 articles gains one pullquote, a sentence repeated word for word from its own text. Nothing else in the articles changes.
+- Added: `tests/pullquote-test.php`, run in CI, fails when an article has no pullquote, when a pullquote's words are not found in its article, or when the stylesheet uses a literal colour.
+
 ## 1.7.7 (2026-12-24)
 
 The external readings are shown once.

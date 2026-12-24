@@ -13,6 +13,8 @@ image: handwritten-arabic-pages-in-an-old-book.webp | Illuminated pages of an ol
 
 Every entry ends with one of three statuses.
 
+::pull The list includes sources that favour the view that the change was in meaning as well as those that speak of changed wording.
+
 - Checked: I found the Arabic text, or the passage it translates, in the cited work on Shamela.
 - Partly checked: I found the work, or the same passage in a related work, but not the exact wording or page cited.
 - Not checked: I could not match the source, and the reference is as the compilation gives it. A second pass on 9 November 2026 searched shamela.ws with plain requests and moved the items it could match to Checked or Partly checked.
