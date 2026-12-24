@@ -1,7 +1,7 @@
 type: post
 slug: verses-of-dilemma-word-by-word
 title: The verses of the dilemma, word by word
-excerpt: We pulled the grammar of the ten verses the Islamic Dilemma cites from the Quranic Arabic Corpus. The tags settle what each sentence says, and they show where the argument adds a premise the verses do not contain.
+excerpt: We pulled the grammar of the ten Islamic Dilemma verses from the Quranic Arabic Corpus. The tags settle what each sentence says, and they show where the argument adds a premise the verses do not contain.
 category: Qur'anic Studies
 tags: q 5:48, q 10:94, q 18:27, muṣaddiq, muhaymin, qur'anic exegesis
 date: 2026-11-01
