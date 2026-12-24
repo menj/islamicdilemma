@@ -27,6 +27,10 @@ wp option update islamicdilemma_remove_other_tags 0
 
 ## Notes by version
 
+### To 1.7.3
+
+Upload `assets/css/theme.css` or the whole theme, then clear any page or CDN cache so visitors get the new stylesheet.
+
 ### To 1.7.2
 
 Upload the whole theme and let the next sync run. Theme posts take their new tags, in lower case and shared between posts. Tags the theme no longer uses stay on the site unless tag cleanup is switched on.

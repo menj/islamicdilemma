@@ -3,8 +3,8 @@ Contributors: islamicdilemma
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.7.2
-Version: 1.7.2
+Stable tag: 1.7.3
+Version: 1.7.3
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Template: twentytwentyfive
@@ -148,6 +148,9 @@ Browsers ask for /favicon.ico at the top of the domain, such as example.com/favi
 
 == Upgrade Notice ==
 
+= 1.7.3 =
+Upload the theme and clear any page cache. The hero title and excerpt line up with the breadcrumb and byline.
+
 = 1.7.2 =
 Upload the whole theme. Post tags are now lower case and shared between posts, and a deleted theme tag returns to its posts on the next sync.
 
@@ -218,6 +221,9 @@ Nothing to do. Articles and pages gain a key points box, a reading progress bar,
 Documentation only: no new feature or content. As after any update, the error pages are rewritten once.
 
 == Changelog ==
+
+= 1.7.3 =
+* The hero title and excerpt start at the same left edge as the breadcrumb and byline on every post and page.
 
 = 1.7.2 =
 * Post tags are lower case, at most six to a post, and shared between posts. A deleted theme tag is recreated and given back to its posts. The article title lines up with the byline.
