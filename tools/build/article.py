@@ -2,6 +2,7 @@
 
 File layout:
     key: value            front matter lines until the first blank line
+                          ("dropcap: no" keeps the automatic drop cap off the opening paragraph)
     (blank line)
     body ...
     ===sidebar===         optional; everything after goes into sidebar boxes
@@ -75,9 +76,9 @@ def parse(path):
     return meta, body.strip(), side.strip()
 
 
-def body_blocks(body):
+def body_blocks(body, drop_cap=True):
     blocks, notes = [], []
-    first_para = True
+    first_para = drop_cap
     for chunk in re.split(r"\n\s*\n", body):
         chunk = chunk.strip()
         if not chunk:
@@ -205,7 +206,7 @@ def footnote_refs(blocks):
 
 def build(path):
     meta, body, side = parse(path)
-    main = footnote_refs(body_blocks(body))
+    main = footnote_refs(body_blocks(body, meta.get("dropcap", "yes") != "no"))
     blocks = []
     if meta.get("image"):
         file, alt, caption = [s.strip() for s in meta["image"].split("|", 2)]

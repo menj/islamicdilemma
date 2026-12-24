@@ -132,7 +132,7 @@ The contact form posts to `admin-post.php` (`islamicdilemma_contact`). It uses a
 
 ### Article parts
 
-The single and page templates run, top to bottom: breadcrumbs, title, deck (the excerpt), the meta row (byline, published date, "Updated" date, reading time), the key points box, the text, the tags, the author box and the next step. On articles the sidebar holds "On this page" (from the H2 headings of the main text, two or more; headings inside any block with the `is-style-side-box` class, or with the `side-title` or `notes-title` class, are left out, matching whole class names) and "Related reading".
+The single and page templates run, top to bottom: breadcrumbs, title, deck (the excerpt), the meta row (byline, published date, "Updated" date, reading time), the key points box, the text, the tags, the author box and the next step. On articles the sidebar holds "On this page" (from the main column's H2 headings, two or more; headings inside any block with the `is-style-side-box` class, `side-title` box titles and the `notes-title` heading are left out, matching whole class names) and "Related reading".
 
 - The "Updated" date is a Post Date block with `displayType` set to `modified`. `islamicdilemma_updated_date()` drops it unless the change falls on a later day than the publication. The date is `post_modified`, which the content sync moves only when an item's text changes (see Content sync), so the line, the Article `dateModified` and `article:modified_time` always agree.
 - Key points (`blocks/answer-box`) read `_islamicdilemma_key_points`, typed in the Key points meta box. Empty, the block prints nothing.

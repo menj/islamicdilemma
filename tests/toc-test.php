@@ -1,13 +1,14 @@
 <?php
 /**
- * Self-test for the "On this page" heading collector.
+ * Self-test for the "On this page" list.
  * Run: php tests/toc-test.php
  *
  * Loads inc/content/shortcodes.php with small stand-ins for the WordPress
- * functions it calls, then checks that the collector keeps main-column
- * level-two headings and leaves out the notes heading and every heading
- * in a sidebar box. It also reads the stored pages that carry sidebar
- * boxes and checks that each listed heading links to an id on that page.
+ * functions it calls, then builds the list for stored pages. The list holds
+ * the main column's level-two sections only: never a heading inside a sidebar
+ * box, never a box title, never the notes heading, and never a level-three
+ * heading. Class names match whole, so a look-alike class is kept. Every
+ * stored page with sidebar boxes is checked for list entries without an anchor.
  *
  * @since 1.7.4
  * @package islamicdilemma
@@ -22,8 +23,45 @@ define( 'ABSPATH', '/srv/site/' );
 function add_action() {}
 function add_filter() {}
 function add_shortcode() {}
+function __( $text ) { return $text; }
+function esc_html( $text ) { return htmlspecialchars( $text, ENT_QUOTES ); }
+function esc_attr( $text ) { return htmlspecialchars( $text, ENT_QUOTES ); }
 function wp_strip_all_tags( $text ) { return trim( strip_tags( $text ) ); }
 function sanitize_title( $text ) { return trim( preg_replace( '/[^a-z0-9]+/', '-', strtolower( $text ) ), '-' ); }
+function shortcode_atts( $pairs, $atts ) { return array_merge( $pairs, (array) $atts ); }
+function get_post() { return $GLOBALS['toc_post']; }
+
+/**
+ * A stand-in for parse_blocks(): block comments to nested arrays, with the
+ * keys the collector reads (blockName, attrs, innerHTML, innerBlocks).
+ */
+function parse_blocks( $html ) {
+	preg_match_all( '/<!-- (\/)?wp:([a-z0-9\/-]+)(?: (\{.*?\}))? ?(\/)?-->/s', $html, $tags, PREG_SET_ORDER | PREG_OFFSET_CAPTURE );
+	$root  = array( 'innerBlocks' => array() );
+	$stack = array( &$root );
+	foreach ( $tags as $tag ) {
+		$name = false === strpos( $tag[2][0], '/' ) ? 'core/' . $tag[2][0] : $tag[2][0];
+		$top  = &$stack[ count( $stack ) - 1 ];
+		if ( '' !== $tag[1][0] && -1 !== $tag[1][1] ) {
+			$top['innerHTML'] = substr( $html, $top['start'], $tag[0][1] - $top['start'] );
+			array_pop( $stack );
+			continue;
+		}
+		$block = array(
+			'blockName'   => $name,
+			'attrs'       => isset( $tag[3] ) && -1 !== $tag[3][1] ? json_decode( $tag[3][0], true ) : array(),
+			'innerHTML'   => '',
+			'innerBlocks' => array(),
+			'start'       => $tag[0][1] + strlen( $tag[0][0] ),
+		);
+		$top['innerBlocks'][] = $block;
+		if ( ! isset( $tag[4] ) || -1 === $tag[4][1] ) {
+			$stack[] = &$top['innerBlocks'][ count( $top['innerBlocks'] ) - 1 ];
+		}
+		unset( $top );
+	}
+	return $root['innerBlocks'];
+}
 // phpcs:enable
 
 require dirname( __DIR__ ) . '/inc/content/shortcodes.php';
@@ -31,110 +69,94 @@ require dirname( __DIR__ ) . '/inc/content/shortcodes.php';
 $toc_fail = 0;
 function toc_check( $ok, $label ) {
 	global $toc_fail;
-	echo ( $ok ? 'PASS ' : 'FAIL ' ) . $label . "\n";
-	$toc_fail += $ok ? 0 : 1;
-}
-
-/**
- * A small stand-in for parse_blocks(): enough of the block grammar for
- * headings, groups and columns.
- *
- * @param string $content Serialised blocks.
- * @return array
- */
-function toc_parse( $content ) {
-	$root  = array( 'blockName' => null, 'attrs' => array(), 'innerBlocks' => array(), 'innerHTML' => '' );
-	$stack = array( $root );
-	$re    = '/<!--\s+(\/)?wp:([a-z][a-z0-9_-]*(?:\/[a-z][a-z0-9_-]*)?)\s+(\{.*?\}\s+)?(\/)?-->/s';
-	$pos   = 0;
-	preg_match_all( $re, $content, $all, PREG_SET_ORDER | PREG_OFFSET_CAPTURE );
-	foreach ( $all as $m ) {
-		$top                                  = count( $stack ) - 1;
-		$stack[ $top ]['innerHTML']          .= substr( $content, $pos, $m[0][1] - $pos );
-		$pos                                  = $m[0][1] + strlen( $m[0][0] );
-		$name                                 = false === strpos( $m[2][0], '/' ) ? 'core/' . $m[2][0] : $m[2][0];
-		if ( '' !== $m[1][0] ) {
-			$done = array_pop( $stack );
-			$stack[ count( $stack ) - 1 ]['innerBlocks'][] = $done;
-			continue;
-		}
-		$attrs = isset( $m[3] ) && '' !== $m[3][0] ? json_decode( trim( $m[3][0] ), true ) : array();
-		$block = array( 'blockName' => $name, 'attrs' => $attrs ? $attrs : array(), 'innerBlocks' => array(), 'innerHTML' => '' );
-		if ( isset( $m[4] ) && '' !== $m[4][0] ) {
-			$stack[ $top ]['innerBlocks'][] = $block;
-		} else {
-			$stack[] = $block;
-		}
+	if ( ! $ok ) {
+		++$toc_fail;
+		echo "FAIL: $label\n";
 	}
-	return $stack[0]['innerBlocks'];
 }
 
-$toc_h = function ( $text, $class = '', $id = '' ) {
-	$attrs = $class ? array( 'className' => $class ) : array();
-	$html  = '<h2 class="wp-block-heading' . ( $class ? ' ' . $class : '' ) . '"' . ( $id ? ' id="' . $id . '"' : '' ) . '>' . $text . '</h2>';
-	return array( 'blockName' => 'core/heading', 'attrs' => $attrs, 'innerBlocks' => array(), 'innerHTML' => $html );
-};
-$toc_g = function ( $class, $inner ) {
-	return array( 'blockName' => 'core/group', 'attrs' => $class ? array( 'className' => $class ) : array(), 'innerBlocks' => $inner, 'innerHTML' => '' );
-};
-
-$toc_blocks = array(
-	$toc_h( 'First section', '', 'first' ),
-	$toc_g( '', array( $toc_h( 'Second section', '', 'second' ) ) ),
-	$toc_h( 'Notes', 'notes-title' ),
-	$toc_h( 'Loose side title', 'side-title' ),
-	$toc_g( 'is-style-side-box', array( $toc_h( 'Margin notes', 'side-title' ) ) ),
-	$toc_g( 'is-style-side-box', array( $toc_h( 'Plain heading in a box' ) ) ),
-	$toc_g( 'is-style-side-box', array( $toc_g( '', array( $toc_h( 'Nested in a box' ) ) ) ) ),
-	$toc_h( 'Look-alike class', 'inside-title', 'third' ),
-	$toc_g( 'is-style-side-boxed', array( $toc_h( 'Look-alike box', '', 'fourth' ) ) ),
-	array(
-		'blockName'   => 'core/column',
-		'attrs'       => array( 'className' => 'extra is-style-side-box' ),
-		'innerBlocks' => array( $toc_h( 'Box on a column' ) ),
-		'innerHTML'   => '',
-	),
-);
-$toc_got = toc_ids( islamicdilemma_collect_headings( $toc_blocks ) );
-toc_check( array( 'first', 'second', 'third', 'fourth' ) === $toc_got, 'Only main-column headings are collected (' . implode( ', ', $toc_got ) . ')' );
-
-/**
- * The ids of collected headings.
- *
- * @param array $headings List of array( id, text ).
- * @return array
- */
-function toc_ids( $headings ) {
+function toc_labels( $slug ) {
+	$page = json_decode( file_get_contents( dirname( __DIR__ ) . "/content/pages/$slug.json" ), true );
 	return array_map(
-		function ( $h ) {
-			return $h[0];
+		function ( $heading ) {
+			return $heading[1];
 		},
-		$headings
+		islamicdilemma_collect_headings( parse_blocks( $page['content'] ) )
 	);
 }
 
+// Pages whose sidebar has boxes: no box title reaches the list.
+foreach ( array( 'glossary', 'reading-list', 'verse-index', 'muslim-response', 'faq' ) as $slug ) {
+	$labels = toc_labels( $slug );
+	foreach ( array( 'Margin notes', 'Read next', 'Notes' ) as $box ) {
+		toc_check( ! in_array( $box, $labels, true ), "$slug: \"$box\" is not a section" );
+	}
+}
+toc_check( array( 'Glossary' ) === toc_labels( 'glossary' ), 'glossary: its one section' );
+toc_check( array( 'Reading list' ) === toc_labels( 'reading-list' ), 'reading-list: its one section' );
+toc_check( count( toc_labels( 'muslim-response' ) ) > 5, 'muslim-response: its sections are listed' );
+
+// A built-up page: sections in order, anchors kept, side boxes, notes and level three left out.
+$GLOBALS['toc_post'] = (object) array(
+	'post_content' => '<!-- wp:columns --><div><!-- wp:column --><div>'
+		. '<!-- wp:heading {"anchor":"one"} --><h2 id="one" class="wp-block-heading">First Q 5:48</h2><!-- /wp:heading -->'
+		. '<!-- wp:heading {"level":3} --><h3 class="wp-block-heading">Inside</h3><!-- /wp:heading -->'
+		. '<!-- wp:heading --><h2 class="wp-block-heading">Second part</h2><!-- /wp:heading -->'
+		. '<!-- wp:heading {"className":"notes-title"} --><h2 class="wp-block-heading notes-title">Notes</h2><!-- /wp:heading -->'
+		. '</div><!-- /wp:column --><!-- wp:column --><div>'
+		. '<!-- wp:group {"className":"is-style-side-box"} --><div class="wp-block-group is-style-side-box">'
+		. '<!-- wp:heading {"className":"side-title"} --><h2 class="wp-block-heading side-title">Margin notes</h2><!-- /wp:heading -->'
+		. '</div><!-- /wp:group -->'
+		. '</div><!-- /wp:column --></div><!-- /wp:columns -->',
+);
+$toc = islamicdilemma_toc( array() );
+toc_check( false !== strpos( $toc, '<a href="#one">First</a><a href="#second-part">Second part</a></nav>' ), 'sections, in order, with their anchors' );
+toc_check( false === strpos( $toc, 'Margin notes' ) && false === strpos( $toc, 'Inside' ) && false === strpos( $toc, '>Notes<' ), 'no side box, level three or notes heading' );
+
+// One section is not worth a list.
+$GLOBALS['toc_post'] = (object) array( 'post_content' => '<!-- wp:heading --><h2 class="wp-block-heading">Only</h2><!-- /wp:heading --><!-- wp:heading {"className":"side-title"} --><h2 class="wp-block-heading side-title">Read next</h2><!-- /wp:heading -->' );
+toc_check( '' === islamicdilemma_toc( array() ), 'one section and a side box: no list' );
+
+// Built blocks: a box at any depth or on any block, and whole class names only.
+$toc_h = function ( $text, $class = '', $id = '' ) {
+	$html = '<h2 class="wp-block-heading' . ( $class ? ' ' . $class : '' ) . '"' . ( $id ? ' id="' . $id . '"' : '' ) . '>' . $text . '</h2>';
+	return array( 'blockName' => 'core/heading', 'attrs' => $class ? array( 'className' => $class ) : array(), 'innerBlocks' => array(), 'innerHTML' => $html );
+};
+$toc_b = function ( $name, $class, $inner ) {
+	return array( 'blockName' => $name, 'attrs' => $class ? array( 'className' => $class ) : array(), 'innerBlocks' => $inner, 'innerHTML' => '' );
+};
+$toc_ids = array_map(
+	function ( $heading ) {
+		return $heading[0];
+	},
+	islamicdilemma_collect_headings(
+		array(
+			$toc_h( 'First section', '', 'first' ),
+			$toc_b( 'core/group', '', array( $toc_h( 'Second section', '', 'second' ) ) ),
+			$toc_h( 'Loose side title', 'side-title' ),
+			$toc_b( 'core/group', 'is-style-side-box', array( $toc_h( 'Plain heading in a box' ) ) ),
+			$toc_b( 'core/group', 'is-style-side-box', array( $toc_b( 'core/group', '', array( $toc_h( 'Nested in a box' ) ) ) ) ),
+			$toc_b( 'core/column', 'extra is-style-side-box', array( $toc_h( 'Box on a column' ) ) ),
+			$toc_h( 'Look-alike class', 'inside-title', 'third' ),
+			$toc_b( 'core/group', 'is-style-side-boxed', array( $toc_h( 'Look-alike box', '', 'fourth' ) ) ),
+		)
+	)
+);
+toc_check( array( 'first', 'second', 'third', 'fourth' ) === $toc_ids, 'built blocks: only main-column headings (' . implode( ', ', $toc_ids ) . ')' );
+
+// Every stored page or post with sidebar boxes: each listed heading has its anchor on the page.
 $toc_pages = 0;
-$toc_most  = 0;
 foreach ( glob( dirname( __DIR__ ) . '/content/{pages,posts}/*.json', GLOB_BRACE ) as $toc_file ) {
-	$toc_page = json_decode( file_get_contents( $toc_file ), true );
-	$toc_html = isset( $toc_page['content'] ) ? $toc_page['content'] : '';
+	$toc_html = (string) ( json_decode( file_get_contents( $toc_file ), true )['content'] ?? '' );
 	if ( false === strpos( $toc_html, 'is-style-side-box' ) ) {
 		continue;
 	}
 	++$toc_pages;
-	$toc_slug = basename( dirname( $toc_file ) ) . '/' . basename( $toc_file, '.json' );
-	$toc_list = islamicdilemma_collect_headings( toc_parse( $toc_html ) );
-	$toc_most = max( $toc_most, count( $toc_list ) );
-	$toc_bad  = array();
-	foreach ( $toc_list as $toc_item ) {
-		if ( false === strpos( $toc_html, 'id="' . $toc_item[0] . '"' ) ) {
-			$toc_bad[] = $toc_item[0];
-		}
+	foreach ( islamicdilemma_collect_headings( parse_blocks( $toc_html ) ) as $toc_item ) {
+		toc_check( false !== strpos( $toc_html, 'id="' . $toc_item[0] . '"' ), basename( $toc_file, '.json' ) . ': "' . $toc_item[1] . '" has an anchor' );
 	}
-	toc_check( ! $toc_bad, $toc_slug . ': ' . count( $toc_list ) . ' headings, each with an id on the page' . ( $toc_bad ? ' (missing: ' . implode( ', ', $toc_bad ) . ')' : '' ) );
 }
-toc_check( $toc_pages >= 3, "Stored pages with sidebar boxes were checked ({$toc_pages})" );
-toc_check( $toc_most >= 2, "At least one of them still gets an On this page list ({$toc_most} headings at most)" );
+toc_check( $toc_pages >= 3, "stored pages with sidebar boxes were checked ($toc_pages)" );
 
-echo $toc_fail ? "\n{$toc_fail} failed\n" : "\nAll passed\n";
+echo $toc_fail ? "$toc_fail failed\n" : "All passed\n";
 exit( $toc_fail ? 1 : 0 );
