@@ -41,6 +41,8 @@ jobs:
         run: php tests/endmark-test.php
       - name: Read more gate
         run: php tests/read-more-test.php
+      - name: On this page list
+        run: php tests/toc-test.php
   javascript:
     runs-on: ubuntu-latest
     steps:

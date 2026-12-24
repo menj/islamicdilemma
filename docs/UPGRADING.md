@@ -27,6 +27,10 @@ wp option update islamicdilemma_remove_other_tags 0
 
 ## Notes by version
 
+### To 1.7.4
+
+Upload `inc/content/shortcodes.php` or the whole theme, then clear any page cache. Nothing else needs doing.
+
 ### To 1.7.3
 
 Upload `assets/css/theme.css` or the whole theme, then clear any page or CDN cache so visitors get the new stylesheet.
