@@ -13,3 +13,12 @@ The terms used in these works are explained in the [glossary](/glossary/).
 The works below are the ones this site relies on most. They are listed with a note on what each is for; the fuller annotated bibliography, with links to online sources, is on [Sources and scholarship](/resources/).
 
 ::shortcode [islamicdilemma_reading_list]
+
+===sidebar===
+# Margin notes
+Use: Type a word, or choose a category to narrow the list.
+Missing a work? Ask through the [contact form](/contact/).
+# Read next
+[Glossary](/glossary/)
+[Sources and scholarship](/resources/)
+[Frequently asked questions](/faq/)

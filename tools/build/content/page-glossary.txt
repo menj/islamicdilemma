@@ -8,6 +8,15 @@ order: 18
 
 Type in the box to search, or pick a category. The books and articles behind these entries are on the [reading list](/reading-list/).
 
-## Terms {#glossary}
+## Glossary {#glossary}
 
 ::shortcode [islamicdilemma_glossary]
+
+===sidebar===
+# Margin notes
+Use: Type a word, or choose a category to narrow the list. Select a term to open its page.
+Missing a term? Ask through the [contact form](/contact/).
+# Read next
+[Reading list](/reading-list/)
+[Sources and scholarship](/resources/)
+[Frequently asked questions](/faq/)
