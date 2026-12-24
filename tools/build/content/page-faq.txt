@@ -28,6 +28,8 @@ order: 14
 
 ::q Does Q 15:9 not mean God protects all scripture? | It says He will guard "the Reminder", the Qur'an. For earlier books the Qur'an says the scholars were *entrusted* with them {Q 5:44}. See [Does the Qur'an's preservation depend on "none can change His words"?](/does-quran-15-9-depend-on-6-115/)
 
+::q If the Qur'an is guardian over the earlier books, did it fail by letting them be changed? | No. The early commentators explain *muhaymin* as witness, trustee and judge, and the Qur'an says the keeping of the earlier books was given to their own scholars {Q 5:44}. A guardian in this sense rules on what those books hold, and it can do so because its own text is the one God guards {Q 15:9}. See [What does Qur'an 5:48 actually confirm?](/what-does-quran-5-48-confirm/#muhaymin)
+
 ## About the Bible {#bible}
 
 ::q Do Muslims say the Bible is entirely corrupted? | No. Classical scholars mostly located corruption in meaning, read the Bible through the Qur'an as the criterion, and quoted what agreed with it. See [What classical Muslim scholars actually said about taḥrīf](/what-classical-muslim-scholars-said-about-tahrif/).
