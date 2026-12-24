@@ -1,7 +1,7 @@
 type: post
 slug: every-verse-on-gospel
 title: Every verse on the Gospel, read in full
-excerpt: Advocates of the Islamic Dilemma list every Qur'anic reference to the Gospel and say each one affirms it. Read in full, every one affirms the Gospel given to Jesus, and none describes the New Testament.
+excerpt: What is the Gospel in Islam? Advocates of the Islamic Dilemma say every Qur'anic reference to it affirms their Bible. Read in full, every one affirms the Gospel given to Jesus, and none describes the New Testament.
 category: Qur'anic Studies
 tags: injil, q 5:46, qur'anic exegesis
 date: 2026-10-24

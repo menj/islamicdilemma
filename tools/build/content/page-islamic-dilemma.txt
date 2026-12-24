@@ -6,6 +6,8 @@ order: 1
 
 !lead The Islamic Dilemma is an argument Christian apologists put to Muslims: if the Gospel is sound, the Qur'an contradicts it, and if the Gospel is corrupted, the Qur'an was wrong to affirm it. Either way, they conclude, Islam is false. This page explains it as its advocates present it, in their order and with their verses, before the [Muslim response](/muslim-response/) examines it.
 
+It also goes by other names, among them the Muslim dilemma and the Qur'anic dilemma. The argument is the same.
+
 A reply is only worth reading if it answers the argument as its opponents make it. Where we think a step is weak, we say so only in the margin, and the page itself is meant to be a version of the argument its own advocates would recognise.
 
 ## Why this page exists {#why}
