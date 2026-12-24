@@ -3,7 +3,7 @@ Contributors: islamicdilemma
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.7.3
+Stable tag: 1.7.5
 Version: 1.7.3
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -148,6 +148,12 @@ Browsers ask for /favicon.ico at the top of the domain, such as example.com/favi
 
 == Upgrade Notice ==
 
+= 1.7.5 =
+Upload the theme and clear any page cache. Current pages show the same On this page list as in 1.7.4.
+
+= 1.7.4 =
+Upload the theme and clear any page cache. The On this page list no longer shows the sidebar box titles.
+
 = 1.7.3 =
 Upload the theme and clear any page cache. The hero title and excerpt line up with the breadcrumb and byline.
 
@@ -221,6 +227,12 @@ Nothing to do. Articles and pages gain a key points box, a reading progress bar,
 Documentation only: no new feature or content. As after any update, the error pages are rewritten once.
 
 == Changelog ==
+
+= 1.7.5 =
+* The On this page list leaves out every heading inside a sidebar box, not only the box titles, and keeps a section whose class only looks like a box title.
+
+= 1.7.4 =
+* The On this page list shows only the sections of the page. It no longer lists the sidebar boxes, such as Margin notes and Read next.
 
 = 1.7.3 =
 * The hero title and excerpt start at the same left edge as the breadcrumb and byline on every post and page.

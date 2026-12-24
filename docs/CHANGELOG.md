@@ -2,6 +2,23 @@
 
 Every release of the Islamic Dilemma theme, newest first. The version at the top matches `style.css` and the Stable tag in `docs/readme.txt`, which keeps a short form of the latest entries.
 
+## 1.7.5 (2026-12-24)
+
+The On this page list reads the sidebar boxes as boxes.
+
+- Fixed: the list now leaves out every heading inside a sidebar box, at any depth and on any block with the box style. Before, it left out only headings styled as box titles, so a plain heading placed in a box still reached the list.
+- Fixed: box and title classes are matched as whole names. A heading with a class that only contains one, such as `inside-title`, stays in the list, and a block styled `is-style-side-boxed` is not taken for a box.
+- Changed: `tests/toc-test.php` adds these cases and checks every stored page with sidebar boxes for list entries without an anchor on the page.
+- No current page changes: every stored box title already carries the title class, and every stored box is a group.
+
+## 1.7.4 (2026-12-24)
+
+The On this page list keeps to the page.
+
+- Fixed: the On this page list in the sidebar named the sidebar's own boxes, such as Margin notes and Read next, and their links went nowhere. It now lists only the sections of the page. On the glossary, the reading list and the verse index, which have fewer than two sections, the list no longer appears.
+- Added: `tests/toc-test.php`, run in CI, which checks the list against the stored pages.
+- Changed: the page sources for the glossary, the reading list, the resources page, the verse index and the full reply now match their stored pages, so a full content rebuild changes nothing. A new source key, `dropcap: no`, keeps the automatic drop cap off an opening paragraph.
+
 ## 1.7.3 (2026-12-24)
 
 The page hero lines up.

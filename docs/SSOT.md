@@ -1,6 +1,6 @@
 # Islamic Dilemma: single source of truth
 
-Version 1.7.3. This file holds the fixed facts of the theme and the rules every change follows. On a matter of fact it wins over every other file in the repository. `.claude/FARUQI.md` holds the principle these facts serve; if the two ever pull apart, stop and ask the owner.
+Version 1.7.5. This file holds the fixed facts of the theme and the rules every change follows. On a matter of fact it wins over every other file in the repository. `.claude/FARUQI.md` holds the principle these facts serve; if the two ever pull apart, stop and ask the owner.
 
 ## Identity
 
@@ -184,7 +184,7 @@ These are stored in live databases or `.htaccess` files. A rename would lose dat
 
 ## Article page
 
-The single and page templates keep this order: breadcrumbs, title, deck, meta row (byline, published date, "Updated" date only when it differs by a day or more, reading time), key points, text, tags, author box, next step. Articles keep the sidebar with "On this page" and "Related reading".
+The single and page templates keep this order: breadcrumbs, title, deck, meta row (byline, published date, "Updated" date only when it differs by a day or more, reading time), key points, text, tags, author box, next step. Articles keep the sidebar with "On this page" and "Related reading". "On this page" lists the main column's H2 sections only, never a sidebar box title (`side-title`) or the notes heading.
 
 - The content sync and the image batches move an item's modified date only when its title, excerpt or text changes (since 1.4.9). Saves in the editor move it as WordPress does. The Article `dateModified` reads the same date.
 - The next step offers only keep reading, check the sources and ask a question. Never a price, a buy button or sign-up wording.

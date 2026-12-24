@@ -9,7 +9,7 @@ order: 5
 ## Reader tools {#tools}
 
 - [Frequently asked questions](/faq/): short, sourced answers.
-- [Glossary and reading list](/glossary-and-reading-list/): every term in a line, and the scholarship behind the site, both searchable.
+- [Glossary](/glossary/): every term in a line, and the scholarship behind the site, both searchable.
 - [Verse index](/verse-index/): every verse cited on the site, with links to the pages that discuss it.
 - [The Qur'an manuscript timeline](/quran-manuscript-timeline/): from revelation to print.
 - [Jesus in the Gospels and the Qur'an, side by side](/jesus-in-gospels-and-quran/).
