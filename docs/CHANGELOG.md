@@ -2,6 +2,12 @@
 
 Every release of the Islamic Dilemma theme, newest first. The version at the top matches `style.css` and the Stable tag in `docs/readme.txt`, which keeps a short form of the latest entries.
 
+## 1.7.3 (2026-12-24)
+
+The page hero lines up.
+
+- Fixed: in the navy hero of every post and page, the title and excerpt start at the same left edge as the breadcrumb, the category and the byline. WordPress centred the two narrower blocks, which set the title and the excerpt in from the rest. The fix in 1.7.2 set their margin to zero instead, which pushed them past the left edge.
+
 ## 1.7.2 (2026-12-24)
 
 Tags in lower case, and a sync that copes with them.
