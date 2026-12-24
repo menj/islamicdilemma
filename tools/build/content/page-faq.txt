@@ -8,13 +8,13 @@ order: 14
 
 ## About the argument {#argument}
 
-::q What is the Islamic Dilemma? | It is an argument that Islam contradicts itself: if the Gospel is reliable, the Qur'an is refuted by it; if the Gospel is corrupt, the Qur'an wrongly affirmed it. It is set out fairly on [Understanding the Islamic Dilemma](/islamic-dilemma/) and answered on [The Islamic Dilemma, answered in full](/muslim-response/).
+::q What is the Islamic Dilemma? | It is an argument that Islam contradicts itself: if the Gospel is reliable, the Qur'an is refuted by it; if the Gospel is corrupt, the Qur'an wrongly affirmed it. It is set out fairly on [What is the Islamic Dilemma?](/islamic-dilemma/) and answered on [The Islamic Dilemma, answered in full](/muslim-response/).
 
 ::q Why is it called a dilemma? | A dilemma offers two options, each leading to the same conclusion. This one says the Bible is either preserved or corrupted, and that either way the Qur'an fails. The reply is that it leaves out a third option, the one the Qur'an itself states.
 
 ::q Who came up with the Islamic Dilemma? | In English, Sam Shamoun set it out on the Answering Islam website, and David Wood put it into the form of a syllogism in his videos and on his platforms. [Two standards](/two-standards-method-behind-dilemma/) examines the method of their material.
 
-::q Is the Islamic Dilemma a good argument? | No. Even a sound version would only show a problem in how Muslims describe the Bible. And this one is unsound: it depends on four substitutions the Qur'an never makes, set out in [Which Bible?](/which-bible-one-gospel-many-canons/).
+::q Is the Islamic Dilemma a good argument? | No. Even a sound version would only show a problem in how Muslims describe the Bible. And this one is unsound: it depends on four substitutions the Qur'an never makes, set out in [Which Bible?](/which-bible-one-gospel-many-canons/). See also [how the first generation of Muslims read Q 5:48](https://bismikaallahuma.org/islamic-dilemma/).
 
 ## About the verses {#verses}
 
@@ -75,5 +75,5 @@ order: 14
 Format: Short answers, each with a link to the full case.
 Not found? Use the [contact form](/contact/).
 # Read next
-[Understanding the Islamic Dilemma](/islamic-dilemma/)
+[What is the Islamic Dilemma?](/islamic-dilemma/)
 [The Islamic Dilemma, answered in full](/muslim-response/)

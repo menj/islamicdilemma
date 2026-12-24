@@ -2,6 +2,16 @@
 
 Every release of the Islamic Dilemma theme, newest first. The version at the top matches `style.css` and the Stable tag in `docs/readme.txt`, which keeps a short form of the latest entries.
 
+## 1.7.6 (2026-12-24)
+
+The pages answer the questions people search for.
+
+- Changed: "Understanding the Islamic Dilemma" is titled "What is the Islamic Dilemma?" and its first lines give both halves of the argument and its conclusion. The address stays `/islamic-dilemma/`.
+- Changed: "The verses of the dilemma, word by word" is titled "The Islamic Dilemma verses, word by word", with the title tag "Islamic Dilemma verses". The address stays the same.
+- Changed: the FAQ asks "Is the Islamic Dilemma a good argument?" and "What does Injīl mean in the Qur'an?", and the first answer links to a companion article on how the first generation of Muslims read Q 5:48.
+- Changed: the page on the argument gives its other names, and "Every verse on the Gospel, read in full" has the title tag "The Gospel in Islam".
+- Changed: links to the renamed page and article use the new titles.
+
 ## 1.7.5 (2026-12-24)
 
 The On this page list reads the sidebar boxes as boxes.

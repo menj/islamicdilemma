@@ -27,6 +27,12 @@ wp option update islamicdilemma_remove_other_tags 0
 
 ## Notes by version
 
+### To 1.7.6
+
+Upload the whole theme, open any admin page, then clear any page or CDN cache. Three pages (What is the Islamic Dilemma?, the FAQ and the resources page) and two articles (the word-by-word verses and every verse on the Gospel) update on the next visit. No address changes. A page edited in WordPress keeps its own text; compare it with the theme's copy under Appearance, Theme content.
+
+One FAQ answer links to `https://bismikaallahuma.org/islamic-dilemma/`, which is scheduled for 25 December 2026 at 15:00 Kuala Lumpur time. Upload after that article is public.
+
 ### To 1.7.5
 
 Upload `inc/content/shortcodes.php` or the whole theme, then clear any page cache. Nothing else needs doing, and current pages show the same list as before.

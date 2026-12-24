@@ -3,8 +3,8 @@ Contributors: islamicdilemma
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.7.5
-Version: 1.7.3
+Stable tag: 1.7.6
+Version: 1.7.6
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Template: twentytwentyfive
@@ -148,6 +148,9 @@ Browsers ask for /favicon.ico at the top of the domain, such as example.com/favi
 
 == Upgrade Notice ==
 
+= 1.7.6 =
+Upload the theme and open any admin page. Three pages and two articles update by themselves; clear any page cache afterwards.
+
 = 1.7.5 =
 Upload the theme and clear any page cache. Current pages show the same On this page list as in 1.7.4.
 
@@ -227,6 +230,9 @@ Nothing to do. Articles and pages gain a key points box, a reading progress bar,
 Documentation only: no new feature or content. As after any update, the error pages are rewritten once.
 
 == Changelog ==
+
+= 1.7.6 =
+* The page on the argument is titled "What is the Islamic Dilemma?" and opens with the answer. Two FAQ questions are reworded, and the word-by-word article names the Islamic Dilemma in its title.
 
 = 1.7.5 =
 * The On this page list leaves out every heading inside a sidebar box, not only the box titles, and keeps a section whose class only looks like a box title.
