@@ -2,6 +2,12 @@
 
 Every release of the Islamic Dilemma theme, newest first. The version at the top matches `style.css` and the Stable tag in `docs/readme.txt`, which keeps a short form of the latest entries.
 
+## 1.7.7 (2026-12-24)
+
+The external readings are shown once.
+
+- Fixed: "Perspectives from other writers" appeared on both the homepage and the first Enrichment page. It now appears on the Enrichment page only. The homepage keeps its research collections.
+
 ## 1.7.6 (2026-12-24)
 
 The pages answer the questions people search for.
