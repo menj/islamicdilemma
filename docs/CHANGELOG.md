@@ -6,7 +6,7 @@ Every release of the Islamic Dilemma theme, newest first. The version at the top
 
 The "On this page" list keeps to the main text.
 
-- Fixed: the "On this page" list left out only the notes heading, so it also named the titles of the sidebar boxes, such as "Margin notes" and "Read next". Those links led nowhere, because the boxes carry no anchor. The list now leaves out every heading inside a sidebar box and every heading styled as a box title.
+- Fixed: the "On this page" list left out only the notes heading, so it also named the titles of the sidebar boxes, such as "Margin notes" and "Read next". Those links led nowhere, because the boxes carry no anchor. The list now leaves out every heading inside a sidebar box and every heading styled as a box title. It matches these classes as whole names, so a class that only contains one, such as `inside-title`, is kept.
 - Added: `tests/toc-test.php` checks the heading collector, and checks every stored page with sidebar boxes for list entries that point to a missing anchor. It runs in CI.
 
 ## 1.7.3 (2026-12-24)

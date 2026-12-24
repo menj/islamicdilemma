@@ -86,9 +86,17 @@ $toc_blocks = array(
 	$toc_g( 'is-style-side-box', array( $toc_h( 'Margin notes', 'side-title' ) ) ),
 	$toc_g( 'is-style-side-box', array( $toc_h( 'Plain heading in a box' ) ) ),
 	$toc_g( 'is-style-side-box', array( $toc_g( '', array( $toc_h( 'Nested in a box' ) ) ) ) ),
+	$toc_h( 'Look-alike class', 'inside-title', 'third' ),
+	$toc_g( 'is-style-side-boxed', array( $toc_h( 'Look-alike box', '', 'fourth' ) ) ),
+	array(
+		'blockName'   => 'core/column',
+		'attrs'       => array( 'className' => 'extra is-style-side-box' ),
+		'innerBlocks' => array( $toc_h( 'Box on a column' ) ),
+		'innerHTML'   => '',
+	),
 );
 $toc_got = toc_ids( islamicdilemma_collect_headings( $toc_blocks ) );
-toc_check( array( 'first', 'second' ) === $toc_got, 'Only main-column headings are collected (' . implode( ', ', $toc_got ) . ')' );
+toc_check( array( 'first', 'second', 'third', 'fourth' ) === $toc_got, 'Only main-column headings are collected (' . implode( ', ', $toc_got ) . ')' );
 
 /**
  * The ids of collected headings.
