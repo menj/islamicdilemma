@@ -27,6 +27,10 @@ wp option update islamicdilemma_remove_other_tags 0
 
 ## Notes by version
 
+### To 1.7.4
+
+Upload `inc/content/shortcodes.php` or the whole theme, then clear any page or CDN cache. Nothing else changes. On the glossary, the reading list and the verse index, the On this page box no longer appears: each has fewer than two sections once the sidebar box titles are left out.
+
 ### To 1.7.3
 
 Upload `assets/css/theme.css` or the whole theme, then clear any page or CDN cache so visitors get the new stylesheet.

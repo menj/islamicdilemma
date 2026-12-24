@@ -47,6 +47,7 @@ php tests/bible-links-test.php
 php tests/academic-test.php
 php tests/endmark-test.php
 php tests/read-more-test.php
+php tests/toc-test.php
 php tools/build/error_pages.php --check
 find assets blocks tools tests -name '*.js' -print0 | xargs -0 -n1 node --check
 node tests/search-overlay.js        # needs Playwright and Chromium
@@ -131,7 +132,7 @@ The contact form posts to `admin-post.php` (`islamicdilemma_contact`). It uses a
 
 ### Article parts
 
-The single and page templates run, top to bottom: breadcrumbs, title, deck (the excerpt), the meta row (byline, published date, "Updated" date, reading time), the key points box, the text, the tags, the author box and the next step. On articles the sidebar holds "On this page" (from the H2 headings, two or more) and "Related reading".
+The single and page templates run, top to bottom: breadcrumbs, title, deck (the excerpt), the meta row (byline, published date, "Updated" date, reading time), the key points box, the text, the tags, the author box and the next step. On articles the sidebar holds "On this page" (from the main column's H2 headings, two or more; sidebar box titles and the notes heading are left out) and "Related reading".
 
 - The "Updated" date is a Post Date block with `displayType` set to `modified`. `islamicdilemma_updated_date()` drops it unless the change falls on a later day than the publication. The date is `post_modified`, which the content sync moves only when an item's text changes (see Content sync), so the line, the Article `dateModified` and `article:modified_time` always agree.
 - Key points (`blocks/answer-box`) read `_islamicdilemma_key_points`, typed in the Key points meta box. Empty, the block prints nothing.
