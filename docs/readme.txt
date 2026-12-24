@@ -3,8 +3,8 @@ Contributors: islamicdilemma
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.7.1
-Version: 1.7.1
+Stable tag: 1.7.2
+Version: 1.7.2
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Template: twentytwentyfive
@@ -148,6 +148,9 @@ Browsers ask for /favicon.ico at the top of the domain, such as example.com/favi
 
 == Upgrade Notice ==
 
+= 1.7.2 =
+Upload the whole theme. Post tags are now lower case and shared between posts, and a deleted theme tag returns to its posts on the next sync.
+
 = 1.7.1 =
 The Read Full Article button now uses the theme's colours and shape unless you chose another scheme.
 
@@ -215,6 +218,9 @@ Nothing to do. Articles and pages gain a key points box, a reading progress bar,
 Documentation only: no new feature or content. As after any update, the error pages are rewritten once.
 
 == Changelog ==
+
+= 1.7.2 =
+* Post tags are lower case, at most six to a post, and shared between posts. A deleted theme tag is recreated and given back to its posts. The article title lines up with the byline.
 
 = 1.7.1 =
 * The read more gate has a Theme colour scheme, now the default: the theme's gold pill button on a paper fade.

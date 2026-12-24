@@ -2,6 +2,17 @@
 
 Every release of the Islamic Dilemma theme, newest first. The version at the top matches `style.css` and the Stable tag in `docs/readme.txt`, which keeps a short form of the latest entries.
 
+## 1.7.2 (2026-12-24)
+
+Tags in lower case, and a sync that copes with them.
+
+- Changed: post tags are in lower case, and no post has more than six. Glossary entries keep their own spelling, the build matches tags to entries without regard to case, and tag chips show in lower case.
+- Changed: fifteen posts reuse tags that other posts share. Tags that named only one secondary reference on a single post are gone, so each tag archive lists more than one article.
+- Fixed: a theme tag deleted on the site is recreated and given back to its posts again. The sync compared tag names with case, so after the change to lower case it recreated the tag but attached it to nothing.
+- Fixed: a post whose tags are already right is no longer written again on every sync because a tag name differs only in case.
+- Fixed: the article title and excerpt line up with the left edge of the breadcrumb and byline.
+- Changed: two taḥrīf posts compare their page references for ʿAbd al-Jabbār, Ibn Ḥazm, al-Ṭūfī and Ibn Taymiyya with a research workbook. Claims it does not confirm stay marked unconfirmed, the al-Juwaynī passage is noted as a lost text, and the two al-Qurṭubīs are told apart.
+
 ## 1.7.1 (2026-12-18)
 
 The read more gate wears the theme.

@@ -27,6 +27,10 @@ wp option update islamicdilemma_remove_other_tags 0
 
 ## Notes by version
 
+### To 1.7.2
+
+Upload the whole theme and let the next sync run. Theme posts take their new tags, in lower case and shared between posts. Tags the theme no longer uses stay on the site unless tag cleanup is switched on.
+
 ### To 1.7.1
 
 Upload the whole theme. The read more gate's default scheme is now Theme (the gold button). If you saved the Reading settings before, your chosen scheme is kept; pick Theme under Appearance, Theme content, Reading, Colours to change.

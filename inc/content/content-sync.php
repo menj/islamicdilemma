@@ -401,8 +401,9 @@ function islamicdilemma_post_matches_item( $post, $item, $cats ) {
 	if ( is_wp_error( $names ) ) {
 		return false;
 	}
-	$want = array_map( 'strval', (array) ( $item['tags'] ?? array() ) );
-	$have = array_map( 'strval', $names );
+	// Tag names are compared without regard to case: posts list them in lower case, terms keep the glossary's spelling.
+	$want = array_map( 'mb_strtolower', array_map( 'strval', (array) ( $item['tags'] ?? array() ) ) );
+	$have = array_map( 'mb_strtolower', array_map( 'strval', $names ) );
 	sort( $want );
 	sort( $have );
 	return $want === $have;
@@ -486,9 +487,17 @@ function islamicdilemma_restore_new_tags( $items, $registry ) {
 	if ( ! $new ) {
 		return;
 	}
+	// Posts name their tags in lower case while terms keep the glossary's spelling, so match without regard to case.
+	$by_lower = array_combine( array_map( 'mb_strtolower', $new ), $new );
 	foreach ( $items as $key => $item ) {
 		$post_id = $registry[ $key ] ?? 0;
-		$names   = array_values( array_intersect( (array) ( $item['tags'] ?? array() ), $new ) );
+		$names   = array();
+		foreach ( (array) ( $item['tags'] ?? array() ) as $tag ) {
+			$lower = mb_strtolower( (string) $tag );
+			if ( isset( $by_lower[ $lower ] ) ) {
+				$names[] = $by_lower[ $lower ];
+			}
+		}
 		if ( $post_id && $names && 'trash' !== get_post_status( $post_id ) ) {
 			wp_set_object_terms( $post_id, $names, 'post_tag', true );
 		}
