@@ -421,6 +421,10 @@ add_shortcode( 'islamicdilemma_editorial', 'islamicdilemma_editorial' );
  * The external readings appear on the Enrichment archive only, never here as well.
  */
 function islamicdilemma_editorial_home() {
-	return is_front_page() ? '<div class="id-editorial">' . islamicdilemma_editorial_collections() . '</div>' : '';
+	if ( ! is_front_page() ) {
+		return '';
+	}
+	$collections = islamicdilemma_editorial_collections();
+	return '' === $collections ? '' : '<div class="id-editorial">' . $collections . '</div>';
 }
 add_shortcode( 'islamicdilemma_editorial_home', 'islamicdilemma_editorial_home' );

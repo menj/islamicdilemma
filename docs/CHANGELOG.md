@@ -7,6 +7,7 @@ Every release of the Islamic Dilemma theme, newest first. The version at the top
 The external readings are shown once.
 
 - Fixed: "Perspectives from other writers" appeared on both the homepage and the first Enrichment page. It now appears on the Enrichment page only. The homepage keeps its research collections.
+- Fixed: when no research collection resolves, the homepage shortcode prints nothing, where it would have left an empty editorial box.
 
 ## 1.7.6 (2026-12-24)
 
