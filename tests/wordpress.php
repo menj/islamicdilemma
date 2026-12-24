@@ -222,7 +222,7 @@ id_check( is_array( $id_person ) && 'https://menj.bio' === $id_person['url'] && 
 
 id_go_to( '' );
 $home_readings = islamicdilemma_editorial_home();
-id_check( false !== strpos( $home_readings, 'The Bible Cooks the Islamic Dilemma' ), 'Homepage links to the attributed external readings' );
+id_check( false === strpos( $home_readings, 'Perspectives from other writers' ) && false !== strpos( $home_readings, 'Research collections' ), 'Homepage shows the collections and leaves the external readings to the Enrichment archive' );
 id_check( false !== strpos( islamicdilemma_focus(), 'what-does-quran-5-48-confirm' ), 'Focus navigation resolves published posts' );
 $external = islamicdilemma_external_readings();
 id_check( 4 === substr_count( $external, 'Read original' ) && 2 === substr_count( $external, 'C. L. Edwards' ) && false !== strpos( $external, 'Ijaz Ahmad' ) && false !== strpos( $external, 'Islamic Awareness' ), 'Four external readings retain their authorship and source links' );
