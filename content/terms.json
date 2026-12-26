@@ -83,6 +83,13 @@
    "definition": "A verse of the Qur'an; also a sign."
   },
   {
+   "slug": "blasphemy",
+   "name": "blasphemy",
+   "type": "term",
+   "category": "Bible and text",
+   "definition": "Speech that insults God or what is His. In Acts 6 the charge covers words against Moses, the Temple and the Law."
+  },
+  {
    "slug": "canon",
    "name": "Canon",
    "arabic": "",
@@ -129,6 +136,13 @@
    "category": "Hadith",
    "type": "term",
    "definition": "Weak: a hadith with a defect in its chain or text."
+  },
+  {
+   "slug": "daniel-7",
+   "name": "Daniel 7",
+   "type": "verse",
+   "category": "Bible and text",
+   "definition": "The vision of one like a son of man who comes with the clouds, is presented before the Ancient of Days and receives a kingdom."
   },
   {
    "slug": "david-wood",
@@ -825,6 +839,13 @@
    "related": [
     "ibn-ishaq"
    ]
+  },
+  {
+   "slug": "son-of-man",
+   "name": "Son of Man",
+   "type": "term",
+   "category": "Bible and text",
+   "definition": "The title Jesus uses of himself in the Gospels. In Daniel 7 one like a son of man is brought before God and given dominion."
   },
   {
    "slug": "suhuf",

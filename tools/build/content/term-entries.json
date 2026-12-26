@@ -928,5 +928,8 @@
   "category": "Qur'an",
   "type": "term",
   "definition": "The standard copy made under ʿUthmān around 650 CE, from which copies were sent to the major cities."
- }
+ },
+ {"name": "blasphemy", "slug": "blasphemy", "type": "term", "category": "Bible and text", "definition": "Speech that insults God or what is His. In Acts 6 the charge covers words against Moses, the Temple and the Law."},
+ {"name": "Son of Man", "slug": "son-of-man", "type": "term", "category": "Bible and text", "definition": "The title Jesus uses of himself in the Gospels. In Daniel 7 one like a son of man is brought before God and given dominion."},
+ {"name": "Daniel 7", "slug": "daniel-7", "type": "verse", "category": "Bible and text", "definition": "The vision of one like a son of man who comes with the clouds, is presented before the Ancient of Days and receives a kingdom."}
 ]

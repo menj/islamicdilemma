@@ -27,6 +27,10 @@ wp option update islamicdilemma_remove_other_tags 0
 
 ## Notes by version
 
+### To 1.13.0
+
+Upload the whole folder and open any admin page. The new article is added and the earlier one on Jesus updates, unless you have edited it. Clear any page cache.
+
 ### To 1.12.0
 
 Upload the whole folder, including `inc/presentation/finish.php`, `assets/css/finish.css`, `assets/js/running-head.js` and `parts/footer.html`. If the PHP file is missing, visitors see the "Back shortly" page. If you have edited the footer in the Site Editor, your version stays and the new typeface line does not appear. No content or settings change. Clear any page cache.

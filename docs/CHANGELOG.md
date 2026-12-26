@@ -2,6 +2,13 @@
 
 Every release of the Islamic Dilemma theme, newest first. The version at the top matches `style.css` and the Stable tag in `docs/readme.txt`, which keeps a short form of the latest entries.
 
+## 1.13.0 (2026-12-26)
+
+One new article, on the charge of blasphemy.
+
+- Added: "Why was Jesus accused of blasphemy? The trial and the stoning of Stephen compared", with three glossary entries (blasphemy, Son of Man, Daniel 7).
+- Changed: "Did Jesus claim to be God?" adds the charge against Stephen and John 12:44, and links to the new article.
+
 ## 1.12.0 (2026-12-26)
 
 The header, footer, tables and citation box join the journal design, and articles print cleanly.

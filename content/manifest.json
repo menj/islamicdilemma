@@ -45,6 +45,7 @@
   "posts/hebrew-bible-before-masoretic-text.json",
   "posts/is-quran-human-book-full-of-errors.json",
   "posts/injil-where-is-it.json",
+  "posts/why-was-jesus-accused-of-blasphemy.json",
   "posts/did-jesus-claim-to-be-god.json",
   "posts/judge-by-it-uphold-it.json",
   "posts/beyond-gospels-do-letters-call-jesus-god.json",
@@ -112,7 +113,7 @@
   "posts/hebrew-bible-before-masoretic-text.json": "b96e4cb3f05dfc0f6956c04d3923f37f",
   "posts/is-quran-human-book-full-of-errors.json": "277ddf3a360b33f235df30b948737632",
   "posts/injil-where-is-it.json": "c65bd3004fc3e9a0875c50ecdac9acb0",
-  "posts/did-jesus-claim-to-be-god.json": "74e0ff6823a64c3222a1f912b41ada70",
+  "posts/did-jesus-claim-to-be-god.json": "16d7df1b4d539d5289dab16b331c5e73",
   "posts/judge-by-it-uphold-it.json": "7987d6b35e44c9e5512fa1021a5773ae",
   "posts/beyond-gospels-do-letters-call-jesus-god.json": "b4e154c0d1bfd90a4b1f35b8dbd64234",
   "posts/what-new-testament-manuscripts-can-and-cannot-show.json": "9111f810bc20e96746a2ff68c0b2445e",
@@ -132,7 +133,8 @@
   "posts/two-standards-method-behind-dilemma.json": "876139f2dfc47c8507553bb75b391787",
   "posts/which-bible-one-gospel-many-canons.json": "6475b7fd59ef1c944b5d930eafa1efc3",
   "posts/verses-of-dilemma-word-by-word.json": "dc7a0845778f786d5d896483d8e328c0",
-  "terms.json": "b6d14ed6320098d18b55a12305cc9455",
-  "settings.json": "ee88faf061773ac477e32b4fe409abf4"
+  "terms.json": "d7bd6730c27e0cf9979691b0660aed3e",
+  "settings.json": "ee88faf061773ac477e32b4fe409abf4",
+  "posts/why-was-jesus-accused-of-blasphemy.json": "d602f2a01a6d5de8288bcbc315c91e45"
  }
 }

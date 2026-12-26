@@ -6,7 +6,7 @@ The Twenty Twenty-Five child theme behind islamicdilemma.info. This file is for 
 
 | Item | Value |
 |---|---|
-| Version | 1.12.0 (`style.css`; `ISLAMICDILEMMA_VERSION` reads it) |
+| Version | 1.13.0 (`style.css`; `ISLAMICDILEMMA_VERSION` reads it) |
 | Parent | Twenty Twenty-Five, which must stay installed |
 | WordPress | 6.7 or later, tested on 7.1 |
 | PHP | 8.4 or later; CI runs 8.4 and 8.5 |
