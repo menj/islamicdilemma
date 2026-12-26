@@ -37,6 +37,7 @@ $islamicdilemma_files = array(
 	'/inc/content/citepress.php',
 	'/inc/content/endmark.php',
 	'/inc/presentation/progress.php',
+	'/inc/presentation/journal.php',
 	'/inc/content/content-sync.php',
 	'/inc/content/supersede.php',
 	'/inc/content/content-admin.php',

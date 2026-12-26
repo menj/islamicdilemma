@@ -2,6 +2,18 @@
 
 Every release of the Islamic Dilemma theme, newest first. The version at the top matches `style.css` and the Stable tag in `docs/readme.txt`, which keeps a short form of the latest entries.
 
+## 1.11.0 (2026-12-26)
+
+The home page, article lists and glossary are set like a journal.
+
+- Added: `inc/presentation/journal.php` and `assets/css/journal.css`.
+- Changed: the hero and inner page headers have a square base closed by a double gold rule. The hero introduction is set in italic.
+- Changed: the home page sections lose their rounded cards for ruled columns and rows.
+- Changed: recent articles and archive lists read as a contents page, with the category and date or reading time beside each title.
+- Changed: on the Enrichment page, the featured and category lists are ruled rows with small pictures.
+- Changed: the glossary is set as a dictionary with a divider for each letter. Entries that start with ʿayn or hamza now file under their first letter.
+- Added: `tests/journal-test.php`, and a check that the letters follow the glossary filter.
+
 ## 1.10.0 (2026-12-26)
 
 Articles are set like pages of a journal.

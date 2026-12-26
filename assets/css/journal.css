@@ -1,0 +1,90 @@
+/* The journal layer outside single articles (inc/presentation/journal.php): hero, inner page headers,
+   home sections, article lists and the glossary. Loaded after theme.css and mobile.css. */
+
+/* ---------- Hero and inner page headers: square, closed by a double gold rule ---------- */
+.hero, .pagehero { position: relative; border-radius: 0; }
+.hero { padding-bottom: 96px !important; }
+.pagehero { padding-bottom: 72px !important; }
+.hero::after, .pagehero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 10px; height: 3px; border-block: 1px solid var(--id-gold); }
+.hero .lede { max-width: 46ch; font-family: var(--id-prose); font-style: italic; font-size: 1.32rem; line-height: 1.6; }
+.hero .argument { border-radius: 0; outline: 1px solid color-mix(in srgb, var(--id-gold) 45%, transparent); outline-offset: 4px; }
+.hero .wp-block-button__link { border-radius: 2px; }
+
+/* ---------- Home sections ---------- */
+.home .section-head { padding-bottom: 14px; border-bottom: 3px double var(--id-gold); }
+.home .band { border-radius: 0; }
+.home .choice, .home .mirror-card { padding: 20px 0; background: none; border: 0; border-top: 3px double var(--id-gold); border-radius: 0; box-shadow: none; }
+.home .third { border-radius: 0; outline: 1px solid var(--id-gold); outline-offset: 4px; }
+.home .mirror-verdict { border-radius: 0; }
+
+/* Three steps: ruled columns. */
+.home .cards3:not(.post-cards) { gap: 0 !important; border-bottom: 1px solid var(--id-line); }
+.home .cards3:not(.post-cards) .is-style-card { padding: 8px 28px 22px; background: none; border: 0; border-radius: 0; box-shadow: none; transform: none; }
+.home .cards3:not(.post-cards) > .wp-block-column + .wp-block-column { border-left: 1px solid var(--id-line); }
+.home .cards3:not(.post-cards) > .wp-block-column:first-child .is-style-card { padding-left: 0; }
+.home .step { font: 600 0.68rem/1.5 var(--id-ui); letter-spacing: 0.12em; text-transform: uppercase; color: var(--wp--preset--color--madder); }
+
+/* ---------- A journal's table of contents: recent articles and archives ---------- */
+.post-cards.wp-block-post-template, .archive-list.wp-block-post-template { display: block; }
+.post-cards.wp-block-post-template > li, .archive-list.wp-block-post-template > li { margin: 0; border-bottom: 1px solid var(--id-line); }
+.post-cards .post-card, .archive-list .item {
+	display: grid; grid-template-columns: 11rem minmax(0, 1fr); column-gap: 28px; align-content: start;
+	padding: 26px 0; background: none; border: 0; border-radius: 0; box-shadow: none; transform: none;
+}
+.post-cards .post-card > *, .archive-list .item > * { grid-column: 2; margin-block: 0 8px !important; }
+.post-cards .post-card > .meta, .archive-list .item > .meta {
+	grid-column: 1; grid-row: 1 / span 3; flex-direction: column; flex-wrap: nowrap; align-items: flex-start; align-self: start; gap: 6px; padding-top: 6px;
+	font: 600 0.68rem/1.5 var(--id-ui); letter-spacing: 0.12em; text-transform: uppercase; color: var(--id-muted);
+}
+.post-cards .meta > *, .archive-list .meta > * { margin: 0 !important; font: inherit; }
+.post-cards .meta .wp-block-post-terms a, .archive-list .meta .wp-block-post-terms a { color: var(--wp--preset--color--madder); text-decoration: none; }
+.post-cards .meta .reading-time, .archive-list .meta time { font-weight: 400; }
+.post-cards .wp-block-post-excerpt p, .archive-list .wp-block-post-excerpt p { margin: 0 0 6px; }
+.post-cards .wp-block-post-title, .archive-list .item .wp-block-post-title { font-size: 1.45rem; line-height: 1.3; text-align: left; }
+.post-cards .post-card .wp-block-post-excerpt p, .archive-list .item .wp-block-post-excerpt p { font: 400 1.05rem/1.6 var(--id-prose); color: var(--id-muted); text-align: left; hyphens: manual; }
+
+/* ---------- Enrichment: featured research and categories ---------- */
+.id-editorial-section { border-top: 3px double var(--id-gold); }
+.id-editorial .id-lead { background: none; border: 0; border-radius: 0; }
+.id-lead > .id-editorial-label { padding: 0 0 10px; color: var(--wp--preset--color--madder); }
+.id-lead .id-editorial-copy { padding: 16px 0 0; }
+.id-editorial .id-lead p { font-style: italic; font-size: 1.12rem; }
+.id-editorial-grid { display: block; }
+.id-editorial-grid .id-editorial-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: center; padding: 18px 0; background: none; border: 0; border-bottom: 1px solid var(--id-line); border-radius: 0; }
+.id-editorial-grid .id-editorial-card:has(.id-editorial-image) { grid-template-columns: minmax(0, 1fr) 132px; }
+.id-editorial-grid .id-editorial-image { order: 2; aspect-ratio: 4 / 3; }
+.id-editorial-grid .id-editorial-copy { padding: 0; }
+.archive-grid .is-style-side-box { padding: 14px 0 0; background: none; border: 0; border-top: 3px double var(--id-gold); border-radius: 0; }
+.archive-grid .is-style-side-box::before { display: none; }
+
+/* ---------- Glossary as a dictionary ---------- */
+.tool-filter[data-target="glossary-list"] { border-inline: 0; border-block: 1px solid var(--id-gold); border-radius: 0; }
+#glossary-list .tool-item { display: grid; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); column-gap: 22px; align-items: start; padding: 16px 0; }
+/* The letter that opens each group, with a double rule beside it. */
+#glossary-list .tool-item.is-first-letter::before {
+	content: attr(data-letter);
+	content: attr(data-letter) / "";
+	grid-column: 1 / -1; margin: 22px 0 14px; font: 400 2.3rem/1 var(--id-prose); color: var(--wp--preset--color--madder);
+	background:
+		linear-gradient(var(--id-gold), var(--id-gold)) right calc(50% - 1px) / calc(100% - 4.6rem) 1px no-repeat,
+		linear-gradient(var(--id-gold), var(--id-gold)) right calc(50% + 2px) / calc(100% - 4.6rem) 1px no-repeat;
+}
+#glossary-list dt { grid-column: 1; display: flex; flex-direction: column; align-items: flex-start; font: 700 1.12rem/1.35 var(--id-prose); }
+#glossary-list dt .ar { margin: 2px 0 0; font-size: 1.45rem; color: var(--id-gold-text); }
+#glossary-list .tool-item dd { grid-column: 2; display: flow-root; margin: 0; font: 400 1.08rem/1.6 var(--id-prose); }
+#glossary-list .tool-thumb { float: right; width: 48px; height: 48px; margin: 4px 0 4px 18px; border-radius: 0; }
+#glossary-list .tool-cat { display: block; margin: 6px 0 0; padding: 0; background: none; border: 0; color: var(--id-muted); }
+
+@media (max-width: 781px) {
+	.home .cards3:not(.post-cards) > .wp-block-column + .wp-block-column { border-left: 0; border-top: 1px solid var(--id-line); }
+	.home .cards3:not(.post-cards) .is-style-card { padding: 18px 0; }
+}
+@media (max-width: 599px) {
+	.hero .lede { font-size: 1.15rem; }
+	.post-cards .post-card, .archive-list .item { display: block; padding: 20px 0; }
+	.post-cards .post-card > .meta, .archive-list .item > .meta { flex-direction: row; flex-wrap: wrap; gap: 4px 12px; }
+	.id-editorial-grid .id-editorial-card:has(.id-editorial-image) { grid-template-columns: minmax(0, 1fr) 84px; gap: 14px; }
+	#glossary-list .tool-item { grid-template-columns: minmax(0, 1fr); row-gap: 6px; }
+	#glossary-list .tool-item dd { grid-column: 1; }
+	#glossary-list .tool-thumb { width: 44px; height: 44px; }
+}

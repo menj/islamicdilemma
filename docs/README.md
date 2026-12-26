@@ -6,7 +6,7 @@ The Twenty Twenty-Five child theme behind islamicdilemma.info. This file is for 
 
 | Item | Value |
 |---|---|
-| Version | 1.10.0 (`style.css`; `ISLAMICDILEMMA_VERSION` reads it) |
+| Version | 1.11.0 (`style.css`; `ISLAMICDILEMMA_VERSION` reads it) |
 | Parent | Twenty Twenty-Five, which must stay installed |
 | WordPress | 6.7 or later, tested on 7.1 |
 | PHP | 8.4 or later; CI runs 8.4 and 8.5 |
@@ -50,6 +50,7 @@ php tests/read-more-test.php
 php tests/toc-test.php
 php tests/apparatus-test.php
 php tests/reading-test.php
+php tests/journal-test.php
 php tools/build/error_pages.php --check
 find assets blocks tools tests -name '*.js' -print0 | xargs -0 -n1 node --check
 node tests/search-overlay.js        # needs Playwright and Chromium
@@ -147,6 +148,7 @@ The single and page templates run, top to bottom: breadcrumbs, title, deck (the 
 - Read more gate (`inc/content/read-more.php`, 1.7.0): on `wp` it decides once per request whether the page is a single post or page of a chosen type with enough words, not password-protected, not excluded by ID or term and not seen by a signed-in user who skips it, then adds `the_content` at priority 9999 (filter `islamicdilemma_gate_priority`) to append `<div class="isd-gate" data-nosnippet>` with the button, a `wp_head` script at priority 1 that marks `<html>` with `isd-on` before the first paint, and the style sheet and script on those pages only. `assets/css/read-more.css` finds the container with `:has(> .isd-gate)`, so no wrapper is needed; the colours are `--isd-*` custom properties set from the scheme. The settings are the `gate_*` keys of `islamicdilemma_options`, saved by the Reading tab, which touches only those keys.
 - Scholarly apparatus (`inc/content/apparatus.php`, 1.9.0): on single posts and pages, `the_content` at 15 adds `id-ext` to links that leave the site, `id-gloss` with `data-id-term` and `data-id-def` to links to a tag that has a definition, and wraps the source labels in `span.id-check`. `assets/css/apparatus.css` styles footnote numbers, the notes list, links and labels. `assets/js/apparatus.js` shows the note preview, with its strings in `idApparatus`.
 - Reading layer (`inc/content/reading.php`, 1.10.0): on single posts, `the_content` at 12 wraps the first words of `p.is-style-lead` in `span.id-opening`. `assets/css/reading.css` sets the column, the opening, numbered sections (a CSS counter over the same headings the On this page list names), quotations and the contents list. `assets/js/reading.js` sets `aria-current="location"` on the current entry.
+- Journal layer (`inc/presentation/journal.php`, 1.11.0): `assets/css/journal.css` sets the hero, inner page headers, home sections, article lists, the Enrichment editorial and the glossary. The glossary marks the first entry of each letter with `is-first-letter` and `data-letter`, and `assets/js/tools.js` moves the mark as the filter changes.
 - End mark (`inc/content/endmark.php`, 1.6.0, after Endmark 4.4.0): `the_content` at 25 puts `span.isd-endmark` inside the last running paragraph before the Notes (`notes-title`, `is-style-notes`), or on its own line (`p.isd-endmark-line`) before the Notes or at the end. It skips a paragraph inside a blockquote, list, table, figure, details, aside or pre, inside a div that is a verse card, column, callout or answer box, or styled as a lead, Arabic line, verse reference or source. The post meta `_islamicdilemma_endmark_off` (the End mark box beside the editor, in REST for the block editor) switches one page off; `[endmark]` and the `islamicdilemma/endmark` block place it by hand and then the automatic mark is skipped. Skipped while the Endmark plugin is active.
 - Bible references (`inc/content/bible-links.php`, 1.5.1) run on `the_content` at 26, after the contextual links, and only on single views. The HTML is split into tags and text and each reference in text outside the skipped elements gets an `a.bible-ref` link. A reference is a book from `islamicdilemma_bibleref_books()` (slug as at thebible.exposed, chapter count, spellings), a space, a chapter and optionally a verse, a range and further verses after `,` or `;`. The address is `{base}/bible/{slug}/{chapter}/#v{verse}`, the shape of the TBE theme (github.com/menj/TBE). A chapter or verse beyond the book is ignored. `assets/css/bibleref.css` loads only on a page that got a link. `tests/bible-links-test.php` covers it.
 - Contextual links (`inc/content/contextual-links.php`) run on `the_content` at 25 on articles and pages, never on the front page, Sitemap, Glossary, Verse index, Reading list, Contact or Book. Each entry of `inc/data/contextual-links.json` is a path on this site and its phrases; a path that does not resolve to a published post or page is skipped. Links carry the class `ctx-link` and look like any other link in the text.

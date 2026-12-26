@@ -69,3 +69,15 @@ for (const dir of fs.readdirSync(path.join(root, 'blocks'))) {
   }
 }
 console.log(arabic.length + ' Arabic entries and ' + blocks.size + ' editor blocks passed');
+
+// The letter moves to the first entry still shown in its group.
+items.forEach((item, index) => {
+  const plain = item.getAttribute;
+  item.getAttribute = key => key === 'data-letter' ? (index < 2 ? 'A' : 'B') : plain(key);
+  item.classList = { toggle(name, on) { item.first = on; } };
+});
+search('');
+assert.deepEqual([0, 1, 2, 3].map(i => items[i].first), [true, false, true, false]);
+const second = tags[1].name;
+search(second);
+assert.equal(items[1].first, !items[1].hidden && items[0].hidden);

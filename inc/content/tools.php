@@ -46,6 +46,28 @@ function islamicdilemma_filter_bar( $id, $cats, $label ) {
 }
 
 /**
+ * A term as the glossary files it: without accents, and without a leading ʿayn, hamza or quotation mark,
+ * so that "ʿAbd" files under A.
+ *
+ * @param string $term The term.
+ * @return string
+ */
+function islamicdilemma_glossary_sort_key( $term ) {
+	return (string) preg_replace( '/^[^\p{L}\p{N}]+|[ʿʾʻʼ]/u', '', remove_accents( $term ) );
+}
+
+/**
+ * The letter a term is filed under. Numbers share one group.
+ *
+ * @param string $term The term.
+ * @return string
+ */
+function islamicdilemma_glossary_letter( $term ) {
+	$first = mb_strtoupper( mb_substr( islamicdilemma_glossary_sort_key( $term ), 0, 1 ) );
+	return preg_match( '/\d/', $first ) ? '1–9' : $first;
+}
+
+/**
  * [islamicdilemma_glossary]
  *
  * @return string
@@ -70,13 +92,17 @@ function islamicdilemma_glossary() {
 	}
 	islamicdilemma_tools_assets();
 	usort( $items, function ( $a, $b ) {
-		return strcasecmp( remove_accents( $a['term'] ), remove_accents( $b['term'] ) );
+		return strcasecmp( islamicdilemma_glossary_sort_key( $a['term'] ), islamicdilemma_glossary_sort_key( $b['term'] ) );
 	} );
+	$last = '';
 	$html = islamicdilemma_filter_bar( 'glossary-list', array_values( array_unique( wp_list_pluck( $items, 'cat' ) ) ), __( 'Search the glossary', 'islamicdilemma' ) );
 	$html .= '<dl class="tool-list" id="glossary-list">';
 	foreach ( $items as $it ) {
-		$html .= sprintf(
-			'<div class="tool-item has-thumb" data-cat="%1$s" data-text="%2$s"><dt>%8$s<a href="%7$s">%3$s</a>%4$s</dt><dd>%5$s <span class="tool-cat">%6$s</span></dd></div>',
+		$letter = islamicdilemma_glossary_letter( $it['term'] );
+		$first  = $letter !== $last;
+		$last   = $letter;
+		$html  .= sprintf(
+			'<div class="tool-item has-thumb%9$s" data-letter="%10$s" data-cat="%1$s" data-text="%2$s"><dt><a href="%7$s">%3$s</a>%4$s</dt><dd>%8$s%5$s <span class="tool-cat">%6$s</span></dd></div>',
 			esc_attr( $it['cat'] ),
 			esc_attr( mb_strtolower( remove_accents( $it['term'] . ' ' . $it['arabic'] . ' ' . $it['def'] ) ) ),
 			esc_html( $it['term'] ),
@@ -94,7 +120,9 @@ function islamicdilemma_glossary() {
 					'sizes'   => '64px',
 					'loading' => 'lazy',
 				)
-			)
+			),
+			$first ? ' is-first-letter' : '',
+			esc_attr( $letter )
 		);
 	}
 	return $html . '</dl>';

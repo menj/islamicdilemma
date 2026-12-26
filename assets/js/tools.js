@@ -22,12 +22,20 @@
 		function apply() {
 			var term = fold( q.value.trim() );
 			var shown = 0;
+			var letter = '';
 			list.querySelectorAll( '.tool-item' ).forEach( function ( it ) {
 				var group = it.closest( '.tool-group' );
 				var itemCat = it.getAttribute( 'data-cat' ) || ( group && group.getAttribute( 'data-cat' ) ) || '';
 				var ok = ( ! cat || itemCat === cat ) && ( ! term || fold( it.getAttribute( 'data-text' ) || it.textContent ).indexOf( term ) !== -1 );
 				it.hidden = ! ok;
 				if ( ok ) { shown++; }
+				// Glossary letters: the first entry still shown in each group carries the letter.
+				var own = it.classList && it.getAttribute( 'data-letter' );
+				if ( own ) {
+					var opens = ok && own !== letter;
+					it.classList.toggle( 'is-first-letter', opens );
+					if ( opens ) { letter = own; }
+				}
 			} );
 			list.querySelectorAll( '.tool-group' ).forEach( function ( g ) {
 				g.hidden = ! g.querySelector( '.tool-item:not([hidden])' );

@@ -1,6 +1,6 @@
 # Islamic Dilemma: single source of truth
 
-Version 1.10.0. This file holds the fixed facts of the theme and the rules every change follows. On a matter of fact it wins over every other file in the repository. `.claude/FARUQI.md` holds the principle these facts serve; if the two ever pull apart, stop and ask the owner.
+Version 1.11.0. This file holds the fixed facts of the theme and the rules every change follows. On a matter of fact it wins over every other file in the repository. `.claude/FARUQI.md` holds the principle these facts serve; if the two ever pull apart, stop and ask the owner.
 
 ## Identity
 
@@ -136,6 +136,7 @@ Every font is a WOFF2 file in `assets/fonts/`, served from the theme. Qur'an quo
 | `inc/data/seo-titles.json` | Short first parts of title tags, 27 characters at most, for the items whose full title would take the tag to 60 characters or more |
 | `inc/content/bible-links.php` | Bible references link to The Bible Exposed, https://thebible.exposed (source github.com/menj/TBE), at `/bible/{book}/{chapter}/#v{verse}`. Not linked: Qur'an references, verse cards, Arabic, Hebrew and Greek, headings and existing links |
 | `inc/content/read-more.php`, `assets/css/read-more.css`, `assets/js/read-more.js` | The read more gate (1.7.0): posts of 350 words or more fold behind a Read Full Article button by default, set on the Reading tab. The full text is always in the HTML the server sends; the fold is CSS and JavaScript only, and printing, no JavaScript and no `:has()` support show the article whole. Never remove the text from the HTML, never use `display:none` on the article, and keep `data-nosnippet` on the button. |
+| `inc/presentation/journal.php`, `assets/css/journal.css` | The journal layer (1.11.0): hero, inner page headers, home sections, article lists and glossary. Restyles only; no section is added, removed or moved. |
 | `inc/content/reading.php`, `assets/css/reading.css`, `assets/js/reading.js` | The reading layer (1.10.0), single posts only. The section numbers and the On this page numbers must count the same headings: the level-two headings directly in the article, never the notes heading. |
 | `inc/content/apparatus.php`, `assets/css/apparatus.css`, `assets/js/apparatus.js` | The scholarly apparatus (1.9.0): footnote numbers, note preview, notes list, link kinds and source labels. The filter changes markup only, never the words. Footnote links must work without JavaScript. Madder marks the apparatus and references; gold is for rules. |
 | `inc/content/abstract-box.php`, `inc/content/citepress.php`, `inc/content/endmark.php`, `inc/content/academic-options.php` | The owner's Abstract Box, CitePress and Endmark plugins built in (1.6.0), with settings in the option `islamicdilemma_options` on the Academic tab. The citation box is on by default under posts and pages except the list pages; its author is the one in `author.json`. The plugin analytics and numbered bibliography are left out on purpose. Each part steps aside while its plugin is active |

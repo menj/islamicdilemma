@@ -49,6 +49,8 @@ jobs:
         run: php tests/apparatus-test.php
       - name: Reading layer self-test
         run: php tests/reading-test.php
+      - name: Glossary filing self-test
+        run: php tests/journal-test.php
   javascript:
     runs-on: ubuntu-latest
     steps:
