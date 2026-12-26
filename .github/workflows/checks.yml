@@ -47,6 +47,8 @@ jobs:
         run: php tests/pullquote-test.php
       - name: Apparatus self-test
         run: php tests/apparatus-test.php
+      - name: Reading layer self-test
+        run: php tests/reading-test.php
   javascript:
     runs-on: ubuntu-latest
     steps:

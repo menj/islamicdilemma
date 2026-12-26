@@ -2,6 +2,17 @@
 
 Every release of the Islamic Dilemma theme, newest first. The version at the top matches `style.css` and the Stable tag in `docs/readme.txt`, which keeps a short form of the latest entries.
 
+## 1.10.0 (2026-12-26)
+
+Articles are set like pages of a journal.
+
+- Added: `inc/content/reading.php`, `assets/css/reading.css` and `assets/js/reading.js`, on single posts only. Pages are unchanged.
+- Changed: the reading text is larger on a narrower line, and set flush left on phones.
+- Changed: the lead paragraph is in ink, with a madder drop cap and its first words in letterspaced capitals. The words are unchanged.
+- Changed: sections are numbered and divided by an eight-point star. The On this page list carries the same numbers and marks the section being read.
+- Changed: Qur'an verses sit open between two gold rules, with the reference on the lower one. Bible quotations take a single navy rule. Hadith and source extracts are indented without a card. Pullquotes are unchanged.
+- Added: `tests/reading-test.php`.
+
 ## 1.9.0 (2026-12-26)
 
 Footnotes, notes and links read like a scholarly edition.

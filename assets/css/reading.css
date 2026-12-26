@@ -1,0 +1,75 @@
+/* The reading layer on single posts (inc/content/reading.php): column, opening, numbered sections,
+   quotations and the contents list. Loaded after theme.css, with its tokens. Pages are not touched. */
+
+/* ---------- Reading column ---------- */
+.single-post .wp-block-post-content.prose { counter-reset: sec; font-size: 1.19rem; line-height: 1.72; }
+.single-post .wp-block-post-content.prose > :is(p, ul, ol, h2, h3, blockquote, .is-style-ayah, .wp-block-pullquote:not(.alignleft):not(.alignright)) { max-width: 41rem; box-sizing: border-box; }
+.single-post .prose :is(.is-style-source, .is-style-bible) { box-sizing: border-box; }
+.single-post .prose p:not([class]) { line-height: 1.72; }
+.single-post .prose :is(p, li) { hyphenate-limit-chars: 7 3 3; font-variant-numeric: lining-nums; text-wrap: pretty; }
+@media (max-width: 599px) { .single-post .prose :is(p:not([class]), li), .single-post .prose p.is-style-lead { text-align: left; }
+	.single-post .prose .wp-block-pullquote p { text-align: center; } }
+
+/* ---------- Opening ---------- */
+.single-post .prose p.is-style-lead { color: var(--id-ink); font-size: 1.34rem !important; line-height: 1.62; }
+.single-post .prose p.is-style-lead::first-letter { float: left; font-family: var(--id-display); font-size: 3.55em; line-height: 0.82; padding: 0.06em 0.12em 0 0; color: var(--wp--preset--color--madder); }
+.id-opening { font-size: 0.8em; letter-spacing: 0.13em; text-transform: uppercase; }
+
+/* ---------- Sections ---------- */
+/* The numbers match the On this page list, which counts the same headings. */
+.single-post .wp-block-post-content.prose > h2.wp-block-heading:not(.notes-title) { counter-increment: sec; position: relative; margin-top: 3.8em !important; font-size: 1.72rem; }
+.single-post .wp-block-post-content.prose > h2.wp-block-heading:not(.notes-title)::after {
+	content: "\00a7\00a0" counter(sec); position: absolute; right: calc(100% + 16px); top: 0.35em;
+	font: 400 1rem/1 var(--id-prose); color: var(--wp--preset--color--madder); white-space: nowrap;
+}
+.single-post .wp-block-post-content.prose > h2.wp-block-heading:not(.notes-title)::before {
+	content: ""; position: absolute; left: 0; right: 0; top: -2.9rem; height: 22px;
+	background:
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B18B54' stroke-width='1.2'%3E%3Cpath d='M5 5h14v14H5z'/%3E%3Cpath d='M12 2.1 21.9 12 12 21.9 2.1 12z'/%3E%3Ccircle cx='12' cy='12' r='2' fill='%23B18B54' stroke='none'/%3E%3C/svg%3E") center / 22px no-repeat,
+		linear-gradient(var(--id-line), var(--id-line)) left center / calc(50% - 22px) 1px no-repeat,
+		linear-gradient(var(--id-line), var(--id-line)) right center / calc(50% - 22px) 1px no-repeat;
+}
+/* Without room in the margin, the number sits above its heading. */
+@media (max-width: 1219px) {
+	.single-post .wp-block-post-content.prose > h2.wp-block-heading:not(.notes-title)::after { right: auto; left: 0; top: -1.35rem; }
+}
+.single-post .prose h3 { font-family: var(--id-prose); font-style: italic; font-size: 1.35rem; }
+
+/* ---------- On this page ---------- */
+.single-post .side-box.toc { counter-reset: toc; background: none; border: 0; border-top: 3px double var(--id-gold); border-radius: 0; padding: 14px 0 0; }
+.single-post .side-box.toc::before { display: none; }
+.single-post .side-box.toc a { counter-increment: toc; position: relative; display: grid; grid-template-columns: 3em 1fr; padding: 9px 0 9px 12px; font: 400 1rem/1.35 var(--id-prose); }
+.single-post .side-box.toc a::before { content: "\00a7\00a0" counter(toc); color: var(--wp--preset--color--madder); }
+.single-post .side-box.toc a::after { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; background: var(--id-gold); transform: scaleY(0); transition: transform 0.18s ease; }
+.single-post .side-box.toc a[aria-current] { font-weight: 700; }
+.single-post .side-box.toc a[aria-current]::after { transform: scaleY(1); }
+.single-post .side-box.toc a:hover { padding-left: 12px; }
+
+/* ---------- Qur'an: open setting between two gold rules ---------- */
+.single-post .article-grid .is-style-ayah { position: relative; gap: 14px; margin-block: 2.6em 3em !important; padding: 26px 8px 30px; background: none; border: 0; border-block: 1px solid var(--id-gold); border-radius: 0; }
+.single-post .article-grid .is-style-ayah .is-style-arabic { font-size: 2.2rem !important; line-height: 2.15 !important; text-align: center; text-align-last: center; }
+.single-post .article-grid .is-style-ayah .ayah-translation { max-width: 34rem; margin-inline: auto !important; text-align: center; font-size: 1.12rem; line-height: 1.65; }
+.single-post .article-grid .is-style-ayah .is-style-verse-ref {
+	position: absolute; left: 50%; bottom: 0; transform: translate(-50%, 50%); max-width: calc(100% - 16px); padding: 5px 16px;
+	background: var(--id-paper); border: 1px solid var(--id-gold); outline: 1px solid var(--id-gold); outline-offset: 3px;
+	text-align: center; white-space: nowrap; letter-spacing: 0.12em; color: var(--wp--preset--color--madder);
+}
+
+/* ---------- Bible: a hanging mark and a single navy rule ---------- */
+.single-post .prose blockquote.is-style-bible { position: relative; margin: 2em 0 2em 1.6rem !important; padding: 4px 0 4px 30px !important; background: none; border: 0 !important; border-left: 2px solid var(--id-navy) !important; border-radius: 0; font-style: normal; }
+.single-post .prose blockquote.is-style-bible p { font-size: 1.14rem; text-align: left; text-indent: -0.45em; }
+.single-post .prose blockquote.is-style-bible cite { margin-top: 12px; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; }
+
+/* ---------- Hadith and sources: indented extracts ---------- */
+.single-post .prose p.is-style-hadith { max-width: 39rem; margin: 1.2em 0 !important; padding: 4px 1.6rem 4px 0; border-right: 3px double var(--id-gold); font-size: 1.55rem; line-height: 2.05; }
+.single-post .prose .is-style-source { margin-block: 2em !important; padding: 0 2.4rem !important; background: none; border: 0 !important; border-radius: 0; }
+.single-post .prose .is-style-source p { font-style: normal; font-size: 1.08rem; text-align: left; }
+.single-post .prose .is-style-source cite { margin-top: 10px; text-align: right; }
+
+@media (max-width: 599px) {
+	.single-post .prose blockquote.is-style-bible { margin-left: 0.4rem !important; padding-left: 20px !important; }
+	.single-post .prose .is-style-source { padding-inline: 1.2rem !important; }
+	.single-post .article-grid .is-style-ayah .is-style-arabic { font-size: 1.85rem !important; }
+	.single-post .article-grid .is-style-ayah .is-style-verse-ref { white-space: normal; width: max-content; }
+}
+@media (prefers-reduced-motion: reduce) { .single-post .side-box.toc a::after { transition: none; } }

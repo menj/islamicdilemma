@@ -27,6 +27,10 @@ wp option update islamicdilemma_remove_other_tags 0
 
 ## Notes by version
 
+### To 1.10.0
+
+Upload the whole folder, including `inc/content/reading.php`, `assets/css/reading.css` and `assets/js/reading.js`. No content or settings change. Clear any page cache.
+
 ### To 1.9.0
 
 Upload the whole folder, including `inc/content/apparatus.php`, `assets/css/apparatus.css` and `assets/js/apparatus.js`. Until all three are up, visitors see the "Back shortly" page if the PHP file is missing. No content or settings change. Clear any page cache.
