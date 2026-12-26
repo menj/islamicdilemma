@@ -8,13 +8,13 @@ order: 14
 
 ## About the argument {#argument}
 
-::q What is the Islamic Dilemma? | It is an argument that Islam contradicts itself: if the Gospel is reliable, the Qur'an is refuted by it; if the Gospel is corrupt, the Qur'an wrongly affirmed it. It is set out fairly on [Understanding the Islamic Dilemma](/islamic-dilemma/) and answered on [The Islamic Dilemma, answered in full](/muslim-response/).
+::q What is the Islamic Dilemma? | It is an argument that Islam contradicts itself: if the Gospel is reliable, the Qur'an is refuted by it; if the Gospel is corrupt, the Qur'an wrongly affirmed it. It is set out fairly on [What is the Islamic Dilemma?](/islamic-dilemma/) and answered on [The Islamic Dilemma, answered in full](/muslim-response/).
 
 ::q Why is it called a dilemma? | A dilemma offers two options, each leading to the same conclusion. This one says the Bible is either preserved or corrupted, and that either way the Qur'an fails. The reply is that it leaves out a third option, the one the Qur'an itself states.
 
 ::q Who came up with the Islamic Dilemma? | In English, Sam Shamoun set it out on the Answering Islam website, and David Wood put it into the form of a syllogism in his videos and on his platforms. [Two standards](/two-standards-method-behind-dilemma/) examines the method of their material.
 
-::q Is the Islamic Dilemma true? | No. Even a sound version would only show a problem in how Muslims describe the Bible. And this one is unsound: it depends on four substitutions the Qur'an never makes, set out in [Which Bible?](/which-bible-one-gospel-many-canons/).
+::q Is the Islamic Dilemma a good argument? | No. Even a sound version would only show a problem in how Muslims describe the Bible. And this one is unsound: it depends on four substitutions the Qur'an never makes, set out in [Which Bible?](/which-bible-one-gospel-many-canons/). See also [how the first generation of Muslims read Q 5:48](https://bismikaallahuma.org/islamic-dilemma/).
 
 ## About the verses {#verses}
 
@@ -28,11 +28,13 @@ order: 14
 
 ::q Does Q 15:9 not mean God protects all scripture? | It says He will guard "the Reminder", the Qur'an. For earlier books the Qur'an says the scholars were *entrusted* with them {Q 5:44}. See [Does the Qur'an's preservation depend on "none can change His words"?](/does-quran-15-9-depend-on-6-115/)
 
+::q If the Qur'an is guardian over the earlier books, did it fail by letting them be changed? | No. The early commentators explain *muhaymin* as witness, trustee and judge, and the Qur'an says the keeping of the earlier books was given to their own scholars {Q 5:44}. A guardian in this sense rules on what those books hold, and it can do so because its own text is the one God guards {Q 15:9}. See [What does Qur'an 5:48 actually confirm?](/what-does-quran-5-48-confirm/#muhaymin)
+
 ## About the Bible {#bible}
 
 ::q Do Muslims say the Bible is entirely corrupted? | No. Classical scholars mostly located corruption in meaning, read the Bible through the Qur'an as the criterion, and quoted what agreed with it. See [What classical Muslim scholars actually said about taḥrīf](/what-classical-muslim-scholars-said-about-tahrif/).
 
-::q What does the Qur'an mean by the Injīl? | The revelation God gave to Jesus, always in the singular, and the word itself is the Arabic form of the Greek for [good news, or gospel](https://injil.help/islamic-dilemma/what-is-injil/). It is not the four Gospels, which Irenaeus argued for around 180 CE. See [Where is the Injil?](/injil-where-is-it/)
+::q What does Injīl mean in the Qur'an? | The revelation God gave to Jesus, always in the singular, and the word itself is the Arabic form of the Greek for [good news, or gospel](https://injil.help/islamic-dilemma/what-is-injil/). It is not the four Gospels, which Irenaeus argued for around 180 CE. See [Where is the Injil?](/injil-where-is-it/)
 
 ::q Which Bible is meant? | The question has no single answer: the churches' canons differ, and the Syriac Christians of Arabia read a 22-book New Testament. See [Which Bible?](/which-bible-one-gospel-many-canons/)
 
@@ -49,6 +51,8 @@ order: 14
 ::q Why do Muslims deny the crucifixion? | The Qur'an says Jesus was not killed or crucified, and that, in his words, "so it was made to appear to them" {Q 4:157}. See [Q 4:157 and the history of the crucifixion](/quran-4-157-and-history-of-crucifixion/).
 
 ::q What do Muslims think of Paul? | His letters have no scriptural standing in Islam, because there was no prophet between Jesus and Muhammad. See [Paul and the message of Jesus](/paul-and-message-of-jesus/).
+
+::q The Qur'an says Jesus' followers prevailed. Since Paul's church prevailed, does that make Paul a true apostle? | No. On {Q 61:14} al-Ṭabarī records from Ibn ʿAbbās that the believers who held Jesus to be God's servant and messenger were overpowered by those who called him God or the son of God, and that their victory came when the Prophet confirmed their witness; he reads the followers of {Q 3:55} as those who follow Jesus in the religion of Islam. The church that prevailed in numbers comes from the factions the verse calls disbelieving. See [Did the Qur'an promise that the followers of Jesus would prevail?](https://apostleofdoom.org/answers/#did-the-followers-of-jesus-prevail)
 
 ## About the Qur'an {#quran}
 
@@ -71,5 +75,5 @@ order: 14
 Format: Short answers, each with a link to the full case.
 Not found? Use the [contact form](/contact/).
 # Read next
-[Understanding the Islamic Dilemma](/islamic-dilemma/)
+[What is the Islamic Dilemma?](/islamic-dilemma/)
 [The Islamic Dilemma, answered in full](/muslim-response/)

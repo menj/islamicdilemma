@@ -1,7 +1,7 @@
 type: post
 slug: every-verse-on-gospel
 title: Every verse on the Gospel, read in full
-excerpt: Advocates of the Islamic Dilemma list every Qur'anic reference to the Gospel and say each one affirms it. Read in full, every one affirms the Gospel given to Jesus, and none describes the New Testament.
+excerpt: What is the Gospel in Islam? Advocates of the Islamic Dilemma say every Qur'anic reference to it affirms their Bible. Read in full, every one affirms the Gospel given to Jesus, and none describes the New Testament.
 category: Qur'anic Studies
 tags: injil, q 5:46, qur'anic exegesis
 date: 2026-10-24
@@ -10,6 +10,8 @@ image: evangelist-portrait-from-a-medieval-gospel-book.webp | A page of a mediev
 !lead One of the argument's pages gathers every verse in the Qur'an that names the Gospel, the Injil, and makes a simple claim: every reference to the Gospel affirms it, so the Qur'an cannot have regarded it as corrupt. The list is a useful one, and we use it here in the same order. Read verse by verse, it shows something the argument does not mention.
 
 Every one of these verses speaks of the Gospel as God gave it to Jesus. Not one describes four books, apostles or letters. And two of them say things about the Gospel that the argument's own position cannot accept.
+
+::pull Every one of these verses speaks of the Gospel as God gave it to Jesus.
 
 ## How to read the list {#how}
 

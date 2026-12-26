@@ -1,6 +1,6 @@
 # Islamic Dilemma: single source of truth
 
-Version 1.8.0. This file holds the fixed facts of the theme and the rules every change follows. On a matter of fact it wins over every other file in the repository. `.claude/FARUQI.md` holds the principle these facts serve; if the two ever pull apart, stop and ask the owner.
+Version 1.9.0. This file holds the fixed facts of the theme and the rules every change follows. On a matter of fact it wins over every other file in the repository. `.claude/FARUQI.md` holds the principle these facts serve; if the two ever pull apart, stop and ask the owner.
 
 ## Identity
 
@@ -136,7 +136,7 @@ Every font is a WOFF2 file in `assets/fonts/`, served from the theme. Qur'an quo
 | `inc/data/seo-titles.json` | Short first parts of title tags, 27 characters at most, for the items whose full title would take the tag to 60 characters or more |
 | `inc/content/bible-links.php` | Bible references link to The Bible Exposed, https://thebible.exposed (source github.com/menj/TBE), at `/bible/{book}/{chapter}/#v{verse}`. Not linked: Qur'an references, verse cards, Arabic, Hebrew and Greek, headings and existing links |
 | `inc/content/read-more.php`, `assets/css/read-more.css`, `assets/js/read-more.js` | The read more gate (1.7.0): posts of 350 words or more fold behind a Read Full Article button by default, set on the Reading tab. The full text is always in the HTML the server sends; the fold is CSS and JavaScript only, and printing, no JavaScript and no `:has()` support show the article whole. Never remove the text from the HTML, never use `display:none` on the article, and keep `data-nosnippet` on the button. |
-| `inc/content/apparatus.php`, `assets/css/apparatus.css`, `assets/js/apparatus.js` | The scholarly apparatus (1.8.0): footnote numbers, note preview, notes list, link kinds and source labels. The filter changes markup only, never the words. Footnote links must work without JavaScript. Madder marks the apparatus and references; gold is for rules. |
+| `inc/content/apparatus.php`, `assets/css/apparatus.css`, `assets/js/apparatus.js` | The scholarly apparatus (1.9.0): footnote numbers, note preview, notes list, link kinds and source labels. The filter changes markup only, never the words. Footnote links must work without JavaScript. Madder marks the apparatus and references; gold is for rules. |
 | `inc/content/abstract-box.php`, `inc/content/citepress.php`, `inc/content/endmark.php`, `inc/content/academic-options.php` | The owner's Abstract Box, CitePress and Endmark plugins built in (1.6.0), with settings in the option `islamicdilemma_options` on the Academic tab. The citation box is on by default under posts and pages except the list pages; its author is the one in `author.json`. The plugin analytics and numbered bibliography are left out on purpose. Each part steps aside while its plugin is active |
 | `inc/data/contextual-links.json` | The contextual links: each entry is a path on this site and the phrases that link to it. The first entry to name a phrase wins |
 
@@ -185,12 +185,13 @@ These are stored in live databases or `.htaccess` files. A rename would lose dat
 
 ## Article page
 
-The single and page templates keep this order: breadcrumbs, title, deck, meta row (byline, published date, "Updated" date only when it differs by a day or more, reading time), key points, text, tags, author box, next step. Articles keep the sidebar with "On this page" and "Related reading".
+The single and page templates keep this order: breadcrumbs, title, deck, meta row (byline, published date, "Updated" date only when it differs by a day or more, reading time), key points, text, tags, author box, next step. Articles keep the sidebar with "On this page" and "Related reading". "On this page" lists the main column's H2 sections only, never a sidebar box title (`side-title`) or the notes heading.
 
 - The content sync and the image batches move an item's modified date only when its title, excerpt or text changes (since 1.4.9). Saves in the editor move it as WordPress does. The Article `dateModified` reads the same date.
 - The next step offers only keep reading, check the sources and ask a question. Never a price, a buy button or sign-up wording.
 - FAQ-style questions show on the page only. No FAQPage markup, as `.claude/SEO.md` rules out.
 - The author's name shows in the byline and the author box, as before.
+- Every article carries at least one pullquote (since 1.8.0). A pullquote repeats a sentence of its own article word for word, and never puts words into the article that are not in it. `tests/pullquote-test.php` enforces both.
 - Contextual links stay on this site, and the site is never described in public as part of a network of sites.
 
 ## Homepage order

@@ -3,8 +3,8 @@ Contributors: islamicdilemma
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.8.0
-Version: 1.8.0
+Stable tag: 1.9.0
+Version: 1.9.0
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Template: twentytwentyfive
@@ -148,8 +148,29 @@ Browsers ask for /favicon.ico at the top of the domain, such as example.com/favi
 
 == Upgrade Notice ==
 
-= 1.8.0 =
+= 1.9.0 =
 Footnotes, notes and links have a new design. Upload the whole folder. Your content is not changed.
+
+= 1.8.0 =
+Upload the theme and open any admin page. All 37 articles update by themselves with a pullquote each; clear any page cache afterwards.
+
+= 1.7.7 =
+Upload the theme and clear any page cache. The homepage stops repeating the external readings, which stay on the Enrichment page.
+
+= 1.7.6 =
+Upload the theme and open any admin page. Three pages and two articles update by themselves; clear any page cache afterwards.
+
+= 1.7.5 =
+Upload the theme and clear any page cache. Current pages show the same On this page list as in 1.7.4.
+
+= 1.7.4 =
+Upload the theme and clear any page cache. The On this page list no longer shows the sidebar box titles.
+
+= 1.7.3 =
+Upload the theme and clear any page cache. The hero title and excerpt line up with the breadcrumb and byline.
+
+= 1.7.2 =
+Upload the whole theme. Post tags are now lower case and shared between posts, and a deleted theme tag returns to its posts on the next sync.
 
 = 1.7.1 =
 The Read Full Article button now uses the theme's colours and shape unless you chose another scheme.
@@ -219,8 +240,29 @@ Documentation only: no new feature or content. As after any update, the error pa
 
 == Changelog ==
 
-= 1.8.0 =
+= 1.9.0 =
 * New footnote numbers, a note preview beside the text, a redesigned notes list, link styles that show where a link goes and labels for checked and unchecked sources.
+
+= 1.8.0 =
+* Pullquotes: a sentence from the article set large in a framed card, with gold quotation marks at two corners. Every article now carries at least one.
+
+= 1.7.7 =
+* "Perspectives from other writers" appears on the Enrichment page only. The homepage no longer repeats it.
+
+= 1.7.6 =
+* The page on the argument is titled "What is the Islamic Dilemma?" and opens with the answer. Two FAQ questions are reworded, and the word-by-word article names the Islamic Dilemma in its title.
+
+= 1.7.5 =
+* The On this page list leaves out every heading inside a sidebar box, not only the box titles, and keeps a section whose class only looks like a box title.
+
+= 1.7.4 =
+* The On this page list shows only the sections of the page. It no longer lists the sidebar boxes, such as Margin notes and Read next.
+
+= 1.7.3 =
+* The hero title and excerpt start at the same left edge as the breadcrumb and byline on every post and page.
+
+= 1.7.2 =
+* Post tags are lower case, at most six to a post, and shared between posts. A deleted theme tag is recreated and given back to its posts. The article title lines up with the byline.
 
 = 1.7.1 =
 * The read more gate has a Theme colour scheme, now the default: the theme's gold pill button on a paper fade.

@@ -25,6 +25,8 @@ And it tells us what the declaration that follows is for. It is a statement of c
 
 ::image interior-of-hagia-sophia-istanbul-a-church.webp | The interior of Hagia Sophia, Istanbul, a church for nearly a thousand years and later a mosque | The interior of Hagia Sophia, Istanbul, a church for nearly a thousand years and later a mosque. Ronan Reinart, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Hagia_Sophia_Interior_Panorama.jpg">Wikimedia Commons</a>
 
+::pull It tells Muslims how they should engage with arguments like the Islamic Dilemma: calmly, without insult, starting from shared belief.
+
 ## "What was sent down to you" {#sent-down}
 
 The words Muslims are told to say are precise: *āmannā bi-lladhī unzila ilaynā wa-unzila ilaykum*, "we believe in what was sent down to us and what was sent down to you." The object of belief is what God *sent down*, the revelation itself.

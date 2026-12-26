@@ -1,7 +1,7 @@
 type: post
 slug: verses-of-dilemma-word-by-word
-title: The verses of the dilemma, word by word
-excerpt: We pulled the grammar of the ten verses the Islamic Dilemma cites from the Quranic Arabic Corpus. The tags settle what each sentence says, and they show where the argument adds a premise the verses do not contain.
+title: The Islamic Dilemma verses, word by word
+excerpt: We pulled the grammar of the ten Islamic Dilemma verses from the Quranic Arabic Corpus. The tags settle what each sentence says, and they show where the argument adds a premise the verses do not contain.
 category: Qur'anic Studies
 tags: q 5:48, q 10:94, q 18:27, muṣaddiq, muhaymin, qur'anic exegesis
 date: 2026-11-01
@@ -155,6 +155,8 @@ The root *n-z-l*, "to send down", appears 12 times across the ten verses, and th
 The argument needs these phrases to mean "the books in circulation among Jews and Christians in the seventh century". That may be argued from history, and the site answers the history elsewhere. It cannot be read off the verses, because the verses name the standard by its origin in God and leave its identity with any codex unstated.
 
 The dilemma's first premise, that the Qur'an endorses the Bible as it then stood, is therefore a premise the argument supplies, and the grammar of its own proof-texts does not supply it. That gap is the method the paper behind this site calls two standards, examined in [Two standards](/two-standards-method-behind-dilemma/).
+
+::pull Whenever these verses name what is to be confirmed, judged by, established or believed, they name it with a verb of sending down.
 
 ## What the Corpus cannot tell us {#limits}
 

@@ -64,7 +64,7 @@ page("home", "Home", "", [], 0)
 page("enrichment", "Enrichment", "Commentary, close readings and replies.", [], 4)
 
 # ---------------------------------------------------------------- The argument, stated fairly
-page("islamic-dilemma", "Understanding the Islamic Dilemma",
+page("islamic-dilemma", "What is the Islamic Dilemma?",
      "The argument as its advocates present it: its premises, the verses it cites, and the choice it asks Muslims to make.",
      article([
          P("A reply is only worth reading if it answers the argument its opponents actually make. This page states that argument as its "

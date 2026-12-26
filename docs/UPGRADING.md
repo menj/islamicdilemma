@@ -27,9 +27,39 @@ wp option update islamicdilemma_remove_other_tags 0
 
 ## Notes by version
 
-### To 1.8.0
+### To 1.9.0
 
 Upload the whole folder, including `inc/content/apparatus.php`, `assets/css/apparatus.css` and `assets/js/apparatus.js`. Until all three are up, visitors see the "Back shortly" page if the PHP file is missing. No content or settings change. Clear any page cache.
+
+### To 1.8.0
+
+Upload the whole theme, open any admin page, then clear any page or CDN cache. All 37 articles update on the next visit, each with one pullquote added; no other text changes and no address changes. An article edited in WordPress keeps its own text; compare it with the theme's copy under Appearance, Theme content, and add a pullquote block in the editor if you want one.
+
+### To 1.7.7
+
+Upload the whole theme, then clear any page or CDN cache. No page or article changes. The homepage loses the "Perspectives from other writers" section, which stays on the first Enrichment page.
+
+### To 1.7.6
+
+Upload the whole theme, open any admin page, then clear any page or CDN cache. Three pages (What is the Islamic Dilemma?, the FAQ and the resources page) and two articles (the word-by-word verses and every verse on the Gospel) update on the next visit. No address changes. A page edited in WordPress keeps its own text; compare it with the theme's copy under Appearance, Theme content.
+
+One FAQ answer links to `https://bismikaallahuma.org/islamic-dilemma/`, which is scheduled for 25 December 2026 at 15:00 Kuala Lumpur time. Upload after that article is public.
+
+### To 1.7.5
+
+Upload `inc/content/shortcodes.php` or the whole theme, then clear any page cache. Nothing else needs doing, and current pages show the same list as before.
+
+### To 1.7.4
+
+Upload `inc/content/shortcodes.php` or the whole theme, then clear any page or CDN cache. Nothing else changes. On the glossary, the reading list and the verse index, the On this page box no longer appears: each has fewer than two sections once the sidebar box titles are left out.
+
+### To 1.7.3
+
+Upload `assets/css/theme.css` or the whole theme, then clear any page or CDN cache so visitors get the new stylesheet.
+
+### To 1.7.2
+
+Upload the whole theme and let the next sync run. Theme posts take their new tags, in lower case and shared between posts. Tags the theme no longer uses stay on the site unless tag cleanup is switched on.
 
 ### To 1.7.1
 

@@ -2,7 +2,7 @@
 
 Every release of the Islamic Dilemma theme, newest first. The version at the top matches `style.css` and the Stable tag in `docs/readme.txt`, which keeps a short form of the latest entries.
 
-## 1.8.0 (2026-12-26)
+## 1.9.0 (2026-12-26)
 
 Footnotes, notes and links read like a scholarly edition.
 
@@ -12,6 +12,67 @@ Footnotes, notes and links read like a scholarly edition.
 - Changed: links show their kind. Links in the text have a gold underline, links to other sites carry an arrow, Bible references are set in madder, and a link to a glossary entry has a dotted underline and shows the definition.
 - Added: "Checked", "Partly checked" and "Not checked" are labelled with a diamond where they open a note on a source. The words are unchanged.
 - Added: `tests/apparatus-test.php`.
+
+## 1.8.0 (2026-12-24)
+
+Pullquotes.
+
+- Added: the core pullquote block has a framed card style, `assets/css/pullquote.css`. A thin gold frame stops short of two corners, where gold quotation marks sit, and the text is centred in the reading face. Every colour and face is a theme token, so a palette change in the Site Editor carries through. The file loads only on a page that holds a pullquote, through `wp_enqueue_block_style()` in `inc/presentation/pullquote.php`, and in the editor.
+- Added: a pullquote that repeats words found elsewhere in its post carries `aria-hidden`, so a screen reader reads the sentence once. A pullquote with words of its own stays readable.
+- Added: `::pull` in the plain-text article sources builds a pullquote. `tools/build/serialize_py.py` writes the block, and its markup was checked against WordPress's own serializer.
+- Changed: each of the 37 articles gains one pullquote, a sentence repeated word for word from its own text. Nothing else in the articles changes.
+- Added: `tests/pullquote-test.php`, run in CI, fails when an article has no pullquote, when a pullquote's words are not found in its article, or when the stylesheet uses a literal colour.
+
+## 1.7.7 (2026-12-24)
+
+The external readings are shown once.
+
+- Fixed: "Perspectives from other writers" appeared on both the homepage and the first Enrichment page. It now appears on the Enrichment page only. The homepage keeps its research collections.
+- Fixed: when no research collection resolves, the homepage shortcode prints nothing, where it would have left an empty editorial box.
+
+## 1.7.6 (2026-12-24)
+
+The pages answer the questions people search for.
+
+- Changed: "Understanding the Islamic Dilemma" is titled "What is the Islamic Dilemma?" and its first lines give both halves of the argument and its conclusion. The address stays `/islamic-dilemma/`.
+- Changed: "The verses of the dilemma, word by word" is titled "The Islamic Dilemma verses, word by word", with the title tag "Islamic Dilemma verses". The address stays the same.
+- Changed: the FAQ asks "Is the Islamic Dilemma a good argument?" and "What does Injīl mean in the Qur'an?", and the first answer links to a companion article on how the first generation of Muslims read Q 5:48.
+- Changed: the page on the argument gives its other names, and "Every verse on the Gospel, read in full" has the title tag "The Gospel in Islam".
+- Changed: links to the renamed page and article use the new titles.
+
+## 1.7.5 (2026-12-24)
+
+The On this page list reads the sidebar boxes as boxes.
+
+- Fixed: the list now leaves out every heading inside a sidebar box, at any depth and on any block with the box style. Before, it left out only headings styled as box titles, so a plain heading placed in a box still reached the list.
+- Fixed: box and title classes are matched as whole names. A heading with a class that only contains one, such as `inside-title`, stays in the list, and a block styled `is-style-side-boxed` is not taken for a box.
+- Changed: `tests/toc-test.php` adds these cases and checks every stored page with sidebar boxes for list entries without an anchor on the page.
+- No current page changes: every stored box title already carries the title class, and every stored box is a group.
+
+## 1.7.4 (2026-12-24)
+
+The On this page list keeps to the page.
+
+- Fixed: the On this page list in the sidebar named the sidebar's own boxes, such as Margin notes and Read next, and their links went nowhere. It now lists only the sections of the page. On the glossary, the reading list and the verse index, which have fewer than two sections, the list no longer appears.
+- Added: `tests/toc-test.php`, run in CI, which checks the list against the stored pages.
+- Changed: the page sources for the glossary, the reading list, the resources page, the verse index and the full reply now match their stored pages, so a full content rebuild changes nothing. A new source key, `dropcap: no`, keeps the automatic drop cap off an opening paragraph.
+
+## 1.7.3 (2026-12-24)
+
+The page hero lines up.
+
+- Fixed: in the navy hero of every post and page, the title and excerpt start at the same left edge as the breadcrumb, the category and the byline. WordPress centred the two narrower blocks, which set the title and the excerpt in from the rest. The fix in 1.7.2 set their margin to zero instead, which pushed them past the left edge.
+
+## 1.7.2 (2026-12-24)
+
+Tags in lower case, and a sync that copes with them.
+
+- Changed: post tags are in lower case, and no post has more than six. Glossary entries keep their own spelling, the build matches tags to entries without regard to case, and tag chips show in lower case.
+- Changed: fifteen posts reuse tags that other posts share. Tags that named only one secondary reference on a single post are gone, so each tag archive lists more than one article.
+- Fixed: a theme tag deleted on the site is recreated and given back to its posts again. The sync compared tag names with case, so after the change to lower case it recreated the tag but attached it to nothing.
+- Fixed: a post whose tags are already right is no longer written again on every sync because a tag name differs only in case.
+- Fixed: the article title and excerpt line up with the left edge of the breadcrumb and byline.
+- Changed: two taḥrīf posts compare their page references for ʿAbd al-Jabbār, Ibn Ḥazm, al-Ṭūfī and Ibn Taymiyya with a research workbook. Claims it does not confirm stay marked unconfirmed, the al-Juwaynī passage is noted as a lost text, and the two al-Qurṭubīs are told apart.
 
 ## 1.7.1 (2026-12-18)
 

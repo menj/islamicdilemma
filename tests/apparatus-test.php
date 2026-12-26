@@ -3,7 +3,7 @@
  * Self-test for the scholarly apparatus (inc/content/apparatus.php): source labels and kinds of link.
  * WordPress is stubbed. Run: php tests/apparatus-test.php
  *
- * @since 1.8.0
+ * @since 1.9.0
  * @package islamicdilemma
  */
 

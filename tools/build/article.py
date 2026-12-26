@@ -2,6 +2,7 @@
 
 File layout:
     key: value            front matter lines until the first blank line
+                          ("dropcap: no" keeps the automatic drop cap off the opening paragraph)
     (blank line)
     body ...
     ===sidebar===         optional; everything after goes into sidebar boxes
@@ -75,9 +76,9 @@ def parse(path):
     return meta, body.strip(), side.strip()
 
 
-def body_blocks(body):
+def body_blocks(body, drop_cap=True):
     blocks, notes = [], []
-    first_para = True
+    first_para = drop_cap
     for chunk in re.split(r"\n\s*\n", body):
         chunk = chunk.strip()
         if not chunk:
@@ -113,6 +114,9 @@ def body_blocks(body):
             # Timeline, one entry per line: date | title | text
             rows = [[s.strip() for s in l.split("|", 2)] for l in lines[1:] if l.count("|") >= 2]
             blocks.append(LIST([f"<strong>{inline(d)}</strong><span class=\"tl-title\">{inline(ti)}</span> {inline(tx)}" for d, ti, tx in rows], c="timeline"))
+        elif chunk.startswith("::pull "):
+            # Pullquote: a sentence repeated from the article itself, set large in a framed card.
+            blocks.append(B("pullquote", {"value": inline(" ".join(lines)[7:].strip())}))
         elif chunk.startswith("::shortcode "):
             blocks.append(SC(chunk[12:].strip()))
         elif chunk.startswith("::shahada"):
@@ -205,7 +209,7 @@ def footnote_refs(blocks):
 
 def build(path):
     meta, body, side = parse(path)
-    main = footnote_refs(body_blocks(body))
+    main = footnote_refs(body_blocks(body, meta.get("dropcap", "yes") != "no"))
     blocks = []
     if meta.get("image"):
         file, alt, caption = [s.strip() for s in meta["image"].split("|", 2)]

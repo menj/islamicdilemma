@@ -41,6 +41,10 @@ jobs:
         run: php tests/endmark-test.php
       - name: Read more gate
         run: php tests/read-more-test.php
+      - name: On this page list
+        run: php tests/toc-test.php
+      - name: Pullquotes
+        run: php tests/pullquote-test.php
       - name: Apparatus self-test
         run: php tests/apparatus-test.php
   javascript:

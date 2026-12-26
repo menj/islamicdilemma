@@ -6,7 +6,7 @@ The Twenty Twenty-Five child theme behind islamicdilemma.info. This file is for 
 
 | Item | Value |
 |---|---|
-| Version | 1.8.0 (`style.css`; `ISLAMICDILEMMA_VERSION` reads it) |
+| Version | 1.9.0 (`style.css`; `ISLAMICDILEMMA_VERSION` reads it) |
 | Parent | Twenty Twenty-Five, which must stay installed |
 | WordPress | 6.7 or later, tested on 7.1 |
 | PHP | 8.4 or later; CI runs 8.4 and 8.5 |
@@ -47,6 +47,7 @@ php tests/bible-links-test.php
 php tests/academic-test.php
 php tests/endmark-test.php
 php tests/read-more-test.php
+php tests/toc-test.php
 php tests/apparatus-test.php
 php tools/build/error_pages.php --check
 find assets blocks tools tests -name '*.js' -print0 | xargs -0 -n1 node --check
@@ -122,6 +123,7 @@ Block styles for editors:
 - Paragraph: Arabic verse, Lead, Eyebrow label, Verse reference
 - Group: Verse card, Gold callout, Sidebar box, Card
 - Quote: Scripture quotation
+- Pullquote: no style to choose. Every pullquote takes the framed card in `assets/css/pullquote.css`, loaded only where one appears. In an article source, `::pull <sentence>` builds one; the sentence must be copied word for word from the same article.
 - List: Footnotes
 - Button: Ghost on navy
 - Text toolbar: "Qur'an reference" tags a reference such as Q 5:47 in gold
@@ -132,7 +134,7 @@ The contact form posts to `admin-post.php` (`islamicdilemma_contact`). It uses a
 
 ### Article parts
 
-The single and page templates run, top to bottom: breadcrumbs, title, deck (the excerpt), the meta row (byline, published date, "Updated" date, reading time), the key points box, the text, the tags, the author box and the next step. On articles the sidebar holds "On this page" (from the H2 headings, two or more) and "Related reading".
+The single and page templates run, top to bottom: breadcrumbs, title, deck (the excerpt), the meta row (byline, published date, "Updated" date, reading time), the key points box, the text, the tags, the author box and the next step. On articles the sidebar holds "On this page" (from the main column's H2 headings, two or more; headings inside any block with the `is-style-side-box` class, `side-title` box titles and the `notes-title` heading are left out, matching whole class names) and "Related reading".
 
 - The "Updated" date is a Post Date block with `displayType` set to `modified`. `islamicdilemma_updated_date()` drops it unless the change falls on a later day than the publication. The date is `post_modified`, which the content sync moves only when an item's text changes (see Content sync), so the line, the Article `dateModified` and `article:modified_time` always agree.
 - Key points (`blocks/answer-box`) read `_islamicdilemma_key_points`, typed in the Key points meta box. Empty, the block prints nothing.
@@ -142,7 +144,7 @@ The single and page templates run, top to bottom: breadcrumbs, title, deck (the 
 - Abstract box (`inc/content/abstract-box.php`, 1.6.0, after Abstract Box 2.2.9): the `[abstract]` shortcode and the `islamicdilemma/abstract` block (InnerBlocks, rendered by `islamicdilemma_abstract_render()`) print `div.isd-abstract.isd-abstract--{look}` with CSS variables (`--isd-ab-bg`, `--isd-ab-bg-end`, `--isd-ab-text`, `--isd-ab-title`, `--isd-ab-accent`, `--isd-ab-radius`) in a style attribute; an empty variable falls back to the palette in `assets/css/abstract-box.css`. `wp_head` at 20 prints JSON-LD with the first abstract's text as `abstract`. The editor script for the three blocks is `assets/js/blocks.js` (handle `islamicdilemma-blocks`, registered on `init` at 5).
 - Citations (`inc/content/citepress.php`, 1.6.0, after CitePress 3.0.1): `islamicdilemma_cite_styles()` holds the twenty templates; `islamicdilemma_cite_data()` reads the post; `islamicdilemma_cite_format()` fills the tokens with escaped values. `the_content` at 30 adds the box above the end (or at the top); `[cite]`, `[citepress_cite]` and the `islamicdilemma/cite` block place one by hand, and a page with one gets no automatic box. `assets/js/citepress.js` swaps styles, copies and builds the six downloads from the `data-isd-cite` JSON in the browser. `wp_head` at 5 prints the Google Scholar tags. The plugin's analytics tables and numbered bibliography are not built in. Skipped while CitePress is active.
 - Read more gate (`inc/content/read-more.php`, 1.7.0): on `wp` it decides once per request whether the page is a single post or page of a chosen type with enough words, not password-protected, not excluded by ID or term and not seen by a signed-in user who skips it, then adds `the_content` at priority 9999 (filter `islamicdilemma_gate_priority`) to append `<div class="isd-gate" data-nosnippet>` with the button, a `wp_head` script at priority 1 that marks `<html>` with `isd-on` before the first paint, and the style sheet and script on those pages only. `assets/css/read-more.css` finds the container with `:has(> .isd-gate)`, so no wrapper is needed; the colours are `--isd-*` custom properties set from the scheme. The settings are the `gate_*` keys of `islamicdilemma_options`, saved by the Reading tab, which touches only those keys.
-- Scholarly apparatus (`inc/content/apparatus.php`, 1.8.0): on single posts and pages, `the_content` at 15 adds `id-ext` to links that leave the site, `id-gloss` with `data-id-term` and `data-id-def` to links to a tag that has a definition, and wraps the source labels in `span.id-check`. `assets/css/apparatus.css` styles footnote numbers, the notes list, links and labels. `assets/js/apparatus.js` shows the note preview, with its strings in `idApparatus`.
+- Scholarly apparatus (`inc/content/apparatus.php`, 1.9.0): on single posts and pages, `the_content` at 15 adds `id-ext` to links that leave the site, `id-gloss` with `data-id-term` and `data-id-def` to links to a tag that has a definition, and wraps the source labels in `span.id-check`. `assets/css/apparatus.css` styles footnote numbers, the notes list, links and labels. `assets/js/apparatus.js` shows the note preview, with its strings in `idApparatus`.
 - End mark (`inc/content/endmark.php`, 1.6.0, after Endmark 4.4.0): `the_content` at 25 puts `span.isd-endmark` inside the last running paragraph before the Notes (`notes-title`, `is-style-notes`), or on its own line (`p.isd-endmark-line`) before the Notes or at the end. It skips a paragraph inside a blockquote, list, table, figure, details, aside or pre, inside a div that is a verse card, column, callout or answer box, or styled as a lead, Arabic line, verse reference or source. The post meta `_islamicdilemma_endmark_off` (the End mark box beside the editor, in REST for the block editor) switches one page off; `[endmark]` and the `islamicdilemma/endmark` block place it by hand and then the automatic mark is skipped. Skipped while the Endmark plugin is active.
 - Bible references (`inc/content/bible-links.php`, 1.5.1) run on `the_content` at 26, after the contextual links, and only on single views. The HTML is split into tags and text and each reference in text outside the skipped elements gets an `a.bible-ref` link. A reference is a book from `islamicdilemma_bibleref_books()` (slug as at thebible.exposed, chapter count, spellings), a space, a chapter and optionally a verse, a range and further verses after `,` or `;`. The address is `{base}/bible/{slug}/{chapter}/#v{verse}`, the shape of the TBE theme (github.com/menj/TBE). A chapter or verse beyond the book is ignored. `assets/css/bibleref.css` loads only on a page that got a link. `tests/bible-links-test.php` covers it.
 - Contextual links (`inc/content/contextual-links.php`) run on `the_content` at 25 on articles and pages, never on the front page, Sitemap, Glossary, Verse index, Reading list, Contact or Book. Each entry of `inc/data/contextual-links.json` is a path on this site and its phrases; a path that does not resolve to a published post or page is skipped. Links carry the class `ctx-link` and look like any other link in the text.
@@ -487,4 +489,4 @@ They are AVIF or WebP only (`tools/images/convert.py`). No API key is stored in 
 
 ### Enrichment editorial layout
 
-The `islamicdilemma_focus` shortcode links to published research by slug. The `islamicdilemma_editorial` shortcode adds featured research, recent replies, category selections, external readings and collections to the first Enrichment archive page. The ordinary paginated archive remains below. The `islamicdilemma_editorial_home` shortcode adds the external readings and collections inside the fifth homepage pattern. Four external readings link to their original publications and retain their author or publishing organisation. No external article is imported. Images come from existing post thumbnails when available.
+The `islamicdilemma_focus` shortcode links to published research by slug. The `islamicdilemma_editorial` shortcode adds featured research, recent replies, category selections, external readings and collections to the first Enrichment archive page. The ordinary paginated archive remains below. The `islamicdilemma_editorial_home` shortcode adds the collections inside the fifth homepage pattern. The external readings appear on the Enrichment archive only, so the section is never shown twice. Four external readings link to their original publications and retain their author or publishing organisation. No external article is imported. Images come from existing post thumbnails when available.

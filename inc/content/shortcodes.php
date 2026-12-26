@@ -90,18 +90,36 @@ function islamicdilemma_render_shortcode_block( $content ) {
 add_filter( 'render_block_core/shortcode', 'islamicdilemma_render_shortcode_block' );
 
 /**
+ * Whether a className attribute holds a class as a whole token, the way
+ * CSS matches it, so "inside-title" does not count as "side-title".
+ *
+ * @param string $class_name The block's className attribute.
+ * @param string $token      The class to look for.
+ * @return bool
+ */
+function islamicdilemma_has_class( $class_name, $token ) {
+	return in_array( $token, preg_split( '/\s+/', trim( (string) $class_name ) ), true );
+}
+
+/**
  * Collect level-two headings from parsed blocks, depth first.
  *
- * @param array $blocks Parsed blocks.
- * @param array $found  Headings found so far.
+ * Leaves out the notes heading and every heading in a sidebar box (any
+ * block with the is-style-side-box class, or a heading with the
+ * side-title class), since
+ * those sit outside the main column and carry no anchor of their own.
+ *
+ * @param array $blocks  Parsed blocks.
+ * @param array $found   Headings found so far.
+ * @param bool  $in_side Whether these blocks sit inside a sidebar box.
  * @return array List of array( id, text ).
  */
-function islamicdilemma_collect_headings( $blocks, $found = array() ) {
+function islamicdilemma_collect_headings( $blocks, $found = array(), $in_side = false ) {
 	foreach ( $blocks as $block ) {
-		if ( 'core/heading' === $block['blockName'] ) {
+		$class = isset( $block['attrs']['className'] ) ? (string) $block['attrs']['className'] : '';
+		if ( 'core/heading' === $block['blockName'] && ! $in_side ) {
 			$level = isset( $block['attrs']['level'] ) ? (int) $block['attrs']['level'] : 2;
-			$class = isset( $block['attrs']['className'] ) ? $block['attrs']['className'] : '';
-			if ( 2 === $level && false === strpos( $class, 'notes-title' ) ) {
+			if ( 2 === $level && ! islamicdilemma_has_class( $class, 'notes-title' ) && ! islamicdilemma_has_class( $class, 'side-title' ) ) {
 				$html = $block['innerHTML'];
 				$text = trim( wp_strip_all_tags( $html ) );
 				$id   = preg_match( '/\sid="([^"]+)"/', $html, $m ) ? $m[1] : sanitize_title( $text );
@@ -113,7 +131,8 @@ function islamicdilemma_collect_headings( $blocks, $found = array() ) {
 			}
 		}
 		if ( ! empty( $block['innerBlocks'] ) ) {
-			$found = islamicdilemma_collect_headings( $block['innerBlocks'], $found );
+			$side  = $in_side || islamicdilemma_has_class( $class, 'is-style-side-box' );
+			$found = islamicdilemma_collect_headings( $block['innerBlocks'], $found, $side );
 		}
 	}
 	return $found;
@@ -309,7 +328,7 @@ function islamicdilemma_editorial_card( $post, $image = false, $excerpt = false 
 /** Selected external readings, linked to the author's own publication. */
 function islamicdilemma_external_readings() {
 	$items = array(
-		array( 'The Origin of the “Islamic Dilemma”', '2025-10-24', 'Historical perspective', 'https://cledwards1.substack.com/p/the-origin-of-the-islamic-dilemma', 'A reading on the history of the polemic.', 'islamic-dilemma', 'Understanding the Islamic Dilemma', 'page', 'C. L. Edwards' ),
+		array( 'The Origin of the “Islamic Dilemma”', '2025-10-24', 'Historical perspective', 'https://cledwards1.substack.com/p/the-origin-of-the-islamic-dilemma', 'A reading on the history of the polemic.', 'islamic-dilemma', 'What is the Islamic Dilemma?', 'page', 'C. L. Edwards' ),
 		array( 'The Bible Cooks the Islamic Dilemma', '2025-08-22', 'Scripture and preservation', 'https://cledwards1.substack.com/p/the-bible-cooks-the-islamic-dilemma', 'A reading on textual corruption and divine safeguarding.', 'how-quran-describes-alteration', 'How the Qur’an describes alteration', 'post', 'C. L. Edwards' ),
 		array( 'Solutions to the Islamic Dilemma', '2026-12-04', 'Qur’anic reasoning', 'https://callingchristians.com/2026/12/04/solutions-to-the-islamic-dilemma/', 'Ijaz Ahmad examines the argument as a false dilemma and considers two replies from the Qur’an.', 'muslim-response', 'The Muslim response', 'page', 'Ijaz Ahmad' ),
 		array( 'Is the Bible in Our Hands the Same as During the Time of Muhammad?', '1998-10-18', 'Biblical textual history', 'https://www.islamic-awareness.org/quran/muhbible', 'A study of biblical canons, manuscripts and textual transmission in relation to the claim of scriptural continuity.', 'which-bible-one-gospel-many-canons', 'Which Bible? One Gospel, many canons', 'post', 'Islamic Awareness' ),
@@ -397,8 +416,15 @@ function islamicdilemma_editorial() {
 }
 add_shortcode( 'islamicdilemma_editorial', 'islamicdilemma_editorial' );
 
-/** Keep the homepage's five patterns; add reading routes to its last section. */
+/**
+ * Keep the homepage's five patterns; add reading routes to its last section.
+ * The external readings appear on the Enrichment archive only, never here as well.
+ */
 function islamicdilemma_editorial_home() {
-	return is_front_page() ? '<div class="id-editorial">' . islamicdilemma_external_readings() . islamicdilemma_editorial_collections() . '</div>' : '';
+	if ( ! is_front_page() ) {
+		return '';
+	}
+	$collections = islamicdilemma_editorial_collections();
+	return '' === $collections ? '' : '<div class="id-editorial">' . $collections . '</div>';
 }
 add_shortcode( 'islamicdilemma_editorial_home', 'islamicdilemma_editorial_home' );

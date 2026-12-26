@@ -6,7 +6,7 @@
  * links that leave the site, carries a tag's definition on links to its glossary entry, and wraps the
  * words "Checked", "Partly checked" and "Not checked" where they open a note on a source.
  *
- * @since 1.8.0
+ * @since 1.9.0
  * @package islamicdilemma
  */
 
