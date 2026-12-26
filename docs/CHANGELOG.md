@@ -2,6 +2,17 @@
 
 Every release of the Islamic Dilemma theme, newest first. The version at the top matches `style.css` and the Stable tag in `docs/readme.txt`, which keeps a short form of the latest entries.
 
+## 1.8.0 (2026-12-26)
+
+Footnotes, notes and links read like a scholarly edition.
+
+- Added: `inc/content/apparatus.php`, `assets/css/apparatus.css` and `assets/js/apparatus.js`, on single posts and pages.
+- Changed: footnote numbers are raised figures in madder with a 24px tap area. Pointing at one, tapping it or reaching it with the keyboard shows the note beside the text. Without JavaScript the numbers stay ordinary links.
+- Changed: the notes list is set in the reading face under a double rule. The note you jump to is highlighted, and the return arrow reads "Return".
+- Changed: links show their kind. Links in the text have a gold underline, links to other sites carry an arrow, Bible references are set in madder, and a link to a glossary entry has a dotted underline and shows the definition.
+- Added: "Checked", "Partly checked" and "Not checked" are labelled with a diamond where they open a note on a source. The words are unchanged.
+- Added: `tests/apparatus-test.php`.
+
 ## 1.7.1 (2026-12-18)
 
 The read more gate wears the theme.

@@ -27,6 +27,10 @@ wp option update islamicdilemma_remove_other_tags 0
 
 ## Notes by version
 
+### To 1.8.0
+
+Upload the whole folder, including `inc/content/apparatus.php`, `assets/css/apparatus.css` and `assets/js/apparatus.js`. Until all three are up, visitors see the "Back shortly" page if the PHP file is missing. No content or settings change. Clear any page cache.
+
 ### To 1.7.1
 
 Upload the whole theme. The read more gate's default scheme is now Theme (the gold button). If you saved the Reading settings before, your chosen scheme is kept; pick Theme under Appearance, Theme content, Reading, Colours to change.

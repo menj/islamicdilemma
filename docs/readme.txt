@@ -3,8 +3,8 @@ Contributors: islamicdilemma
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.7.1
-Version: 1.7.1
+Stable tag: 1.8.0
+Version: 1.8.0
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Template: twentytwentyfive
@@ -148,6 +148,9 @@ Browsers ask for /favicon.ico at the top of the domain, such as example.com/favi
 
 == Upgrade Notice ==
 
+= 1.8.0 =
+Footnotes, notes and links have a new design. Upload the whole folder. Your content is not changed.
+
 = 1.7.1 =
 The Read Full Article button now uses the theme's colours and shape unless you chose another scheme.
 
@@ -215,6 +218,9 @@ Nothing to do. Articles and pages gain a key points box, a reading progress bar,
 Documentation only: no new feature or content. As after any update, the error pages are rewritten once.
 
 == Changelog ==
+
+= 1.8.0 =
+* New footnote numbers, a note preview beside the text, a redesigned notes list, link styles that show where a link goes and labels for checked and unchecked sources.
 
 = 1.7.1 =
 * The read more gate has a Theme colour scheme, now the default: the theme's gold pill button on a paper fade.

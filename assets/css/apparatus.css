@@ -1,0 +1,102 @@
+/* Scholarly apparatus (inc/content/apparatus.php): footnote numbers, note previews, the notes list,
+   kinds of link and source labels. Loaded on single posts and pages after theme.css, with its tokens. */
+
+:root { --id-madder: var(--wp--preset--color--madder); }
+
+/* ---------- Footnote numbers ---------- */
+/* Raised and sized here: the bundled Sabon draws superior figures for 1 to 3 only. */
+.wp-block-post-content sup.n, .wp-block-post-content sup.fn { font: inherit; vertical-align: baseline; line-height: inherit; }
+.wp-block-post-content sup.n a, .wp-block-post-content sup.fn a {
+	position: relative; top: -0.52em; margin-inline-start: 0.06em; padding: 0 0.1em;
+	font: 700 0.68em/1 var(--id-prose); font-variant-numeric: lining-nums;
+	color: var(--id-madder); text-decoration: none; scroll-margin-top: 30vh;
+}
+.wp-block-post-content sup.n a::after, .wp-block-post-content sup.fn a::after {
+	content: ""; position: absolute; top: 50%; left: 50%; width: max(100% + 8px, 24px); height: 28px; transform: translate(-50%, -50%);
+}
+.wp-block-post-content sup.n a:hover, .wp-block-post-content sup.n a[aria-expanded="true"],
+.wp-block-post-content sup.fn a:hover, .wp-block-post-content sup.fn a[aria-expanded="true"] { background: var(--id-madder); color: var(--id-surface); }
+.wp-block-post-content sup a:target { animation: id-wash 2.4s ease-out; }
+
+/* ---------- Notes ---------- */
+.wp-block-post-content .notes-title {
+	margin: 3em 0 18px !important; padding-top: 14px; border-top: 3px double var(--id-gold); text-align: center;
+	font: 400 1.25rem/1.2 var(--id-display) !important; letter-spacing: 0.08em; text-transform: none; color: var(--id-ink);
+}
+.wp-block-post-content ol.is-style-notes, .wp-block-post-content ol.wp-block-footnotes {
+	padding-inline-start: 2.2em; font: 400 0.95rem/1.55 var(--id-prose); color: var(--id-ink);
+}
+.wp-block-post-content :is(ol.is-style-notes, ol.wp-block-footnotes) > li {
+	margin: 0; padding: 9px 8px 9px 6px; border-bottom: 1px solid var(--id-line); text-align: start; overflow-wrap: anywhere;
+}
+.wp-block-post-content :is(ol.is-style-notes, ol.wp-block-footnotes) > li::marker { font-weight: 700; color: var(--id-madder); }
+/* The note the reader jumped to: the target is the return link inside it (or the item, for core footnotes). */
+.wp-block-post-content :is(ol.is-style-notes, ol.wp-block-footnotes) > li:is(:target, :has(:target)) {
+	box-shadow: inset 3px 0 0 var(--id-madder); animation: id-wash 2.4s ease-out;
+}
+.wp-block-post-content :is(ol.is-style-notes, ol.wp-block-footnotes) a:target { scroll-margin-top: 40vh; }
+/* "Return" in place of the arrow. The link keeps its aria-label. */
+.wp-block-post-content .is-style-notes a[href^="#r"], .wp-block-post-content .wp-block-footnotes a[href$="-link"] {
+	display: inline-block; padding: 4px; font-size: 0; text-decoration: none; white-space: nowrap; color: var(--id-muted);
+}
+.wp-block-post-content .is-style-notes a[href^="#r"]::after, .wp-block-post-content .wp-block-footnotes a[href$="-link"]::after {
+	content: "\2191  Return"; font: 600 0.66rem/1 var(--id-ui); letter-spacing: 0.12em; text-transform: uppercase;
+}
+.wp-block-post-content .is-style-notes a[href^="#r"][href$="-2"]::after { content: "\2191  2"; }
+.wp-block-post-content .is-style-notes a[href^="#r"][href$="-3"]::after { content: "\2191  3"; }
+.wp-block-post-content .is-style-notes a[href^="#r"][href$="-4"]::after { content: "\2191  4"; }
+.wp-block-post-content .is-style-notes a[href^="#r"]:hover, .wp-block-post-content .wp-block-footnotes a[href$="-link"]:hover { color: var(--id-madder); }
+
+@keyframes id-wash { 0%, 35% { background-color: rgba(177, 139, 84, 0.3); } 100% { background-color: transparent; } }
+
+/* ---------- Note preview ---------- */
+.id-slip {
+	position: absolute; z-index: 40; box-sizing: border-box; width: min(360px, calc(100vw - 24px)); max-height: 60vh; overflow: auto;
+	padding: 14px 16px 10px; background: var(--id-surface); color: var(--id-ink); border: 1px solid var(--id-line); border-top: 3px double var(--id-gold);
+	box-shadow: 0 12px 30px rgba(24, 40, 60, 0.18); font: 400 0.95rem/1.5 var(--id-prose); overflow-wrap: anywhere; text-align: start;
+}
+.id-slip[hidden] { display: none; }
+.id-slip-head { display: block; margin-bottom: 8px; font: 600 0.66rem/1 var(--id-ui); letter-spacing: 0.14em; text-transform: uppercase; color: var(--id-madder); }
+.id-slip-go { display: inline-block; margin-top: 8px; padding: 6px 0; font: 600 0.68rem/1 var(--id-ui); letter-spacing: 0.12em; text-transform: uppercase; }
+
+/* ---------- Kinds of link ---------- */
+/* Links in running text. Classed links (buttons, cards, references) keep their own styles. */
+.wp-block-post-content :is(p, li, td) a:is(:not([class]), .ctx-link, .id-ext, .id-gloss):not(sup a, .is-style-notes a[href^="#r"], .wp-block-footnotes a[href$="-link"], .next-step a) {
+	color: var(--id-ink); text-decoration-line: underline; text-decoration-style: solid; text-decoration-color: var(--id-gold);
+	text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-decoration-skip-ink: auto;
+	transition: color 0.18s ease, text-decoration-thickness 0.18s ease;
+}
+.wp-block-post-content :is(p, li, td) a:is(:not([class]), .ctx-link, .id-ext, .id-gloss):not(sup a, .is-style-notes a[href^="#r"], .wp-block-footnotes a[href$="-link"], .next-step a):hover {
+	color: var(--id-gold-text); text-decoration-thickness: 3px;
+}
+/* Another site. */
+.wp-block-post-content a.id-ext:not(sup a) { text-decoration-color: var(--id-muted) !important; }
+.wp-block-post-content a.id-ext::after { content: "\2197"; margin-inline-start: 0.15em; vertical-align: 0.55em; font: 500 0.65em var(--id-ui); color: var(--id-madder); }
+/* A glossary entry. */
+.wp-block-post-content a.id-gloss:not(sup a) { text-decoration-style: dotted !important; text-decoration-color: var(--id-madder) !important; text-decoration-thickness: 2px !important; cursor: help; }
+/* A scripture reference. */
+.wp-block-post-content a.bible-ref {
+	color: var(--id-madder); font-size: 0.92em; letter-spacing: 0.05em; text-decoration: none; white-space: nowrap;
+	border-bottom: 1px solid color-mix(in srgb, var(--id-madder) 40%, transparent);
+	transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+.wp-block-post-content a.bible-ref:hover, .wp-block-post-content a.bible-ref:focus-visible { border-bottom-color: var(--id-madder); background: color-mix(in srgb, var(--id-madder) 7%, transparent); }
+
+/* ---------- Source labels ---------- */
+/* A diamond whose fill says the same as the words, so colour is not the only cue. */
+.id-check { display: inline-flex; align-items: center; gap: 0.4em; font: 600 0.64rem/1 var(--id-ui); letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; vertical-align: 0.1em; }
+.id-check::before { content: ""; width: 0.7em; height: 0.7em; border: 1.5px solid currentColor; transform: rotate(45deg); }
+.id-check--checked { color: var(--id-navy); }
+.id-check--checked::before { background: currentColor; }
+.id-check--partly { color: var(--id-gold-text); }
+.id-check--partly::before { background: linear-gradient(135deg, currentColor 50%, transparent 50%); }
+.id-check--not { color: var(--id-madder); }
+
+@media (prefers-reduced-motion: reduce) {
+	.wp-block-post-content sup a:target, .wp-block-post-content li:has(:target), .wp-block-post-content li:target { animation: none !important; }
+	.wp-block-post-content li:has(:target), .wp-block-post-content li:target { background: rgba(177, 139, 84, 0.18); }
+	.wp-block-post-content a { transition: none !important; }
+}
+@media print {
+	.id-slip, .wp-block-post-content .is-style-notes a[href^="#r"], .wp-block-post-content .wp-block-footnotes a[href$="-link"] { display: none !important; }
+}

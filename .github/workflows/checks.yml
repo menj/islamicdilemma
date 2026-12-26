@@ -41,6 +41,8 @@ jobs:
         run: php tests/endmark-test.php
       - name: Read more gate
         run: php tests/read-more-test.php
+      - name: Apparatus self-test
+        run: php tests/apparatus-test.php
   javascript:
     runs-on: ubuntu-latest
     steps:
