@@ -244,7 +244,7 @@ Documentation only: no new feature or content. As after any update, the error pa
 == Changelog ==
 
 = 1.10.0 =
-* A new article layout: larger reading text, a drop cap, numbered sections and new settings for quotations.
+* A new article layout: larger reading text, a drop cap, numbered sections and a new design for quotations.
 
 = 1.9.0 =
 * New footnote numbers, a note preview beside the text, a redesigned notes list, link styles that show where a link goes and labels for checked and unchecked sources.
