@@ -8,6 +8,7 @@ One new article, on the charge of blasphemy.
 
 - Added: "Why was Jesus accused of blasphemy? The trial and the stoning of Stephen compared", with three glossary entries (blasphemy, Son of Man, Daniel 7).
 - Changed: "Did Jesus claim to be God?" adds the charge against Stephen and John 12:44, and links to the new article.
+- Approved: the site owner approved the article for publication on 2026-12-26. Open checks at approval: the McGrath and Truex pages were not opened for this draft, the Yarbro Collins argument comes from its abstract, and no commentary on Acts 7:55–58 was consulted.
 
 ## 1.12.0 (2026-12-26)
 
