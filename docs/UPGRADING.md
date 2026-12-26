@@ -27,6 +27,10 @@ wp option update islamicdilemma_remove_other_tags 0
 
 ## Notes by version
 
+### To 1.12.0
+
+Upload the whole folder, including `inc/presentation/finish.php`, `assets/css/finish.css`, `assets/js/running-head.js` and `parts/footer.html`. If the PHP file is missing, visitors see the "Back shortly" page. If you have edited the footer in the Site Editor, your version stays and the new typeface line does not appear. No content or settings change. Clear any page cache.
+
 ### To 1.11.0
 
 Upload the whole folder, including `inc/presentation/journal.php` and `assets/css/journal.css`. If the PHP file is missing, visitors see the "Back shortly" page. No content or settings change. Clear any page cache.

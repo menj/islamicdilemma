@@ -1,0 +1,95 @@
+/* The last layer of the journal design (inc/presentation/finish.php): header, running head,
+   tables, citation box, footer and print. */
+
+/* Header: a thin and a heavier gold rule, and an underline for the current page. */
+.sitehead::before { height: 6px; background: linear-gradient(var(--id-gold), var(--id-gold)) 0 0 / 100% 1px no-repeat, linear-gradient(var(--id-gold), var(--id-gold)) 0 100% / 100% 3px no-repeat; }
+.main-nav .wp-block-navigation-item__content { position: relative; border-radius: 0; }
+.main-nav .wp-block-navigation-item__content::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 7px; height: 2px; background: var(--id-gold); transform: scaleX(0); transition: transform .18s ease; }
+.main-nav .wp-block-navigation-item__content:hover,
+.main-nav .current-menu-item > .wp-block-navigation-item__content { background: none; color: var(--id-ink); }
+.main-nav .wp-block-navigation-item__content:hover::after,
+.main-nav .current-menu-item > .wp-block-navigation-item__content::after { transform: scaleX(1); }
+.search-toggle { border-radius: 2px; }
+@media (max-width: 781px) {
+	.main-nav .wp-block-navigation-item__content::after { left: 11px; right: 11px; }
+}
+
+/* Running head on articles. The top padding leaves room for the reading progress bar. */
+.id-runhead { position: fixed; top: 0; left: 0; right: 0; z-index: 60; padding-top: 3px; background: var(--id-surface); border-bottom: 3px double var(--id-gold); transform: translateY(-120%); visibility: hidden; transition: transform .18s ease, visibility .18s; }
+.id-runhead[hidden] { display: none; }
+.id-runhead.is-on { transform: none; visibility: visible; }
+.id-runhead > div { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; max-width: 1160px; margin-inline: auto; padding: 7px 20px; white-space: nowrap; }
+.id-runhead a, .id-runhead span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.id-runhead a { color: var(--id-ink); text-decoration: none; font: italic 400 1rem/1.4 var(--id-prose); }
+.id-runhead span { margin-inline-start: auto; color: var(--id-madder); font: 600 0.68rem/1.4 var(--id-ui); letter-spacing: 0.12em; text-transform: uppercase; }
+@media (max-width: 599px) {
+	.id-runhead.has-section a { display: none; }
+	.id-runhead span { margin-inline-start: 0; }
+}
+@media (min-width: 601px) {
+	.admin-bar .id-runhead { top: var(--wp-admin--admin-bar--height, 32px); }
+}
+/* Keep jump targets and the sticky contents list clear of the running head. */
+body.single-post .prose :is(h2, h3) { scroll-margin-top: 64px; }
+body.single-post .sidebar { top: 60px; }
+
+/* Tables: horizontal rules only. */
+.prose .wp-block-table { border: 0; border-block: 2px solid var(--id-ink); border-radius: 0; box-shadow: none; background: none; }
+.prose .wp-block-table thead { border-bottom: 1px solid var(--id-ink); }
+.prose .wp-block-table th, .prose .wp-block-table td, .prose .wp-block-table thead th { border-width: 1px 0 0; border-color: var(--id-line); background: none; }
+.prose .wp-block-table th, .prose .wp-block-table thead th { color: var(--id-ink); }
+.prose .wp-block-table tbody tr:nth-child(even) td { background: none; }
+.prose .wp-block-table td { font-family: var(--id-prose); font-size: 1.02rem; }
+
+/* Citation box as a colophon. */
+.site-main .isd-cite { padding: 18px 0 20px; background: none; border: 0; border-top: 3px double var(--id-gold); border-bottom: 1px solid var(--id-gold); border-radius: 0; text-align: center; }
+.site-main .isd-cite__head { justify-content: center; }
+.site-main .isd-cite__title { margin: 0; font: 400 1.25rem/1.3 var(--id-display); color: var(--id-ink); }
+.site-main .isd-cite__text { max-width: 36rem; margin: 0 auto .8rem; background: none; border-radius: 0; font: 400 1.05rem/1.6 var(--id-prose); text-align: center; }
+.site-main .isd-cite__actions { justify-content: center; }
+.site-main .isd-cite__btn, .site-main .isd-cite__select { border-radius: 2px; }
+
+/* Footer: squared, under a double gold rule. */
+.sitefoot { position: relative; border-radius: 0; border-top: 1px solid var(--id-gold); padding-top: 62px !important; }
+.sitefoot::before { content: ""; position: absolute; left: 0; right: 0; top: 4px; height: 3px; background: var(--id-gold); }
+.sitefoot .brandmark { border-radius: 4px; }
+.sitefoot .foot-type { margin-top: 28px !important; text-align: center; font: italic 400 0.95rem/1.6 var(--id-prose); color: var(--id-on-navy-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+	.id-runhead, .main-nav .wp-block-navigation-item__content::after { transition: none; }
+}
+
+.id-printline { display: none; }
+
+/* Print: an article as an offprint. */
+@media print {
+	@page { margin: 18mm 20mm 20mm; }
+	header.wp-block-template-part, footer.wp-block-template-part, .id-focus, .id-runhead, .id-progress, .id-slip, .crumbs,
+	.isd-cite__actions, .isd-cite__select, .single-post .article-grid > .wp-block-column + .wp-block-column,
+	.single-post .tags, .single-post .next-step { display: none !important; }
+	html, body, .site-main { background: #fff !important; color: #000; }
+	.pagehero { background: none !important; padding: 0 !important; margin: 0 0 12pt !important; border-radius: 0; box-shadow: none; text-align: start; }
+	.pagehero, .pagehero * { color: #000 !important; }
+	.pagehero::before, .pagehero::after { display: none !important; }
+	.pagehero h1 { font-size: 20pt; }
+	.article-grid { display: block !important; }
+	.article-grid > .wp-block-column { flex-basis: auto !important; max-width: none !important; }
+	.article-body .wp-block-post-featured-image img { max-height: 60mm; }
+	.single-post .wp-block-post-content.prose { font-size: 10.5pt; }
+	.single-post .wp-block-post-content.prose > * { max-width: none !important; }
+	.single-post .prose p.is-style-lead { font-size: 12pt !important; }
+	.single-post .prose .wp-block-image { border: 0 !important; box-shadow: none !important; text-align: center; break-inside: avoid; }
+	.single-post .prose .wp-block-image img { width: auto; max-height: 70mm; margin-inline: auto; }
+	.single-post .wp-block-post-content.prose > h2.wp-block-heading { margin-top: 18pt !important; break-after: avoid; }
+	.single-post .wp-block-post-content.prose > h2.wp-block-heading::before,
+	.single-post .wp-block-post-content.prose > h2.wp-block-heading::after { display: none !important; }
+	.prose .wp-block-table { overflow: visible !important; }
+	.prose .wp-block-table table { min-width: 0 !important; }
+	.prose .is-style-ayah, .prose .is-style-bible, .prose .wp-block-pullquote, .prose tr, .prose .is-style-notes li { break-inside: avoid; }
+	.prose a { color: #000 !important; text-decoration: none !important; }
+	.wp-block-post-content.prose a.id-ext::after { content: none !important; }
+	/* The address follows the link in the notes and in running text. */
+	.wp-block-post-content.prose .is-style-notes a.id-ext::after,
+	.wp-block-post-content.prose > p a.id-ext::after { content: " <" attr(href) ">" !important; vertical-align: baseline; font: 8pt var(--id-ui); color: #444; word-break: break-all; }
+	.id-printline { display: block; margin: 16pt 0 0; padding-top: 8pt; border-top: 3px double #000; font: 9pt/1.5 var(--id-ui); text-align: center; }
+}

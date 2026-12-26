@@ -2,6 +2,18 @@
 
 Every release of the Islamic Dilemma theme, newest first. The version at the top matches `style.css` and the Stable tag in `docs/readme.txt`, which keeps a short form of the latest entries.
 
+## 1.12.0 (2026-12-26)
+
+The header, footer, tables and citation box join the journal design, and articles print cleanly.
+
+- Added: `inc/presentation/finish.php`, `assets/css/finish.css` and `assets/js/running-head.js`.
+- Added: a running head on articles with the title and the current section.
+- Added: a print layout for articles. Menus and the sidebar are left out, and the article's address closes the last page.
+- Added: a footer line naming the typefaces.
+- Changed: the header has a finer gold rule and underlines the current menu item.
+- Changed: tables use horizontal rules only, and the citation box is centred between rules.
+- Changed: the footer is square under a double gold rule.
+
 ## 1.11.0 (2026-12-26)
 
 The home page, article lists and glossary are set like a journal.

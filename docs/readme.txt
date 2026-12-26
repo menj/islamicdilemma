@@ -3,8 +3,8 @@ Contributors: islamicdilemma
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.4
-Stable tag: 1.11.0
-Version: 1.11.0
+Stable tag: 1.12.0
+Version: 1.12.0
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Template: twentytwentyfive
@@ -148,6 +148,9 @@ Browsers ask for /favicon.ico at the top of the domain, such as example.com/favi
 
 == Upgrade Notice ==
 
+= 1.12.0 =
+The header, footer, tables, citation box and printed articles have a new design. Upload the whole folder. Your content is not changed.
+
 = 1.11.0 =
 The home page, article lists and glossary have a new design. Upload the whole folder. Your content is not changed.
 
@@ -245,6 +248,9 @@ Nothing to do. Articles and pages gain a key points box, a reading progress bar,
 Documentation only: no new feature or content. As after any update, the error pages are rewritten once.
 
 == Changelog ==
+
+= 1.12.0 =
+* A running head on articles, new header, footer, table and citation styles, and a clean layout for printing.
 
 = 1.11.0 =
 * A journal design for the home page, article lists and glossary, with letter dividers in the glossary.
